@@ -1,0 +1,580 @@
+{
+ "slug": "003-hai-ba-trung",
+ "era": "Bắc thuộc",
+ "title_vi": "Nhà Hán đô hộ và khởi nghĩa Hai Bà Trưng (năm 40)",
+ "music_seed": 3,
+ "start_cam": [
+  106.4,
+  21.0,
+  7.0
+ ],
+ "hook": {
+  "dur": 5.0,
+  "cam_from": [
+   106.4,
+   21.0,
+   7.0
+  ],
+  "cam": [
+   105.75,
+   21.15,
+   4.0
+  ],
+  "text": "Làm sao hai chị em gái đuổi được *quan nhà Hán*?"
+ },
+ "beats": [
+  {
+   "dur": 4.4,
+   "cam": [
+    106.6,
+    17.4,
+    10.5
+   ],
+   "cap": "Năm 111 TCN, nhà Hán chiếm Nam Việt, chia vùng đất phía nam thành các quận.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "111 TCN",
+     "hold": 1
+    },
+    {
+     "type": "text",
+     "pos": [
+      105.9,
+      21.45
+     ],
+     "text": "GIAO CHỈ",
+     "style": "land",
+     "hold": 1,
+     "t": 0.8
+    },
+    {
+     "type": "text",
+     "pos": [
+      105.4,
+      19.75
+     ],
+     "text": "CỬU CHÂN",
+     "style": "land",
+     "hold": 1,
+     "t": 1.4
+    },
+    {
+     "type": "text",
+     "pos": [
+      106.7,
+      16.9
+     ],
+     "text": "NHẬT NAM",
+     "style": "land",
+     "hold": 1,
+     "t": 2.0
+    },
+    {
+     "type": "text",
+     "pos": [
+      109.2,
+      18.0
+     ],
+     "text": "BIỂN ĐÔNG",
+     "hold": 0
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.95,
+    21.1,
+    3.4
+   ],
+   "cap": "Thái thú Giao Chỉ là *Tô Định*, nổi tiếng tham lam, tàn bạo.",
+   "do": [
+    {
+     "type": "orb",
+     "pos": [
+      106.04,
+      21.04
+     ],
+     "color": "purple",
+     "label": "Tô Định",
+     "hold": 1,
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.72,
+    21.1,
+    1.6
+   ],
+   "cap": "Ở Mê Linh có hai chị em *Trưng Trắc*, *Trưng Nhị*, dòng dõi lạc tướng.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.72,
+      21.19
+     ],
+     "label": "Mê Linh",
+     "hold": 4,
+     "t": 0.3,
+     "pulse": false
+    },
+    {
+     "type": "orb",
+     "pos": [
+      105.72,
+      20.98
+     ],
+     "color": "gold",
+     "label": "Hai Bà Trưng",
+     "hold": 1,
+     "t": 0.9
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.72,
+    21.17,
+    2.6
+   ],
+   "cap": "Chồng bà Trưng Trắc là *Thi Sách*, dòng dõi lạc tướng, bị Tô Định giết hại.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "swords",
+     "title": "THI SÁCH BỊ HẠI",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.57,
+    21.14,
+    1.8
+   ],
+   "cap": "Mùa xuân năm 40, Hai Bà dựng cờ khởi nghĩa ở *Hát Môn*.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "Năm 40",
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.42,
+      21.14
+     ],
+     "label": "Hát Môn",
+     "color": "red",
+     "hold": 2,
+     "t": 0.4,
+     "dy": -90
+    },
+    {
+     "type": "title",
+     "text": "KHỞI NGHĨA",
+     "color": "gold",
+     "hold": 1,
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.75,
+    21.12,
+    2.5
+   ],
+   "cap": "Nghĩa quân đánh chiếm *Mê Linh*, rồi tiến về *Cổ Loa* và *Luy Lâu*.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      105.42,
+      21.14
+     ],
+     "to": [
+      105.72,
+      21.19
+     ],
+     "color": "gold",
+     "hold": 1,
+     "t": 0.2,
+     "bend": 0.2,
+     "dur": 1.0
+    },
+    {
+     "type": "arrow",
+     "from": [
+      105.72,
+      21.19
+     ],
+     "to": [
+      105.87,
+      21.115
+     ],
+     "color": "gold",
+     "hold": 1,
+     "t": 1.2,
+     "bend": 0.2,
+     "dur": 1.0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.87,
+      21.115
+     ],
+     "label": "Cổ Loa",
+     "color": "dark",
+     "hold": 1,
+     "t": 2.0,
+     "pulse": false
+    },
+    {
+     "type": "arrow",
+     "from": [
+      105.87,
+      21.115
+     ],
+     "to": [
+      106.04,
+      21.04
+     ],
+     "color": "gold",
+     "hold": 1,
+     "t": 2.3,
+     "bend": -0.2,
+     "dur": 1.0
+    },
+    {
+     "type": "battle",
+     "pos": [
+      106.04,
+      21.04
+     ],
+     "label": "Luy Lâu",
+     "hold": 1,
+     "t": 3.2
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    109.5,
+    22.2,
+    9.0
+   ],
+   "cap": "Tô Định hoảng sợ, cắt tóc, cạo râu, bỏ chạy về *Nam Hải*.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      106.04,
+      21.04
+     ],
+     "to": [
+      113.26,
+      23.13
+     ],
+     "color": "purple",
+     "label": "Tô Định",
+     "hold": 1,
+     "t": 0.3,
+     "bend": 0.15,
+     "dur": 2.4
+    },
+    {
+     "type": "pin",
+     "pos": [
+      113.26,
+      23.13
+     ],
+     "label": "Nam Hải",
+     "color": "dark",
+     "hold": 1,
+     "t": 2.4,
+     "pulse": false
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.0,
+    20.6,
+    4.8
+   ],
+   "cap": "Theo sử cũ, nghĩa quân lấy được *65 thành*, quân Hán bị quét sạch.",
+   "do": [
+    {
+     "type": "dots",
+     "points": [
+      [
+       105.51,
+       20.73
+      ],
+      [
+       105.68,
+       20.85
+      ],
+      [
+       105.22,
+       21.29
+      ],
+      [
+       105.54,
+       20.15
+      ],
+      [
+       106.03,
+       21.35
+      ],
+      [
+       105.88,
+       21.11
+      ],
+      [
+       106.13,
+       21.37
+      ],
+      [
+       106.13,
+       21.45
+      ],
+      [
+       105.71,
+       21.22
+      ],
+      [
+       105.78,
+       21.48
+      ],
+      [
+       105.38,
+       20.11
+      ],
+      [
+       105.66,
+       20.81
+      ],
+      [
+       105.96,
+       21.42
+      ],
+      [
+       106.09,
+       21.46
+      ],
+      [
+       106.31,
+       21.58
+      ],
+      [
+       106.32,
+       21.53
+      ],
+      [
+       106.31,
+       21.58
+      ],
+      [
+       105.32,
+       21.22
+      ],
+      [
+       105.58,
+       21.16
+      ],
+      [
+       106.35,
+       21.56
+      ],
+      [
+       105.86,
+       21.6
+      ],
+      [
+       105.46,
+       20.48
+      ]
+     ],
+     "color": "gold",
+     "stagger": 0.08,
+     "hold": 1,
+     "t": 0.3
+    },
+    {
+     "type": "title",
+     "text": "65 THÀNH",
+     "color": "gold",
+     "hold": 1,
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.72,
+    21.17,
+    2.6
+   ],
+   "cap": "*Trưng Trắc* lên ngôi vua, đóng đô ở *Mê Linh*.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "crown",
+     "title": "TRƯNG VƯƠNG",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.2,
+    20.4,
+    7.0
+   ],
+   "cap": "Sau hơn hai trăm năm bị phương Bắc đô hộ, đất nước giành lại độc lập.",
+   "do": [
+    {
+     "type": "region",
+     "id": "tv",
+     "poly": [
+      [
+       103.5,
+       21.6
+      ],
+      [
+       103.7,
+       22.5
+      ],
+      [
+       104.6,
+       22.95
+      ],
+      [
+       105.5,
+       23.2
+      ],
+      [
+       105.9,
+       23.35
+      ],
+      [
+       106.7,
+       23.15
+      ],
+      [
+       107.5,
+       22.1
+      ],
+      [
+       108.0,
+       21.55
+      ],
+      [
+       107.6,
+       20.6
+      ],
+      [
+       106.7,
+       19.6
+      ],
+      [
+       106.2,
+       18.5
+      ],
+      [
+       106.5,
+       17.95
+      ],
+      [
+       105.8,
+       18.05
+      ],
+      [
+       105.0,
+       18.75
+      ],
+      [
+       104.3,
+       19.3
+      ],
+      [
+       103.9,
+       20.1
+      ],
+      [
+       103.5,
+       20.8
+      ]
+     ],
+     "color": "gold",
+     "grow_from": [
+      105.72,
+      21.19
+     ],
+     "note": "Phạm vi ước tính",
+     "note_pos": [
+      104.6,
+      22.7
+     ],
+     "hold": 0,
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.6,
+    21.3,
+    7.4
+   ],
+   "cap": "Nhưng nhà Hán không chịu buông tha: *Mã Viện* được sai đem quân sang.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      108.3,
+      22.3
+     ],
+     "to": [
+      106.6,
+      21.4
+     ],
+     "color": "purple",
+     "label": "Mã Viện",
+     "hold": 1,
+     "t": 0.6,
+     "bend": 0.12,
+     "dur": 2.2
+    }
+   ]
+  }
+ ],
+ "next": {
+  "dur": 4.0,
+  "cam": [
+   106.4,
+   21.0,
+   6.4
+  ],
+  "outro": "Hai Bà – *những nữ vương đầu tiên*.",
+  "text": "Tiếp theo: *Mã Viện đánh Hai Bà – Lãng Bạc, Cấm Khê*"
+ }
+}
