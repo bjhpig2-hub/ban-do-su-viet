@@ -632,6 +632,114 @@ def music(dur, path, seed=1, cuts=()):
     w = wave.open(path, "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()
 
+
+# ---------- narration (Piper TTS, Vietnamese VAIS1000) ----------
+VOICE_MODEL = os.path.join(HERE, "data", "vi_VN-vais1000-medium.onnx")
+_DIG = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"]
+
+def _tens(n):
+    t, u = divmod(n, 10)
+    if t == 0: return _DIG[u]
+    if t == 1: w = "mười"
+    else: w = _DIG[t] + " mươi"
+    if u == 0: return w
+    if u == 1: return w + (" một" if t == 1 else " mốt")
+    if u == 4 and t > 1: return w + " tư"
+    if u == 5: return w + " lăm"
+    return w + " " + _DIG[u]
+
+def _hundreds(n, force=False):
+    h, r = divmod(n, 100)
+    if h == 0 and not force: return _tens(r)
+    w = _DIG[h] + " trăm"
+    if r == 0: return w
+    if r < 10: return w + " linh " + _DIG[r]
+    return w + " " + _tens(r)
+
+def num_vi(n):
+    if n < 100: return _tens(n)
+    if n < 1000: return _hundreds(n)
+    th, r = divmod(n, 1000)
+    w = (_hundreds(th) if th < 1000 else str(th)) + " nghìn"
+    if r == 0: return w
+    return w + " " + _hundreds(r, force=True)
+
+def narr_text(s):
+    import re
+    s = s.replace("*", "")
+    s = re.sub(r"\bTCN\b", "trước Công nguyên", s)
+    s = re.sub(r"\bSCN\b", "sau Công nguyên", s)
+    s = re.sub(r"(\d+)\s*[–-]\s*(\d+)", lambda m: m.group(1) + " đến " + m.group(2), s)
+    s = re.sub(r"\b(\d{1,2})/(\d{1,2})/(\d{3,4})\b", lambda m: f"ngày {m.group(1)} tháng {m.group(2)} năm {m.group(3)}", s)
+    s = re.sub(r"\b(\d{1,2})/(\d{1,2})\b", lambda m: f"ngày {m.group(1)} tháng {m.group(2)}", s)
+    s = re.sub(r"\d+", lambda m: num_vi(int(m.group(0))), s)
+    s = s.replace("(", ", ").replace(")", ", ").replace(":", ",").replace("·", ",").replace("–", ",")
+    s = re.sub(r"\s+", " ", s)
+    s = re.sub(r"\s+([,.!?])", r"\1", s)
+    s = re.sub(r",\s*([,.!?])", r"\1", s)
+    return s.strip(" ,")
+
+def tts(text, cache_dir, length_scale=0.95):
+    import hashlib, wave
+    os.makedirs(cache_dir, exist_ok=True)
+    key = hashlib.md5((text + str(length_scale)).encode()).hexdigest()[:16]
+    path = os.path.join(cache_dir, key + ".wav")
+    if not os.path.exists(path):
+        subprocess.run([sys.executable, "-m", "piper", "-m", VOICE_MODEL, "-f", path, "--length-scale", str(length_scale)],
+                       input=text.encode(), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    with wave.open(path) as w:
+        return path, w.getnframes() / w.getframerate()
+
+def apply_voice(spec, fmt, cache_dir):
+    """Returns (spec with durations stretched to fit narration, [(t_start, wav_path)])."""
+    import copy
+    if not spec.get("voice", True) or not os.path.exists(VOICE_MODEL):
+        return spec, []
+    sp = copy.deepcopy(spec)
+    lead, tail = 0.25, 0.45
+    clips, t = [], 0.0
+    if fmt == "short" and sp.get("hook"):
+        p, d = tts(narr_text(sp["hook"].get("say", sp["hook"]["text"])), cache_dir)
+        sp["hook"]["dur"] = max(sp["hook"]["dur"], lead + d + tail)
+        clips.append((t + lead, p)); t += sp["hook"]["dur"]
+    for b in sp["beats"]:
+        txt = b.get("say", b.get("cap", ""))
+        if txt:
+            p, d = tts(narr_text(txt), cache_dir)
+            b["dur"] = max(b["dur"], lead + d + tail)
+            clips.append((t + lead, p))
+        t += b["dur"]
+    if fmt == "short" and sp.get("next"):
+        n = sp["next"]
+        txt = n.get("say") or ((n.get("outro", "") + " ") if n.get("outro") else "") + n.get("text", "")
+        p, d = tts(narr_text(txt), cache_dir)
+        n["dur"] = max(n.get("dur", 4.0), lead + d + 0.8)
+        clips.append((t + lead, p))
+    return sp, clips
+
+def mix_voice(music_wav, clips, out_wav, duck=0.38):
+    import wave
+    with wave.open(music_wav) as w:
+        sr = w.getframerate(); ch = w.getnchannels()
+        m = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, ch) / 32767
+    v = np.zeros(len(m), np.float32)
+    for t0, p in clips:
+        with wave.open(p) as w:
+            vs = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32767
+            vsr = w.getframerate()
+        if vsr != sr:
+            idx = np.arange(0, len(vs) - 1, vsr / sr)
+            vs = np.interp(idx, np.arange(len(vs)), vs)
+        i = int(t0 * sr); j = min(len(v), i + len(vs))
+        v[i:j] += vs[:j - i]
+    env = np.convolve((np.abs(v) > 0.01).astype(np.float32), np.ones(int(sr * 0.25)) / (sr * 0.25), mode="same")
+    gain = 1.0 - (1.0 - duck) * np.clip(env * 3, 0, 1)
+    out = m * gain[:, None] + (v * 1.15)[:, None]
+    out /= max(1.0, np.abs(out).max() / 0.95)
+    with wave.open(out_wav, "wb") as w:
+        w.setnchannels(ch); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((out * 32767).astype(np.int16).tobytes())
+
 # ---------- rendering ----------
 def _render_range(args):
     spec, fmt, a, b, out = args
@@ -646,8 +754,10 @@ def _render_range(args):
     os.replace(tmp, out)
     return out
 
-def render(spec, fmt, out, workers=None):
+def render(spec, fmt, out, workers=None, with_audio=None):
     from multiprocessing import Pool
+    work0 = os.path.splitext(out)[0] + "_parts"
+    spec, clips = apply_voice(spec, fmt, os.path.join(work0, "voice"))
     ep = Episode(spec, fmt)
     nframes = int(round(ep.dur * FPS))
     workers = workers or max(1, os.cpu_count() or 2)
@@ -663,14 +773,18 @@ def render(spec, fmt, out, workers=None):
         for p in parts: f.write(f"file '{os.path.abspath(p)}'\n")
     silent = f"{work}/silent.mp4"
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent])
-    if fmt == "short":
+    with_audio = (fmt == "short") if with_audio is None else with_audio
+    if with_audio:
         wav = f"{work}/music.wav"
         cuts = [s["t0"] for s in ep.segs[1:]]
         music(ep.dur, wav, seed=spec.get("music_seed", 1), cuts=cuts)
+        if clips:
+            mix_voice(wav, clips, f"{work}/mix.wav"); wav = f"{work}/mix.wav"
         subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                                "-c:a", "aac", "-b:a", "192k", "-shortest", out])
     else:
         os.replace(silent, out)
+    render.clips = clips
     return ep.dur
 
 if __name__ == "__main__":
@@ -678,6 +792,7 @@ if __name__ == "__main__":
     spec = json.load(open(sys.argv[2]))
     if mode == "test":
         fmt = sys.argv[3]
+        spec, _ = apply_voice(spec, fmt, os.path.join(HERE, "out", "voice_test"))
         ep = Episode(spec, fmt)
         ts = [float(x) for x in sys.argv[4:]]
         sw = 360 if fmt == "short" else 640

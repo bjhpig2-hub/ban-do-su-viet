@@ -6,7 +6,7 @@ One Short goes public every day at **08:00 (UTC+7)**. When an era in plan.json i
 The owner speaks Korean: report to them in short, plain Korean.
 
 ## Daily run (produce the episode for TOMORROW 08:00)
-1. `cd engine && ./setup.sh` (downloads map data + fonts from GitHub, builds textures, ~1 min).
+1. `cd engine && ./setup.sh` (downloads map data, fonts and the Vietnamese voice model; builds textures, ~1–2 min). It must print "voice ok" and no WARNING; if the voice model could not be downloaded, say so in the report.
 2. Next episode = the first entry of `plan.json` whose slug is not in `episodes.json`. Previous spec = highest-numbered file in `engine/specs/`.
 3. Research the facts with WebSearch (Vietnamese sources: nhandan.vn, Wikipedia vi, textbooks). Accuracy first. Legends are told as legends ("Theo truyền thuyết…"), uncertain dates as "Khoảng năm …".
 4. Write `engine/specs/NNN.json` following `engine/SPEC.md`:
@@ -14,6 +14,7 @@ The owner speaks Korean: report to them in short, plain Korean.
    - 9–12 beats, 4.0–4.6 s each, Short total 55–60 s. Hook = a curious question.
    - `next.text` = "Tiếp theo: *<next plan title>*".
    - `era` = the plan entry's era.
+   - Narration: every hook/beat/next is read aloud by the VAIS1000 voice from its caption (engine stretches a beat when the voice is longer). Write captions that sound natural when spoken. Use an optional `"say"` field when the spoken text must differ (pronunciation, abbreviations). Numbers and "TCN" are converted to words automatically.
 5. Check frames: `python3 engine.py test specs/NNN.json short <6–10 times>` then Read `test.jpg`. Fix overlaps, off-screen pins, wrong places. Also check `long` once.
 6. Render: `python3 engine.py short specs/NNN.json out/NNN_short.mp4` (≈6 min). Long segments are NOT stored; they are re-rendered from specs by build_long.py.
 7. Publish the file at a public URL (orphan branch `media`, force-pushed, only today's file):
@@ -30,6 +31,7 @@ The owner speaks Korean: report to them in short, plain Korean.
    "🗺️ Biệt Đội Bản Đồ Việt – lịch sử Việt Nam qua từng tấm bản đồ.\n📅 Video mới lúc 8 giờ sáng mỗi ngày." + blank line + 3–4 hashtags incl. #lichsuvietnam #shorts,
    tags: 8–10 Vietnamese keywords (plain words, no "#").
    - If Windsor answers that the daily upload limit is reached (team limit: 1 upload/day, resets 00:00 Pacific = 15:00 UTC+7): if the built-in browser tools (`Claude_Browser__*`) are available and signed in to the channel, upload in YouTube Studio instead (open `studio.youtube.com/channel/UC3iWd8s4haRBiHhkTNDXovg/videos/upload?d=ud`, then in the page: `fetch(rawURL)` → `new File([blob], …)` → `DataTransfer` → set `input[name=Filedata].files` and dispatch `change`; fill title/description, "not made for kids", Visibility → Schedule tomorrow 오전 8:00, local time GMT+7). Otherwise send the mp4 to the owner with the title/description/tags and say plainly that the upload limit blocked it.
+8b. **AI disclosure — ALWAYS, for every upload (the owner insists):** Windsor cannot set it, so open `https://studio.youtube.com/video/<VIDEO_ID>/edit` in the built-in browser, click "자세히 보기", in the section "AI 사용" select **예**, click **저장**, and verify the 예 radio is checked and Save is greyed out. If the browser is not available, tell the owner clearly in the report that the AI box for this video still has to be checked by hand (give the Studio link). In Studio uploads, set it on the details step before scheduling.
 9. Append `{"slug","publish","video_id","via"}` to `episodes.json`; commit spec + episodes.json to `main` and push.
 10. If this episode is the last of its era: `python3 build_long.py "<era>" out/long.mp4`, push it the same way, upload it public (or scheduled 20:00 today) with the chapter list in the description, and tell the owner.
 11. Report in Korean (3–5 lines): topic, scheduled time + link, anything that failed. Never claim a step worked if it did not.

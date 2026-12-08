@@ -13,4 +13,9 @@ GF=https://raw.githubusercontent.com/google/fonts/main/ofl
 [ -s fonts/Playfair.ttf ] || curl -sSfL -o fonts/Playfair.ttf "$GF/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
 python3 -c "import scipy, numpy, PIL" 2>/dev/null || pip install --break-system-packages -q scipy numpy pillow
 [ -s data/tex_B.png ] || python3 maps.py
-echo "setup ok"
+
+# Vietnamese narration voice (Piper VAIS1000, from Hugging Face)
+python3 -c "import piper" 2>/dev/null || pip install --break-system-packages -q piper-tts
+VM=https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium
+[ -s data/vi_VN-vais1000-medium.onnx ] || { curl -sSfL -o data/vi_VN-vais1000-medium.onnx $VM.onnx && curl -sSfL -o data/vi_VN-vais1000-medium.onnx.json $VM.onnx.json; } || echo "WARNING: voice model download failed (huggingface.co blocked?) - videos will have no narration"
+echo "voice ok"
