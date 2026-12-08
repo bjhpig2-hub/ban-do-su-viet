@@ -1,0 +1,41 @@
+# Biệt Đội Bản Đồ Việt — daily production
+
+YouTube channel **Biệt Đội Bản Đồ Việt** (@bietdoibandoviet, channel id UC3iWd8s4haRBiHhkTNDXovg, Google account qkrwnals359@gmail.com).
+Vietnamese-language Shorts on Vietnamese history, told with animated maps, in strict chronological order (plan.json).
+One Short goes public every day at **08:00 (UTC+7)**. When an era in plan.json is finished, its Shorts are joined into one long 16:9 video (engine/build_long.py).
+The owner speaks Korean: report to them in short, plain Korean.
+
+## Daily run (produce the episode for TOMORROW 08:00)
+1. `cd engine && ./setup.sh` (downloads map data + fonts from GitHub, builds textures, ~1 min).
+2. Next episode = the first entry of `plan.json` whose slug is not in `episodes.json`. Previous spec = highest-numbered file in `engine/specs/`.
+3. Research the facts with WebSearch (Vietnamese sources: nhandan.vn, Wikipedia vi, textbooks). Accuracy first. Legends are told as legends ("Theo truyền thuyết…"), uncertain dates as "Khoảng năm …".
+4. Write `engine/specs/NNN.json` following `engine/SPEC.md`:
+   - `start_cam` and the hook's `cam_from` = previous spec's last beat `cam` (the long video must flow).
+   - 9–12 beats, 4.0–4.6 s each, Short total 55–60 s. Hook = a curious question.
+   - `next.text` = "Tiếp theo: *<next plan title>*".
+   - `era` = the plan entry's era.
+5. Check frames: `python3 engine.py test specs/NNN.json short <6–10 times>` then Read `test.jpg`. Fix overlaps, off-screen pins, wrong places. Also check `long` once.
+6. Render: `python3 engine.py short specs/NNN.json out/NNN_short.mp4` (≈6 min). Long segments are NOT stored; they are re-rendered from specs by build_long.py.
+7. Publish the file at a public URL (orphan branch `media`, force-pushed, only today's file):
+   ```
+   rm -rf /tmp/media && mkdir -p /tmp/media/videos && cd /tmp/media && git init -q -b media
+   git remote add origin https://github.com/bjhpig2-hub/ban-do-su-viet
+   cp <repo>/engine/out/NNN_short.mp4 videos/NNN.mp4 && git add . && git -c user.name=bjhpig2-hub -c user.email=bjhpig2-hub@users.noreply.github.com commit -qm "media NNN" && git push -f origin media
+   SHA=$(git rev-parse HEAD)   # URL: https://raw.githubusercontent.com/bjhpig2-hub/ban-do-su-viet/$SHA/videos/NNN.mp4
+   ```
+8. Upload with Windsor.ai (connector `youtube`, account `168765`, action `upload_video`):
+   `privacy_status: "private"`, `publish_at: "<tomorrow>T08:00:00+07:00"`, `made_for_kids: false`, `category_id: "27"`,
+   title `"<hook question> | <topic>"` (≤100 chars, Vietnamese, NO episode number),
+   description: 2–3 Vietnamese lines about the episode (+ the estimate/legend note when relevant) + blank line + "Tiếp theo: …" + blank line +
+   "🗺️ Biệt Đội Bản Đồ Việt – lịch sử Việt Nam qua từng tấm bản đồ.\n📅 Video mới lúc 8 giờ sáng mỗi ngày." + blank line + 3–4 hashtags incl. #lichsuvietnam #shorts,
+   tags: 8–10 Vietnamese keywords (plain words, no "#").
+   - If Windsor answers that the daily upload limit is reached (team limit: 1 upload/day, resets 00:00 Pacific = 15:00 UTC+7): if the built-in browser tools (`Claude_Browser__*`) are available and signed in to the channel, upload in YouTube Studio instead (open `studio.youtube.com/channel/UC3iWd8s4haRBiHhkTNDXovg/videos/upload?d=ud`, then in the page: `fetch(rawURL)` → `new File([blob], …)` → `DataTransfer` → set `input[name=Filedata].files` and dispatch `change`; fill title/description, "not made for kids", Visibility → Schedule tomorrow 오전 8:00, local time GMT+7). Otherwise send the mp4 to the owner with the title/description/tags and say plainly that the upload limit blocked it.
+9. Append `{"slug","publish","video_id","via"}` to `episodes.json`; commit spec + episodes.json to `main` and push.
+10. If this episode is the last of its era: `python3 build_long.py "<era>" out/long.mp4`, push it the same way, upload it public (or scheduled 20:00 today) with the chapter list in the description, and tell the owner.
+11. Report in Korean (3–5 lines): topic, scheduled time + link, anything that failed. Never claim a step worked if it did not.
+
+## Hard rules
+- No episode numbers (Tập 1, Nº…) anywhere: video, title, description.
+- Never draw modern borders or any foreign claim line in the sea. The sea is "Biển Đông"; Hoàng Sa / Trường Sa belong to Việt Nam.
+- Stay neutral and factual; for the 20th century follow mainstream Vietnamese historiography and avoid contemporary politics.
+- Do not change existing episodes' specs once published (the long videos are built from them).

@@ -1,0 +1,6 @@
+engine/data/
+engine/fonts/
+engine/out/
+engine/test*.jpg
+__pycache__/
+*.mp4

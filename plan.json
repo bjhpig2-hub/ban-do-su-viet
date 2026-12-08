@@ -1,0 +1,335 @@
+{
+ "note": "Thứ tự phát hành. Mỗi thời kỳ ghép thành 1 video dài khi xong tập cuối của thời kỳ.",
+ "episodes": [
+  {
+   "slug": "001-van-lang",
+   "era": "Thời dựng nước",
+   "title": "Văn Lang – nhà nước đầu tiên"
+  },
+  {
+   "slug": "002-au-lac",
+   "era": "Thời dựng nước",
+   "title": "An Dương Vương, Cổ Loa và nỏ thần"
+  },
+  {
+   "slug": "003-hai-ba-trung",
+   "era": "Bắc thuộc",
+   "title": "Nhà Hán đô hộ & Hai Bà Trưng khởi nghĩa (40)"
+  },
+  {
+   "slug": "004-ma-vien",
+   "era": "Bắc thuộc",
+   "title": "Mã Viện đánh Hai Bà – Lãng Bạc, Cấm Khê (42–43)"
+  },
+  {
+   "slug": "005-ba-trieu",
+   "era": "Bắc thuộc",
+   "title": "Bà Triệu khởi nghĩa (248)"
+  },
+  {
+   "slug": "006-ly-bi",
+   "era": "Bắc thuộc",
+   "title": "Lý Bí và nước Vạn Xuân (544)"
+  },
+  {
+   "slug": "007-trieu-quang-phuc",
+   "era": "Bắc thuộc",
+   "title": "Triệu Quang Phục – đầm Dạ Trạch"
+  },
+  {
+   "slug": "008-mai-thuc-loan",
+   "era": "Bắc thuộc",
+   "title": "Mai Thúc Loan – Mai Hắc Đế (713/722)"
+  },
+  {
+   "slug": "009-phung-hung",
+   "era": "Bắc thuộc",
+   "title": "Phùng Hưng – Bố Cái Đại Vương (766–791)"
+  },
+  {
+   "slug": "010-khuc-thua-du",
+   "era": "Bắc thuộc",
+   "title": "Khúc Thừa Dụ giành quyền tự chủ (905)"
+  },
+  {
+   "slug": "011-duong-dinh-nghe",
+   "era": "Bắc thuộc",
+   "title": "Dương Đình Nghệ đánh Nam Hán (931)"
+  },
+  {
+   "slug": "012-bach-dang-938",
+   "era": "Bắc thuộc",
+   "title": "Ngô Quyền – chiến thắng Bạch Đằng (938)"
+  },
+  {
+   "slug": "013-loan-12-su-quan",
+   "era": "Buổi đầu độc lập",
+   "title": "Nhà Ngô và loạn 12 sứ quân"
+  },
+  {
+   "slug": "014-dai-co-viet",
+   "era": "Buổi đầu độc lập",
+   "title": "Đinh Bộ Lĩnh – nước Đại Cồ Việt (968)"
+  },
+  {
+   "slug": "015-le-hoan-chong-tong",
+   "era": "Buổi đầu độc lập",
+   "title": "Lê Hoàn đánh Tống (981)"
+  },
+  {
+   "slug": "016-le-hoan-champa",
+   "era": "Buổi đầu độc lập",
+   "title": "Lê Hoàn đánh Chiêm Thành (982)"
+  },
+  {
+   "slug": "017-doi-do-thang-long",
+   "era": "Nhà Lý",
+   "title": "Lý Công Uẩn dời đô ra Thăng Long (1010)"
+  },
+  {
+   "slug": "018-quoc-hieu-dai-viet",
+   "era": "Nhà Lý",
+   "title": "Quốc hiệu Đại Việt (1054)"
+  },
+  {
+   "slug": "019-van-mieu",
+   "era": "Nhà Lý",
+   "title": "Văn Miếu và khoa thi đầu tiên (1070, 1075)"
+  },
+  {
+   "slug": "020-ung-chau",
+   "era": "Nhà Lý",
+   "title": "Lý Thường Kiệt đánh Ung Châu (1075)"
+  },
+  {
+   "slug": "021-nhu-nguyet",
+   "era": "Nhà Lý",
+   "title": "Phòng tuyến sông Như Nguyệt (1077)"
+  },
+  {
+   "slug": "022-ba-chau-1069",
+   "era": "Nhà Lý",
+   "title": "Ba châu Địa Lý, Ma Linh, Bố Chính (1069)"
+  },
+  {
+   "slug": "023-ly-chieu-hoang",
+   "era": "Nhà Lý",
+   "title": "Lý Chiêu Hoàng – nhà Lý kết thúc (1225)"
+  },
+  {
+   "slug": "024-nha-tran",
+   "era": "Nhà Trần",
+   "title": "Nhà Trần ra đời"
+  },
+  {
+   "slug": "025-mong-co-1258",
+   "era": "Nhà Trần",
+   "title": "Kháng chiến chống Mông Cổ lần 1 (1258)"
+  },
+  {
+   "slug": "026-dien-hong",
+   "era": "Nhà Trần",
+   "title": "Hội nghị Bình Than & Diên Hồng (1282–1284)"
+  },
+  {
+   "slug": "027-nguyen-1285",
+   "era": "Nhà Trần",
+   "title": "Kháng chiến chống Nguyên lần 2 (1285)"
+  },
+  {
+   "slug": "028-bach-dang-1288",
+   "era": "Nhà Trần",
+   "title": "Bạch Đằng 1288"
+  },
+  {
+   "slug": "029-o-ly",
+   "era": "Nhà Trần",
+   "title": "Huyền Trân và hai châu Ô, Lý (1306)"
+  },
+  {
+   "slug": "030-che-bong-nga",
+   "era": "Nhà Trần",
+   "title": "Nhà Trần suy yếu & Chế Bồng Nga"
+  },
+  {
+   "slug": "031-dai-ngu",
+   "era": "Nhà Hồ và thời Minh thuộc",
+   "title": "Hồ Quý Ly và nước Đại Ngu (1400)"
+  },
+  {
+   "slug": "032-minh-xam-luoc",
+   "era": "Nhà Hồ và thời Minh thuộc",
+   "title": "Nhà Minh xâm lược (1407)"
+  },
+  {
+   "slug": "033-lam-son",
+   "era": "Nhà Lê sơ",
+   "title": "Khởi nghĩa Lam Sơn (1418)"
+  },
+  {
+   "slug": "034-chi-lang",
+   "era": "Nhà Lê sơ",
+   "title": "Chi Lăng – Xương Giang (1427)"
+  },
+  {
+   "slug": "035-binh-ngo-dai-cao",
+   "era": "Nhà Lê sơ",
+   "title": "Bình Ngô đại cáo (1428)"
+  },
+  {
+   "slug": "036-le-thanh-tong",
+   "era": "Nhà Lê sơ",
+   "title": "Lê Thánh Tông và luật Hồng Đức"
+  },
+  {
+   "slug": "037-champa-1471",
+   "era": "Nhà Lê sơ",
+   "title": "Đại Việt đánh Champa (1471)"
+  },
+  {
+   "slug": "038-nha-mac",
+   "era": "Nam – Bắc triều, Trịnh – Nguyễn",
+   "title": "Nhà Mạc lên ngôi (1527)"
+  },
+  {
+   "slug": "039-nam-bac-trieu",
+   "era": "Nam – Bắc triều, Trịnh – Nguyễn",
+   "title": "Nam triều – Bắc triều"
+  },
+  {
+   "slug": "040-nguyen-hoang",
+   "era": "Nam – Bắc triều, Trịnh – Nguyễn",
+   "title": "Nguyễn Hoàng vào Thuận Hóa (1558)"
+  },
+  {
+   "slug": "041-song-gianh",
+   "era": "Nam – Bắc triều, Trịnh – Nguyễn",
+   "title": "Trịnh – Nguyễn phân tranh, sông Gianh"
+  },
+  {
+   "slug": "042-hoi-an",
+   "era": "Nam – Bắc triều, Trịnh – Nguyễn",
+   "title": "Thương cảng Hội An"
+  },
+  {
+   "slug": "043-gia-dinh-1698",
+   "era": "Nam – Bắc triều, Trịnh – Nguyễn",
+   "title": "Lập phủ Gia Định (1698)"
+  },
+  {
+   "slug": "044-ha-tien",
+   "era": "Nam – Bắc triều, Trịnh – Nguyễn",
+   "title": "Mạc Cửu và trấn Hà Tiên"
+  },
+  {
+   "slug": "045-mui-ca-mau",
+   "era": "Nam – Bắc triều, Trịnh – Nguyễn",
+   "title": "Hoàn tất mở đất Nam Bộ"
+  },
+  {
+   "slug": "046-tay-son",
+   "era": "Tây Sơn",
+   "title": "Khởi nghĩa Tây Sơn (1771)"
+  },
+  {
+   "slug": "047-rach-gam",
+   "era": "Tây Sơn",
+   "title": "Rạch Gầm – Xoài Mút (1785)"
+  },
+  {
+   "slug": "048-diet-trinh",
+   "era": "Tây Sơn",
+   "title": "Tây Sơn ra Bắc diệt Trịnh (1786)"
+  },
+  {
+   "slug": "049-dong-da",
+   "era": "Tây Sơn",
+   "title": "Ngọc Hồi – Đống Đa (1789)"
+  },
+  {
+   "slug": "050-quang-trung",
+   "era": "Tây Sơn",
+   "title": "Quang Trung qua đời, Tây Sơn suy yếu"
+  },
+  {
+   "slug": "051-gia-long",
+   "era": "Nhà Nguyễn",
+   "title": "Nguyễn Ánh – Gia Long thống nhất (1802)"
+  },
+  {
+   "slug": "052-quoc-hieu-viet-nam",
+   "era": "Nhà Nguyễn",
+   "title": "Quốc hiệu Việt Nam (1804)"
+  },
+  {
+   "slug": "053-kinh-thanh-hue",
+   "era": "Nhà Nguyễn",
+   "title": "Kinh thành Huế"
+  },
+  {
+   "slug": "054-dai-nam",
+   "era": "Nhà Nguyễn",
+   "title": "Minh Mạng – lãnh thổ Đại Nam rộng nhất"
+  },
+  {
+   "slug": "055-hoang-sa",
+   "era": "Nhà Nguyễn",
+   "title": "Hải đội Hoàng Sa"
+  },
+  {
+   "slug": "056-da-nang-1858",
+   "era": "Nhà Nguyễn",
+   "title": "Pháp nổ súng ở Đà Nẵng (1858)"
+  },
+  {
+   "slug": "057-mat-nam-ky",
+   "era": "Nhà Nguyễn",
+   "title": "Mất Nam Kỳ (1862–1867)"
+  },
+  {
+   "slug": "058-bac-ky",
+   "era": "Nhà Nguyễn",
+   "title": "Pháp đánh Bắc Kỳ (1873, 1882)"
+  },
+  {
+   "slug": "059-hoa-uoc-1884",
+   "era": "Nhà Nguyễn",
+   "title": "Hòa ước 1883–1884"
+  },
+  {
+   "slug": "060-can-vuong",
+   "era": "Nhà Nguyễn",
+   "title": "Phong trào Cần Vương (1885)"
+  },
+  {
+   "slug": "061-dong-duong",
+   "era": "Nhà Nguyễn",
+   "title": "Liên bang Đông Dương thuộc Pháp (1887)"
+  },
+  {
+   "slug": "062-dong-du",
+   "era": "Nhà Nguyễn",
+   "title": "Phan Bội Châu và phong trào Đông Du"
+  },
+  {
+   "slug": "063-duy-tan",
+   "era": "Nhà Nguyễn",
+   "title": "Phan Châu Trinh và phong trào Duy Tân"
+  },
+  {
+   "slug": "064-yen-bai",
+   "era": "Nhà Nguyễn",
+   "title": "Khởi nghĩa Yên Bái (1930)"
+  },
+  {
+   "slug": "065-nan-doi-1945",
+   "era": "Nhà Nguyễn",
+   "title": "Nạn đói năm Ất Dậu (1945)"
+  },
+  {
+   "slug": "066-thang-tam-1945",
+   "era": "Nhà Nguyễn",
+   "title": "Cách mạng tháng Tám và ngày 2/9/1945"
+  }
+ ]
+}

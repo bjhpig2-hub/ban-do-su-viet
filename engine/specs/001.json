@@ -1,0 +1,508 @@
+{
+ "slug": "001-van-lang",
+ "era": "Thời dựng nước",
+ "title_vi": "Văn Lang – nhà nước đầu tiên của người Việt",
+ "music_seed": 1,
+ "hook": {
+  "dur": 5.2,
+  "cam_from": [
+   108.6,
+   15.0,
+   17.0
+  ],
+  "cam": [
+   106.1,
+   20.3,
+   7.6
+  ],
+  "text": "Nhà nước *đầu tiên* của người Việt tên là gì?"
+ },
+ "beats": [
+  {
+   "dur": 4.4,
+   "cam": [
+    106.2,
+    20.6,
+    6.6
+   ],
+   "cap": "Theo truyền thuyết, *Lạc Long Quân* thuộc giống Rồng, sống dưới biển.",
+   "do": [
+    {
+     "type": "text",
+     "pos": [
+      108.6,
+      17.6
+     ],
+     "text": "BIỂN ĐÔNG",
+     "hold": 0,
+     "t": 0.2
+    },
+    {
+     "type": "orb",
+     "pos": [
+      107.35,
+      20.05
+     ],
+     "color": "sea",
+     "label": "Lạc Long Quân",
+     "hold": 2,
+     "to": [
+      105.4,
+      21.32
+     ],
+     "move": 1.6
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.2,
+    20.6,
+    6.6
+   ],
+   "cap": "Ông kết duyên cùng *Âu Cơ* thuộc giống Tiên, sống trên núi cao.",
+   "do": [
+    {
+     "type": "orb",
+     "pos": [
+      103.75,
+      22.35
+     ],
+     "color": "gold",
+     "label": "Âu Cơ",
+     "hold": 1,
+     "to": [
+      105.4,
+      21.32
+     ],
+     "move": 1.6
+    }
+   ]
+  },
+  {
+   "dur": 4.2,
+   "cam": [
+    105.6,
+    21.0,
+    5.2
+   ],
+   "cap": "Âu Cơ sinh ra *một bọc trăm trứng*, nở thành 100 người con.",
+   "do": [
+    {
+     "type": "burst",
+     "pos": [
+      105.4,
+      21.32
+     ],
+     "n": 100,
+     "counter": true,
+     "t": 0.0,
+     "hold": 2,
+     "split_at": 4.3,
+     "split": [
+      {
+       "pos": [
+        107.4,
+        20.0
+       ],
+       "color": "sea",
+       "label": "50 · xuống biển"
+      },
+      {
+       "pos": [
+        103.9,
+        22.2
+       ],
+       "color": "gold",
+       "label": "50 · lên núi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.9,
+   "cam": [
+    105.6,
+    21.0,
+    5.2
+   ],
+   "cap": "*50 người* theo cha xuống biển, *50 người* theo mẹ lên núi."
+  },
+  {
+   "dur": 4.3,
+   "cam": [
+    105.42,
+    21.28,
+    2.9
+   ],
+   "cap": "Người con trưởng theo mẹ về Phong Châu, được tôn làm vua: *Hùng Vương*.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.4,
+      21.32
+     ],
+     "label": "Phong Châu",
+     "hold": 0
+    },
+    {
+     "type": "chip",
+     "text": "THỜI HÙNG VƯƠNG",
+     "hold": 5
+    },
+    {
+     "type": "river",
+     "key": "Hong",
+     "label": "Sông Hồng",
+     "label_pos": [
+      104.15,
+      22.25
+     ],
+     "t": 1.0,
+     "hold": 0
+    },
+    {
+     "type": "river",
+     "key": "Da",
+     "label": "Sông Đà",
+     "label_pos": [
+      104.4,
+      21.15
+     ],
+     "t": 1.6,
+     "hold": 0
+    },
+    {
+     "type": "river",
+     "key": "Lo",
+     "label": "Sông Lô",
+     "label_pos": [
+      105.45,
+      22.45
+     ],
+     "t": 2.2,
+     "hold": 0
+    }
+   ]
+  },
+  {
+   "dur": 4.2,
+   "cam": [
+    105.42,
+    21.28,
+    2.7
+   ],
+   "cap": "Nước được đặt tên là *Văn Lang*, kinh đô ở *Phong Châu* (nay thuộc Phú Thọ).",
+   "do": [
+    {
+     "type": "title",
+     "text": "VĂN LANG",
+     "hold": 3,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.6,
+    20.35,
+    6.9
+   ],
+   "cap": "Văn Lang trải dài theo lưu vực *sông Hồng*, *sông Mã* và *sông Cả*.",
+   "do": [
+    {
+     "type": "region",
+     "id": "vl",
+     "poly": [
+      [
+       103.4,
+       21.6
+      ],
+      [
+       103.6,
+       22.5
+      ],
+      [
+       104.6,
+       22.95
+      ],
+      [
+       105.6,
+       23.0
+      ],
+      [
+       106.6,
+       22.85
+      ],
+      [
+       107.5,
+       22.1
+      ],
+      [
+       108.2,
+       21.5
+      ],
+      [
+       107.6,
+       20.6
+      ],
+      [
+       106.7,
+       19.6
+      ],
+      [
+       106.2,
+       18.5
+      ],
+      [
+       106.5,
+       17.95
+      ],
+      [
+       105.8,
+       18.05
+      ],
+      [
+       105.0,
+       18.75
+      ],
+      [
+       104.3,
+       19.3
+      ],
+      [
+       103.9,
+       20.1
+      ],
+      [
+       103.5,
+       20.8
+      ]
+     ],
+     "color": "gold",
+     "grow_from": [
+      105.4,
+      21.32
+     ],
+     "note": "Phạm vi ước tính",
+     "note_pos": [
+      104.2,
+      18.6
+     ],
+     "hold": 0,
+     "t": 0.1
+    },
+    {
+     "type": "river",
+     "key": "Ma",
+     "label": "Sông Mã",
+     "label_pos": [
+      104.75,
+      20.85
+     ],
+     "t": 1.2,
+     "hold": 0
+    },
+    {
+     "type": "river",
+     "key": "Ca",
+     "label": "Sông Cả",
+     "label_pos": [
+      104.95,
+      19.3
+     ],
+     "t": 1.8,
+     "hold": 0
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    105.6,
+    20.3,
+    6.5
+   ],
+   "cap": "Cả nước chia làm *15 bộ*, đứng đầu mỗi bộ là *Lạc tướng*.",
+   "do": [
+    {
+     "type": "dots",
+     "points": [
+      [
+       105.42,
+       21.32
+      ],
+      [
+       105.0,
+       21.9
+      ],
+      [
+       105.9,
+       21.6
+      ],
+      [
+       106.3,
+       21.0
+      ],
+      [
+       105.8,
+       20.9
+      ],
+      [
+       104.6,
+       21.3
+      ],
+      [
+       106.7,
+       21.6
+      ],
+      [
+       105.3,
+       22.5
+      ],
+      [
+       106.2,
+       22.3
+      ],
+      [
+       105.7,
+       20.3
+      ],
+      [
+       105.2,
+       19.9
+      ],
+      [
+       105.6,
+       19.4
+      ],
+      [
+       105.3,
+       18.9
+      ],
+      [
+       105.9,
+       18.6
+      ],
+      [
+       104.5,
+       20.3
+      ]
+     ],
+     "color": "red",
+     "hold": 1,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    105.78,
+    19.82,
+    2.8
+   ],
+   "cap": "Người Văn Lang trồng *lúa nước* và rất giỏi *đúc đồng*.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.78,
+      19.8
+     ],
+     "label": "Làng Đông Sơn (Thanh Hóa)",
+     "color": "dark",
+     "hold": 2,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.78,
+    19.82,
+    2.6
+   ],
+   "cap": "*Trống đồng Đông Sơn* là dấu tích nổi bật nhất của thời kỳ này.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "drum",
+     "title": "TRỐNG ĐỒNG ĐÔNG SƠN",
+     "t": 0.0
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "cam": [
+    105.9,
+    21.2,
+    6.8
+   ],
+   "cap": "Khoảng năm 257 TCN, *Thục Phán*, thủ lĩnh người Âu Việt, đánh bại vua Hùng cuối cùng.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "KHOẢNG NĂM 257 TCN",
+     "hold": 2
+    },
+    {
+     "type": "arrow",
+     "from": [
+      106.4,
+      23.6
+     ],
+     "to": [
+      105.42,
+      21.45
+     ],
+     "label": "Thục Phán",
+     "hold": 2,
+     "t": 0.6,
+     "bend": -0.2,
+     "label_hold": 2.6
+    }
+   ]
+  },
+  {
+   "dur": 2.8,
+   "cam": [
+    105.9,
+    21.2,
+    6.3
+   ],
+   "cap": "Văn Lang khép lại. Nước *Âu Lạc* ra đời.",
+   "do": [
+    {
+     "type": "recolor",
+     "id": "vl",
+     "color": "red",
+     "t": 0.0
+    },
+    {
+     "type": "title",
+     "text": "ÂU LẠC",
+     "color": "red",
+     "hold": 2,
+     "t": 0.2
+    }
+   ]
+  }
+ ],
+ "next": {
+  "dur": 4.0,
+  "cam": [
+   106.3,
+   20.2,
+   7.4
+  ],
+  "outro": "Mùng 10 tháng 3 âm lịch hằng năm là ngày *Giỗ Tổ Hùng Vương*.",
+  "text": "Tiếp theo: *An Dương Vương* và nỏ thần"
+ }
+}
