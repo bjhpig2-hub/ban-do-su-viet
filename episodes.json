@@ -14,13 +14,8 @@
  {
   "slug": "003-hai-ba-trung",
   "publish": "2026-12-10T08:00+07:00",
-  "video_id": "nNFecwIraa0",
-  "via": "windsor"
- },
- {
-  "slug": "004-ma-vien",
-  "publish": "2026-12-11T08:00+07:00",
-  "video_id": "cjqYD34Xmoo",
-  "via": "windsor"
+  "video_id": null,
+  "via": "manual-pending",
+  "note": "merged 003+004; old uploads nNFecwIraa0, cjqYD34Xmoo moved to private 2027-12-31, to delete"
  }
 ]
