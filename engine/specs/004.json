@@ -1,0 +1,585 @@
+{
+ "slug": "004-ma-vien",
+ "era": "Bắc thuộc",
+ "title_vi": "Mã Viện đánh Hai Bà – Lãng Bạc, Cấm Khê (42–43)",
+ "music_seed": 4,
+ "start_cam": [
+  106.6,
+  21.3,
+  7.4
+ ],
+ "hook": {
+  "dur": 5.0,
+  "cam_from": [
+   106.6,
+   21.3,
+   7.4
+  ],
+  "cam": [
+   107.4,
+   21.4,
+   6.0
+  ],
+  "text": "Hai Bà Trưng đã đương đầu với *đại quân Hán* ra sao?"
+ },
+ "beats": [
+  {
+   "dur": 4.4,
+   "cam": [
+    107.6,
+    21.5,
+    6.2
+   ],
+   "cap": "Năm 42, nhà Hán sai *Mã Viện*, tướng Phục Ba, đem đại quân sang đánh Hai Bà.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "Năm 42",
+     "hold": 3
+    },
+    {
+     "type": "text",
+     "pos": [
+      108.6,
+      20.2
+     ],
+     "text": "BIỂN ĐÔNG",
+     "hold": 2
+    },
+    {
+     "type": "pin",
+     "pos": [
+      109.2,
+      21.66
+     ],
+     "label": "Hợp Phố",
+     "color": "dark",
+     "pulse": false,
+     "hold": 2,
+     "t": 0.4
+    },
+    {
+     "type": "orb",
+     "pos": [
+      109.0,
+      21.3
+     ],
+     "color": "purple",
+     "label": "Mã Viện",
+     "hold": 1,
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    107.5,
+    21.3,
+    6.2
+   ],
+   "cap": "Sử chép quân Hán có khoảng *hai vạn người*, cùng *hai nghìn* xe, thuyền.",
+   "do": [
+    {
+     "type": "boats",
+     "path": [
+      [
+       109.1,
+       21.5
+      ],
+      [
+       108.6,
+       21.45
+      ],
+      [
+       107.9,
+       21.3
+      ],
+      [
+       107.3,
+       20.95
+      ],
+      [
+       106.85,
+       20.8
+      ]
+     ],
+     "n": 6,
+     "color": "purple",
+     "dur": 3.4,
+     "hold": 1,
+     "t": 0.2
+    },
+    {
+     "type": "arrow",
+     "from": [
+      109.2,
+      21.66
+     ],
+     "to": [
+      106.1,
+      21.2
+     ],
+     "color": "purple",
+     "bend": -0.12,
+     "dur": 3.0,
+     "hold": 1,
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.2,
+    21.15,
+    3.2
+   ],
+   "cap": "Quân Hán tiến vào đồng bằng, đóng quân ở *Lãng Bạc*.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      106.02,
+      21.13
+     ],
+     "label": "Lãng Bạc",
+     "color": "red",
+     "hold": 3,
+     "t": 0.5,
+     "dy": 70
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       106.06,
+       21.16
+      ],
+      [
+       106.1,
+       21.12
+      ],
+      [
+       106.08,
+       21.09
+      ],
+      [
+       106.13,
+       21.15
+      ],
+      [
+       106.04,
+       21.1
+      ]
+     ],
+     "color": "purple",
+     "stagger": 0.12,
+     "hold": 1,
+     "t": 1.2
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.87,
+    21.15,
+    1.0
+   ],
+   "cap": "Hai Bà kéo quân từ *Mê Linh* ra nghênh chiến. Trận Lãng Bạc rất ác liệt.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.72,
+      21.19
+     ],
+     "label": "Mê Linh",
+     "color": "dark",
+     "pulse": false,
+     "hold": 2,
+     "t": 0.2
+    },
+    {
+     "type": "arrow",
+     "from": [
+      105.72,
+      21.19
+     ],
+     "to": [
+      105.98,
+      21.14
+     ],
+     "color": "gold",
+     "bend": 0.2,
+     "dur": 1.4,
+     "hold": 1,
+     "t": 0.5
+    },
+    {
+     "type": "battle",
+     "pos": [
+      106.02,
+      21.13
+     ],
+     "hold": 1,
+     "t": 2.0
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.87,
+    21.15,
+    1.0
+   ],
+   "cap": "Giặc đông, nghĩa quân lui về giữ *Cổ Loa* và *Mê Linh*.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.87,
+      21.115
+     ],
+     "label": "Cổ Loa",
+     "color": "dark",
+     "pulse": false,
+     "hold": 1,
+     "t": 0.3,
+     "dy": -64
+    },
+    {
+     "type": "arrow",
+     "from": [
+      106.0,
+      21.12
+     ],
+     "to": [
+      105.89,
+      21.11
+     ],
+     "color": "gold",
+     "bend": 0.15,
+     "dur": 1.0,
+     "hold": 1,
+     "t": 0.5
+    },
+    {
+     "type": "arrow",
+     "from": [
+      105.87,
+      21.12
+     ],
+     "to": [
+      105.73,
+      21.18
+     ],
+     "color": "gold",
+     "bend": 0.15,
+     "dur": 1.0,
+     "hold": 1,
+     "t": 1.7
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.58,
+    21.13,
+    2.2
+   ],
+   "cap": "Mã Viện đuổi theo. Nghĩa quân phải lui về *Cấm Khê*, nay thuộc vùng Ba Vì.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      105.72,
+      21.19
+     ],
+     "to": [
+      105.42,
+      21.08
+     ],
+     "color": "gold",
+     "bend": 0.15,
+     "dur": 1.2,
+     "hold": 1,
+     "t": 0.3
+    },
+    {
+     "type": "arrow",
+     "from": [
+      105.88,
+      21.2
+     ],
+     "to": [
+      105.52,
+      21.16
+     ],
+     "color": "purple",
+     "label": "Mã Viện",
+     "bend": -0.15,
+     "dur": 1.6,
+     "hold": 1,
+     "t": 1.2
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.4,
+      21.07
+     ],
+     "label": "Cấm Khê",
+     "color": "red",
+     "hold": 3,
+     "t": 1.0,
+     "dy": 70
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.45,
+    21.1,
+    1.8
+   ],
+   "cap": "Nghĩa quân chiến đấu đến cùng. Năm 43, *Hai Bà hy sinh*.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "Năm 43",
+     "hold": 0
+    },
+    {
+     "type": "card",
+     "icon": "swords",
+     "title": "CẤM KHÊ",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.45,
+    21.1,
+    1.6
+   ],
+   "cap": "Tương truyền, Hai Bà gieo mình xuống *sông Hát* để không rơi vào tay giặc.",
+   "do": [
+    {
+     "type": "river",
+     "path": [
+      [
+       105.34,
+       21.22
+      ],
+      [
+       105.4,
+       21.16
+      ],
+      [
+       105.45,
+       21.1
+      ],
+      [
+       105.5,
+       21.03
+      ],
+      [
+       105.56,
+       20.96
+      ]
+     ],
+     "label": "Sông Hát",
+     "label_pos": [
+      105.5,
+      21.2
+     ],
+     "dur": 1.2,
+     "hold": 1,
+     "t": 0.2
+    },
+    {
+     "type": "orb",
+     "pos": [
+      105.38,
+      21.07
+     ],
+     "to": [
+      105.45,
+      21.1
+     ],
+     "move": 2.0,
+     "color": "gold",
+     "label": "Hai Bà Trưng",
+     "hold": 1,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.4,
+    21.0,
+    6.4
+   ],
+   "cap": "Sử Hán chép: quân Hán mắc *bệnh dịch*, chết tới bốn, năm phần mười.",
+   "do": [
+    {
+     "type": "title",
+     "text": "TỔN THẤT NẶNG",
+     "color": "red",
+     "hold": 1,
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.2,
+    20.4,
+    7.0
+   ],
+   "cap": "Nhà Hán lại đặt ách cai trị. Thời *Bắc thuộc lần thứ hai* bắt đầu.",
+   "do": [
+    {
+     "type": "region",
+     "id": "bt2",
+     "poly": [
+      [
+       103.5,
+       21.6
+      ],
+      [
+       103.7,
+       22.5
+      ],
+      [
+       104.6,
+       22.95
+      ],
+      [
+       105.5,
+       23.2
+      ],
+      [
+       105.9,
+       23.35
+      ],
+      [
+       106.7,
+       23.15
+      ],
+      [
+       107.5,
+       22.1
+      ],
+      [
+       108.0,
+       21.55
+      ],
+      [
+       107.6,
+       20.6
+      ],
+      [
+       106.7,
+       19.6
+      ],
+      [
+       106.2,
+       18.5
+      ],
+      [
+       106.5,
+       17.95
+      ],
+      [
+       105.8,
+       18.05
+      ],
+      [
+       105.0,
+       18.75
+      ],
+      [
+       104.3,
+       19.3
+      ],
+      [
+       103.9,
+       20.1
+      ],
+      [
+       103.5,
+       20.8
+      ]
+     ],
+     "color": "purple",
+     "grow_from": [
+      106.04,
+      21.04
+     ],
+     "note": "Phạm vi ước tính",
+     "note_pos": [
+      104.6,
+      22.7
+     ],
+     "hold": 1,
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.6,
+    21.1,
+    2.6
+   ],
+   "cap": "Nhưng Hai Bà sống mãi: nhân dân lập đền thờ ở *Hát Môn*, *Mê Linh* và nhiều nơi.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.42,
+      21.14
+     ],
+     "label": "Hát Môn",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.4,
+     "dy": 70
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.72,
+      21.19
+     ],
+     "label": "Mê Linh",
+     "color": "gold",
+     "hold": 1,
+     "t": 1.2
+    }
+   ]
+  }
+ ],
+ "next": {
+  "dur": 4.0,
+  "cam": [
+   105.9,
+   20.6,
+   5.0
+  ],
+  "outro": "Hai Bà ngã xuống, *ý chí vẫn còn*.",
+  "text": "Tiếp theo: *Bà Triệu khởi nghĩa*"
+ }
+}
