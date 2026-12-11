@@ -37,6 +37,10 @@ The owner speaks Korean: report to them in short, plain Korean.
 9. Append `{"slug","publish","video_id","via"}` to `episodes.json`; commit spec + episodes.json to `main` and push.
 10. If this episode is the last of its era: `python3 build_long.py "<era>" out/long.mp4`, push it the same way, upload it public (or scheduled 20:00 today) with the chapter list in the description, and tell the owner.
 11. Report in Korean (3–5 lines): topic, scheduled time + link, anything that failed. Never claim a step worked if it did not.
+12. **ALWAYS send the owner (the owner insists, every episode):**
+    - Thumbnails: write `engine/thumbs/NNN.json` (see the docstring of `engine/thumb.py`; short punchy Vietnamese text, a map scene of the episode) and run `python3 thumb.py thumbs/NNN.json out/NNN_thumb` → send `out/NNN_thumb_short.jpg` (1080×1920) and `out/NNN_thumb_16x9.jpg` (1280×720). Check them with Read first (no overlaps).
+    - In the report, each in its own code block so it can be copied: title, description, tags (comma-separated, no "#"), and a pinned comment in Vietnamese (a question that invites comments + "Bạn muốn xem tấm bản đồ nào tiếp theo?"), with a one-line Korean gloss of the pinned comment.
+    - Commit `engine/thumbs/NNN.json` with the spec.
 
 ## Hard rules
 - No episode numbers (Tập 1, Nº…) anywhere: video, title, description.
