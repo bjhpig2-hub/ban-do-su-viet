@@ -1,0 +1,506 @@
+{
+ "slug": "004-vi-tuyen-17",
+ "era": "Kháng chiến chống Mỹ",
+ "title_vi": "Vĩ tuyến 17 – một dòng sông chia đôi đất nước (1954)",
+ "music_seed": 5,
+ "start_cam": [
+  105.6,
+  21.1,
+  2.6
+ ],
+ "hook": {
+  "dur": 5.0,
+  "cam_from": [
+   105.6,
+   21.1,
+   2.6
+  ],
+  "cam": [
+   106.3,
+   17.6,
+   9.5
+  ],
+  "text": "Vì sao một dòng sông nhỏ lại chia đôi *cả đất nước*?"
+ },
+ "beats": [
+  {
+   "dur": 4.4,
+   "cam": [
+    103.4,
+    21.3,
+    3.4
+   ],
+   "cap": "Năm 1954, chiến thắng *Điện Biên Phủ* kết thúc chín năm kháng chiến chống Pháp.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "Năm 1954",
+     "hold": 2
+    },
+    {
+     "type": "battle",
+     "pos": [
+      103.02,
+      21.39
+     ],
+     "label": "Điện Biên Phủ",
+     "hold": 1,
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    104.5,
+    20.0,
+    6.0
+   ],
+   "cap": "Ở Genève, Thụy Sĩ, các bên đàm phán suốt *75 ngày đêm* về Đông Dương.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "scroll",
+     "title": "HỘI NGHỊ GENÈVE",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    106.2,
+    16.6,
+    10.0
+   ],
+   "cap": "Hiệp định ký ngày *21/7/1954*: đất nước tạm chia hai miền ở *vĩ tuyến 17*.",
+   "say": "Hiệp định ký ngày hai mươi mốt tháng bảy năm một nghìn chín trăm năm mươi tư: đất nước tạm chia hai miền ở vĩ tuyến mười bảy.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "21/7/1954",
+     "hold": 3
+    },
+    {
+     "type": "region",
+     "id": "v17",
+     "poly": [
+      [
+       106.08,
+       16.88
+      ],
+      [
+       107.6,
+       16.88
+      ],
+      [
+       107.6,
+       17.12
+      ],
+      [
+       106.08,
+       17.12
+      ]
+     ],
+     "color": "red",
+     "dim_outside": false,
+     "hold": 1,
+     "t": 0.4
+    },
+    {
+     "type": "text",
+     "pos": [
+      104.9,
+      20.4
+     ],
+     "text": "MIỀN BẮC",
+     "style": "land",
+     "hold": 1,
+     "t": 1.6
+    },
+    {
+     "type": "text",
+     "pos": [
+      108.15,
+      15.2
+     ],
+     "text": "MIỀN NAM",
+     "style": "land",
+     "hold": 1,
+     "t": 2.0
+    },
+    {
+     "type": "text",
+     "pos": [
+      110.3,
+      13.0
+     ],
+     "text": "BIỂN ĐÔNG",
+     "hold": 1
+    },
+    {
+     "type": "text",
+     "pos": [
+      104.4,
+      17.45
+     ],
+     "text": "VĨ TUYẾN 17",
+     "style": "land",
+     "hold": 1,
+     "t": 1.3
+    },
+    {
+     "type": "region",
+     "id": "v172",
+     "poly": [
+      [
+       106.08,
+       16.88
+      ],
+      [
+       107.6,
+       16.88
+      ],
+      [
+       107.6,
+       17.12
+      ],
+      [
+       106.08,
+       17.12
+      ]
+     ],
+     "color": "red",
+     "dim_outside": false,
+     "hold": 1,
+     "t": 0.4
+    },
+    {
+     "type": "region",
+     "id": "v173",
+     "poly": [
+      [
+       106.08,
+       16.88
+      ],
+      [
+       107.6,
+       16.88
+      ],
+      [
+       107.6,
+       17.12
+      ],
+      [
+       106.08,
+       17.12
+      ]
+     ],
+     "color": "red",
+     "dim_outside": false,
+     "hold": 1,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    107.0,
+    17.0,
+    1.4
+   ],
+   "cap": "Giới tuyến chạy theo *sông Bến Hải*, ở Quảng Trị, qua cây *cầu Hiền Lương*.",
+   "do": [
+    {
+     "type": "river",
+     "key": "BenHai",
+     "label": "Sông Bến Hải",
+     "label_pos": [
+      106.85,
+      17.06
+     ],
+     "dur": 1.0,
+     "hold": 1,
+     "t": 0.2
+    },
+    {
+     "type": "pin",
+     "pos": [
+      107.05,
+      17.0
+     ],
+     "label": "Cầu Hiền Lương",
+     "color": "gold",
+     "hold": 1,
+     "t": 1.0,
+     "dy": 70
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.6,
+    17.0,
+    6.5
+   ],
+   "cap": "Trong *300 ngày*, lực lượng hai bên phải tập kết về hai miền.",
+   "say": "Trong ba trăm ngày, lực lượng hai bên phải tập kết về hai miền.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      106.6,
+      15.6
+     ],
+     "to": [
+      105.7,
+      19.2
+     ],
+     "color": "gold",
+     "label": "Ra Bắc",
+     "bend": 0.4,
+     "dur": 1.8,
+     "hold": 1,
+     "t": 0.4
+    },
+    {
+     "type": "arrow",
+     "from": [
+      106.3,
+      19.6
+     ],
+     "to": [
+      107.6,
+      15.2
+     ],
+     "color": "blue",
+     "label": "Vào Nam",
+     "bend": 0.4,
+     "dur": 1.8,
+     "hold": 1,
+     "t": 1.2
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.4,
+    16.8,
+    9.0
+   ],
+   "cap": "Hiệp định hẹn: tháng 7/1956 sẽ *tổng tuyển cử* để thống nhất đất nước.",
+   "say": "Hiệp định hẹn: tháng bảy năm một nghìn chín trăm năm mươi sáu sẽ tổng tuyển cử để thống nhất đất nước.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "7/1956",
+     "hold": 1
+    },
+    {
+     "type": "title",
+     "text": "THÁNG 7/1956",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.4,
+    16.8,
+    9.0
+   ],
+   "cap": "Nhưng cuộc tổng tuyển cử ấy *đã không bao giờ diễn ra*.",
+   "do": [
+    {
+     "type": "region",
+     "id": "v17b",
+     "poly": [
+      [
+       106.08,
+       16.88
+      ],
+      [
+       107.6,
+       16.88
+      ],
+      [
+       107.6,
+       17.12
+      ],
+      [
+       106.08,
+       17.12
+      ]
+     ],
+     "color": "red",
+     "dim_outside": false,
+     "hold": 1,
+     "t": 0.3
+    },
+    {
+     "type": "region",
+     "id": "v17b2",
+     "poly": [
+      [
+       106.08,
+       16.88
+      ],
+      [
+       107.6,
+       16.88
+      ],
+      [
+       107.6,
+       17.12
+      ],
+      [
+       106.08,
+       17.12
+      ]
+     ],
+     "color": "red",
+     "dim_outside": false,
+     "hold": 1,
+     "t": 0.3
+    },
+    {
+     "type": "region",
+     "id": "v17b3",
+     "poly": [
+      [
+       106.08,
+       16.88
+      ],
+      [
+       107.6,
+       16.88
+      ],
+      [
+       107.6,
+       17.12
+      ],
+      [
+       106.08,
+       17.12
+      ]
+     ],
+     "color": "red",
+     "dim_outside": false,
+     "hold": 1,
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    107.05,
+    17.0,
+    0.6
+   ],
+   "cap": "Cầu Hiền Lương bị chia đôi. Bờ Nam sơn lại nửa cầu, bờ Bắc sơn nửa kia *cùng màu*.",
+   "do": [
+    {
+     "type": "river",
+     "key": "BenHai",
+     "dur": 0.6,
+     "hold": 1,
+     "t": 0.1
+    },
+    {
+     "type": "pin",
+     "pos": [
+      107.05,
+      17.0
+     ],
+     "label": "Cầu Hiền Lương",
+     "color": "gold",
+     "hold": 2,
+     "t": 0.2,
+     "dy": 70,
+     "pulse": false
+    },
+    {
+     "type": "text",
+     "pos": [
+      107.05,
+      17.1
+     ],
+     "text": "BỜ BẮC",
+     "style": "land",
+     "hold": 1,
+     "t": 0.5
+    },
+    {
+     "type": "text",
+     "pos": [
+      107.05,
+      16.9
+     ],
+     "text": "BỜ NAM",
+     "style": "land",
+     "hold": 1,
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    107.05,
+    17.02,
+    1.0
+   ],
+   "cap": "Hai bờ còn thi nhau dựng *cột cờ*. Năm 1962, cột cờ bờ Bắc cao *38,6 mét*.",
+   "say": "Hai bờ còn thi nhau dựng cột cờ. Năm một nghìn chín trăm sáu mươi hai, cột cờ bờ Bắc cao ba mươi tám phẩy sáu mét.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "flag",
+     "title": "38,6 MÉT",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.6,
+    16.0,
+    13.0
+   ],
+   "cap": "Cuộc chia cắt kéo dài *21 năm*, đến năm 1975 mới kết thúc.",
+   "say": "Cuộc chia cắt kéo dài hai mươi mốt năm, đến năm một nghìn chín trăm bảy mươi lăm mới kết thúc.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "1954 – 1975",
+     "hold": 0
+    },
+    {
+     "type": "title",
+     "text": "21 NĂM",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.8
+    }
+   ]
+  }
+ ],
+ "next": {
+  "dur": 4.0,
+  "cam": [
+   106.4,
+   16.5,
+   9.0
+  ],
+  "outro": "Một dòng sông, *hai bờ chờ đợi*.",
+  "text": "Tiếp theo: *Đường Trường Sơn – con đường xuyên rừng núi*"
+ }
+}

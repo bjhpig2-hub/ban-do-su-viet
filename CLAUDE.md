@@ -7,7 +7,9 @@ The owner speaks Korean: report to them in short, plain Korean.
 
 ## Daily run (produce the episode for TOMORROW 08:00)
 1. `cd engine && ./setup.sh` (downloads map data, fonts and the Vietnamese voice model; builds textures, ~1–2 min). It must print "voice ok" and no WARNING; if the voice model could not be downloaded, say so in the report.
-2. Next episode = the first entry of `plan.json` whose slug is not in `episodes.json`. Previous spec = highest-numbered file in `engine/specs/`.
+2. Next episode = the first entry of `plan.json` `episodes` whose slug is not in `episodes.json` (never take from `backlog`). If none is left, produce nothing: report in Korean that the series is finished and the owner should pick the next topics. Previous spec = highest-numbered file in `engine/specs/`.
+   - The owner wants every episode to feel different in CONTENT (same visual template is fine): each one answers its own question with its own angle (a place, a route, a number, an object, one scene). Do not repeat the previous episode's story or structure; vary the hook type and the map actions.
+   - 20th-century wars: use Vietnamese mainstream terms ("Kháng chiến chống Mỹ", "giải phóng miền Nam, thống nhất đất nước"), stay factual and neutral, no casualty-shock imagery, no contemporary politics.
 3. Research the facts with WebSearch (Vietnamese sources: nhandan.vn, Wikipedia vi, textbooks). Accuracy first. Legends are told as legends ("Theo truyền thuyết…"), uncertain dates as "Khoảng năm …".
 4. Write `engine/specs/NNN.json` following `engine/SPEC.md`:
    - `start_cam` and the hook's `cam_from` = previous spec's last beat `cam` (the long video must flow).

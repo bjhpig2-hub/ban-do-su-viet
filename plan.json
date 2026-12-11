@@ -1,5 +1,5 @@
 {
- "note": "Thứ tự phát hành. Mỗi thời kỳ ghép thành 1 video dài khi xong tập cuối của thời kỳ.",
+ "note": "Thứ tự phát hành. Mỗi thời kỳ (era) ghép thành 1 video dài khi xong tập cuối của thời kỳ. Mỗi tập phải có góc nhìn khác nhau (câu hỏi, địa điểm, con số, nhân vật...), không lặp lại nội dung tập trước.",
  "episodes": [
   {
    "slug": "001-van-lang",
@@ -16,6 +16,38 @@
    "era": "Bắc thuộc",
    "title": "Hai Bà Trưng khởi nghĩa và kháng chiến chống Mã Viện (40–43)"
   },
+  {
+   "slug": "004-vi-tuyen-17",
+   "era": "Kháng chiến chống Mỹ",
+   "title": "Vĩ tuyến 17 – một dòng sông chia đôi đất nước (1954)"
+  },
+  {
+   "slug": "005-truong-son",
+   "era": "Kháng chiến chống Mỹ",
+   "title": "Đường Trường Sơn – con đường xuyên rừng núi"
+  },
+  {
+   "slug": "006-tau-khong-so",
+   "era": "Kháng chiến chống Mỹ",
+   "title": "Đường Hồ Chí Minh trên biển – những con tàu không số"
+  },
+  {
+   "slug": "007-cu-chi",
+   "era": "Kháng chiến chống Mỹ",
+   "title": "Địa đạo Củ Chi – thành phố dưới lòng đất"
+  },
+  {
+   "slug": "008-ha-noi-12-ngay-dem",
+   "era": "Kháng chiến chống Mỹ",
+   "title": "Hà Nội – 12 ngày đêm tháng 12/1972"
+  },
+  {
+   "slug": "009-mua-xuan-1975",
+   "era": "Kháng chiến chống Mỹ",
+   "title": "55 ngày đêm mùa xuân 1975 – từ Buôn Ma Thuột đến Sài Gòn"
+  }
+ ],
+ "backlog": [
   {
    "slug": "005-ba-trieu",
    "era": "Bắc thuộc",
