@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")"
 mkdir -p data fonts
 NE=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
-for f in ne_10m_land ne_10m_rivers_lake_centerlines ne_10m_lakes; do
+for f in ne_10m_land ne_10m_rivers_lake_centerlines ne_10m_lakes ne_50m_admin_0_countries; do
   [ -s data/$f.geojson ] || curl -sSfL -o data/$f.geojson $NE/$f.geojson
 done
 GF=https://raw.githubusercontent.com/google/fonts/main/ofl

@@ -1,0 +1,161 @@
+{
+ "slug": "merc-001-kich-thuoc-that",
+ "era": "",
+ "title_vi": "Việt Nam to cỡ nào? Bản đồ Mercator đánh lừa mắt ta",
+ "music_seed": 7,
+ "start_cam": [
+  106.0,
+  16.0,
+  40.0
+ ],
+ "hook": {
+  "dur": 5.0,
+  "cam_from": [
+   106.0,
+   16.0,
+   40.0
+  ],
+  "cam": [
+   106.0,
+   16.0,
+   16.0
+  ],
+  "text": "Nếu đặt Việt Nam lên *Greenland*, nó sẽ to cỡ nào?"
+ },
+ "beats": [
+  {
+   "dur": 4.6,
+   "cam": [
+    45.0,
+    28.0,
+    150.0
+   ],
+   "cap": "Bản đồ thế giới quen thuộc dùng phép chiếu *Mercator*, có từ năm 1569."
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    45.0,
+    28.0,
+    150.0
+   ],
+   "cap": "Hình dạng được giữ đúng, nhưng càng xa *xích đạo*, đất đai càng bị phóng to."
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    106.0,
+    16.0,
+    16.0
+   ],
+   "cap": "Việt Nam gần xích đạo, nên trên bản đồ trông gần đúng *kích thước thật*."
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    127.5,
+    37.0,
+    19.0
+   ],
+   "vn": [
+    127.8,
+    37.0
+   ],
+   "cap": "Đặt lên *bán đảo Triều Tiên*: Việt Nam trông to gần *1,5 lần*.",
+   "say": "Đặt lên bán đảo Triều Tiên: Việt Nam trông to gần một rưỡi lần."
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    10.0,
+    48.0,
+    18.0
+   ],
+   "vn": [
+    10.0,
+    48.0
+   ],
+   "cap": "Sang *châu Âu*: to hơn *2 lần*."
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    -100.0,
+    58.0,
+    24.0
+   ],
+   "vn": [
+    -100.0,
+    58.0
+   ],
+   "cap": "Lên *Canada*: to hơn *3 lần*."
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    -41.0,
+    72.0,
+    52.0
+   ],
+   "vn": [
+    -41.0,
+    71.0
+   ],
+   "cap": "Đến *Greenland*: to gấp khoảng *10 lần*! Nhưng diện tích thật vẫn không đổi."
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    -58.0,
+    -12.0,
+    34.0
+   ],
+   "vn": [
+    -58.0,
+    -12.0
+   ],
+   "cap": "Về *Nam Mỹ*, gần xích đạo: Việt Nam lại trở về gần đúng cỡ."
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    20.0,
+    3.0,
+    48.0
+   ],
+   "vn": [
+    20.0,
+    3.0
+   ],
+   "cap": "Ở giữa *châu Phi*, Việt Nam còn trông nhỏ đi một chút."
+  },
+  {
+   "dur": 5.0,
+   "cam": [
+    -22.0,
+    30.0,
+    140.0
+   ],
+   "gl": [
+    20.0,
+    8.0
+   ],
+   "cap": "Greenland trên bản đồ trông to ngang châu Phi, nhưng châu Phi thật ra lớn gấp *14 lần*.",
+   "vn": [
+    106.08,
+    16.6
+   ],
+   "cap_y": 1640
+  }
+ ],
+ "next": {
+  "dur": 4.5,
+  "cam": [
+   60.0,
+   25.0,
+   130.0
+  ],
+  "outro": "Diện tích thật không đổi, chỉ có *bản đồ* đánh lừa mắt ta.",
+  "text": "Đăng ký kênh để xem *tấm bản đồ tiếp theo*."
+ }
+}
