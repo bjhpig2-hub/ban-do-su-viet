@@ -1,0 +1,479 @@
+{
+ "slug": "s1-001-con-rong-chau-tien",
+ "era": "Truyền thuyết dựng nước",
+ "title_vi": "Lạc Long Quân và Âu Cơ – Con Rồng cháu Tiên",
+ "music_seed": 11,
+ "start_cam": [
+  106.5,
+  19.0,
+  12.0
+ ],
+ "hook": {
+  "dur": 5.0,
+  "cam_from": [
+   106.5,
+   19.0,
+   12.0
+  ],
+  "cam": [
+   105.8,
+   20.8,
+   7.0
+  ],
+  "text": "Vì sao người Việt gọi nhau là *đồng bào*?"
+ },
+ "beats": [
+  {
+   "dur": 4.4,
+   "cam": [
+    106.0,
+    20.6,
+    7.2
+   ],
+   "cap": "*Theo truyền thuyết*, thuở xa xưa, vùng đất này chưa có tên nước, chưa có vua.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "TRUYỀN THUYẾT",
+     "hold": 0
+    },
+    {
+     "type": "text",
+     "pos": [
+      108.4,
+      18.6
+     ],
+     "text": "BIỂN ĐÔNG",
+     "hold": 0,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    106.8,
+    20.3,
+    5.0
+   ],
+   "cap": "Dưới biển có *Lạc Long Quân*, con trai Kinh Dương Vương, thuộc giống Rồng.",
+   "do": [
+    {
+     "type": "orb",
+     "pos": [
+      107.6,
+      20.0
+     ],
+     "color": "sea",
+     "label": "Lạc Long Quân",
+     "hold": 2,
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    106.8,
+    20.3,
+    5.0
+   ],
+   "cap": "Tương truyền, ngài diệt *Ngư Tinh*, *Hồ Tinh*, trừ yêu quái hại dân.",
+   "do": [
+    {
+     "type": "battle",
+     "pos": [
+      107.9,
+      20.6
+     ],
+     "label": "Ngư Tinh",
+     "hold": 1,
+     "t": 0.4
+    },
+    {
+     "type": "battle",
+     "pos": [
+      105.85,
+      21.05
+     ],
+     "label": "Hồ Tinh",
+     "hold": 1,
+     "t": 1.8
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    104.6,
+    21.8,
+    5.4
+   ],
+   "cap": "Trên núi cao phương Bắc có nàng *Âu Cơ*, thuộc giống Tiên, xinh đẹp tuyệt trần.",
+   "do": [
+    {
+     "type": "orb",
+     "pos": [
+      103.6,
+      22.4
+     ],
+     "color": "gold",
+     "label": "Âu Cơ",
+     "hold": 1,
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.5,
+    21.2,
+    5.6
+   ],
+   "cap": "Rồng và Tiên gặp nhau, rồi *nên vợ nên chồng*.",
+   "do": [
+    {
+     "type": "orb",
+     "pos": [
+      107.4,
+      20.2
+     ],
+     "to": [
+      105.55,
+      21.3
+     ],
+     "move": 2.0,
+     "color": "sea",
+     "label": "Lạc Long Quân",
+     "hold": 1,
+     "t": 0.1
+    },
+    {
+     "type": "orb",
+     "pos": [
+      103.8,
+      22.2
+     ],
+     "to": [
+      105.25,
+      21.35
+     ],
+     "move": 2.0,
+     "color": "gold",
+     "label": "Âu Cơ",
+     "hold": 1,
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.4,
+    21.3,
+    3.6
+   ],
+   "cap": "Ít lâu sau, Âu Cơ sinh ra *một bọc trăm trứng*.",
+   "do": [
+    {
+     "type": "burst",
+     "pos": [
+      105.4,
+      21.3
+     ],
+     "n": 100,
+     "counter": true,
+     "t": 0.2,
+     "hold": 6,
+     "split_at": 18.0,
+     "split": [
+      {
+       "pos": [
+        107.6,
+        20.0
+       ],
+       "color": "sea"
+      },
+      {
+       "pos": [
+        103.8,
+        22.3
+       ],
+       "color": "gold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.4,
+    21.3,
+    3.6
+   ],
+   "cap": "Trăm trứng nở ra *trăm người con*, khôi ngô, khỏe mạnh.",
+   "do": []
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.5,
+    21.2,
+    5.6
+   ],
+   "cap": "Nhưng Lạc Long Quân quen sống dưới nước, còn Âu Cơ nhớ núi rừng.",
+   "do": []
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.5,
+    21.2,
+    5.6
+   ],
+   "cap": "Ngài nói: *Ta là giống Rồng, nàng là giống Tiên*, khó ở cùng nhau lâu dài.",
+   "do": [
+    {
+     "type": "title",
+     "text": "RỒNG · TIÊN",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.7,
+    21.1,
+    6.8
+   ],
+   "cap": "*Năm mươi người con* theo cha xuống biển…",
+   "say": "Năm mươi người con theo cha xuống biển.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      105.5,
+      21.2
+     ],
+     "to": [
+      107.5,
+      19.9
+     ],
+     "color": "blue",
+     "bend": 0.15,
+     "dur": 2.0,
+     "hold": 2,
+     "t": 1.0
+    },
+    {
+     "type": "text",
+     "pos": [
+      108.4,
+      19.15
+     ],
+     "text": "XUỐNG BIỂN",
+     "style": "sea",
+     "hold": 2,
+     "t": 1.6
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.2,
+    21.4,
+    6.8
+   ],
+   "cap": "…*năm mươi người con* theo mẹ lên núi.",
+   "say": "năm mươi người con theo mẹ lên núi.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      105.4,
+      21.3
+     ],
+     "to": [
+      103.9,
+      22.3
+     ],
+     "color": "gold",
+     "bend": -0.15,
+     "dur": 2.0,
+     "hold": 1,
+     "t": 0.6
+    },
+    {
+     "type": "text",
+     "pos": [
+      103.5,
+      23.05
+     ],
+     "text": "LÊN NÚI",
+     "style": "land",
+     "hold": 1,
+     "t": 1.6
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.4,
+    21.2,
+    7.0
+   ],
+   "cap": "Họ hẹn: kẻ miền núi, người miền biển, *có việc thì giúp đỡ lẫn nhau*.",
+   "do": []
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.3,
+    21.3,
+    3.0
+   ],
+   "cap": "Người con trưởng theo mẹ được tôn làm vua, hiệu là *Hùng Vương*.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "crown",
+     "title": "HÙNG VƯƠNG",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.6,
+    20.6,
+    7.0
+   ],
+   "cap": "Nước đặt tên là *Văn Lang*, đóng đô ở *Phong Châu*.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.33,
+      21.32
+     ],
+     "label": "Phong Châu",
+     "color": "red",
+     "hold": 3,
+     "t": 0.3
+    },
+    {
+     "type": "region",
+     "id": "vl",
+     "poly": [
+      [
+       103.6,
+       22.4
+      ],
+      [
+       104.6,
+       22.8
+      ],
+      [
+       105.6,
+       23.0
+      ],
+      [
+       106.6,
+       22.7
+      ],
+      [
+       107.3,
+       21.6
+      ],
+      [
+       107.0,
+       20.6
+      ],
+      [
+       106.2,
+       19.6
+      ],
+      [
+       105.9,
+       18.6
+      ],
+      [
+       105.0,
+       18.6
+      ],
+      [
+       104.6,
+       19.6
+      ],
+      [
+       104.0,
+       20.6
+      ],
+      [
+       103.6,
+       21.4
+      ]
+     ],
+     "color": "gold",
+     "grow_from": [
+      105.33,
+      21.32
+     ],
+     "note": "Phạm vi ước tính",
+     "note_pos": [
+      104.5,
+      20.0
+     ],
+     "hold": 3,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.6,
+    20.6,
+    7.0
+   ],
+   "cap": "Vì cùng sinh ra từ *một bọc*, người Việt gọi nhau là *đồng bào*.",
+   "do": [
+    {
+     "type": "title",
+     "text": "ĐỒNG BÀO",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "cam": [
+    105.8,
+    20.4,
+    8.0
+   ],
+   "cap": "Và tự hào nhận mình là *con Rồng cháu Tiên*.",
+   "do": []
+  }
+ ],
+ "next": {
+  "dur": 4.5,
+  "cam": [
+   105.6,
+   20.8,
+   6.5
+  ],
+  "outro": "Một bọc trăm trứng – *một dân tộc*.",
+  "text": "Tiếp theo: *Hùng Vương và nước Văn Lang*"
+ }
+}
