@@ -145,7 +145,11 @@ def rivers():
 class Camera:
     def __init__(self, W=1080, H=1920):
         self.W, self.H = W, H
-        self.tex = {k: Image.open(f"{DATA}/tex_{k}.png").convert("RGB") for k in TEX}
+        style = os.environ.get("MAP_STYLE", "sat")
+        def tp(k):
+            p = f"{DATA}/tex_{k}_sat.png"
+            return p if style == "sat" and os.path.exists(p) else f"{DATA}/tex_{k}.png"
+        self.tex = {k: Image.open(tp(k)).convert("RGB") for k in TEX}
         self.mask = {k: Image.open(f"{DATA}/mask_{k}.png").convert("L") for k in TEX}
 
     def setup(self, clon, clat, width_deg):

@@ -312,7 +312,7 @@ class Episode:
             if a.get("note"):
                 nx, ny = self.cam.xy(*a["note_pos"])
                 lay = self.layer()
-                ImageDraw.Draw(lay).text((nx, ny), a["note"], font=self.f.riv, fill=(80, 60, 30, int(220 * al * fp)), anchor="mm")
+                ImageDraw.Draw(lay).text((nx, ny), a["note"], font=self.f.riv, fill=(240, 234, 214, int(230 * al * fp)), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0, int(160 * al * fp)))
                 img.alpha_composite(lay)
 
         # rivers
@@ -342,9 +342,9 @@ class Episode:
             al = win(t, a["t_on"], a["t_off"], 0.6)
             x, y = self.cam.xy(*a["pos"])
             style = a.get("style", "sea")
-            fill = (150, 205, 225) if style == "sea" else (80, 60, 30)
+            fill = (170, 220, 240) if style == "sea" else (240, 234, 214)
             lay = self.layer()
-            ImageDraw.Draw(lay).text((x, y), a["text"], font=self.f.lab if style == "sea" else self.f.riv, fill=fill + (int(210 * al),), anchor="mm")
+            ImageDraw.Draw(lay).text((x, y), a["text"], font=self.f.lab if style == "sea" else self.f.riv, fill=fill + (int(210 * al),), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, int(150 * al)))
             img.alpha_composite(lay)
 
         # dots

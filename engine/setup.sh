@@ -13,6 +13,10 @@ GF=https://raw.githubusercontent.com/google/fonts/main/ofl
 [ -s fonts/Playfair.ttf ] || curl -sSfL -o fonts/Playfair.ttf "$GF/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
 python3 -c "import scipy, numpy, PIL" 2>/dev/null || pip install --break-system-packages -q scipy numpy pillow
 [ -s data/tex_B.png ] || python3 maps.py
+TG=https://raw.githubusercontent.com/vasturiano/three-globe/master/example/img
+[ -s data/bm4k.jpg ] || curl -sSfL -o data/bm4k.jpg $TG/earth-blue-marble.jpg
+[ -s data/topo2k.png ] || curl -sSfL -o data/topo2k.png $TG/earth-topology.png
+[ -s data/tex_B_sat.png ] || python3 maps_sat.py
 
 # Vietnamese narration voice (Piper VAIS1000, from Hugging Face)
 python3 -c "import piper" 2>/dev/null || pip install --break-system-packages -q piper-tts
