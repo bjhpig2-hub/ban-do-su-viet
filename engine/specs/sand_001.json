@@ -270,19 +270,19 @@
  },
  "beats": [
   {
-   "dur": 6.0,
+   "dur": 6.5,
    "from": 0,
-   "to": 5,
-   "ease": 1.6,
-   "cap": "Bắt đầu từ nước nhỏ nhất: *Vatican*, chỉ 0,44 km².",
-   "say": "Bắt đầu từ nước nhỏ nhất: Vatican, chỉ không phẩy bốn mươi bốn ki lô mét vuông."
+   "to": 7,
+   "ease": 1.3,
+   "cap": "Bắt đầu từ đảo *Phú Quốc*: 7 nước nhỏ nhất thế giới vẫn chưa lấp đầy hòn đảo này!",
+   "say": "Bắt đầu từ đảo Phú Quốc: bảy nước nhỏ nhất thế giới vẫn chưa lấp đầy hòn đảo này!"
   },
   {
    "dur": 7.0,
-   "from": 5,
+   "from": 7,
    "to": 25,
-   "cap": "*25 nước* nhỏ nhất cộng lại mới chiếm khoảng *3%* diện tích Việt Nam.",
-   "say": "Hai mươi lăm nước nhỏ nhất cộng lại mới chiếm khoảng ba phần trăm diện tích Việt Nam.",
+   "cap": "Sang đất liền: *25 nước* nhỏ nhất cộng lại mới chiếm khoảng *3%* diện tích Việt Nam.",
+   "say": "Sang đất liền: hai mươi lăm nước nhỏ nhất cộng lại mới chiếm khoảng ba phần trăm diện tích Việt Nam.",
    "ease": 1.0
   },
   {
