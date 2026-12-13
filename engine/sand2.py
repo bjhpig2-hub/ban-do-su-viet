@@ -158,19 +158,29 @@ class Sand2:
         y = min(max(y, 0), self.ybot); return self.cen[int(y)], y
 
     def track(self):
+        """camera: the country being poured always takes about the same share of the screen,
+        so the sand rises at a steady on-screen speed; slow, smooth moves."""
         nf = int(self.dur * FPS) + 2; cams = []; full = (BW / 2, BH / 2, BH)
+        pxkm = len(self.ksort) / self.total
+        pqh = (self.pq_bot - self.pq_top) * 1.6
         cx, cy, h = full
         for q in range(nf):
-            t = q / FPS; filled, cur, u = self.state(t + 0.3)
-            if cur < 0 and t < self.segs[0]['t1'] - 1.6: tgt = full
-            elif cur < 0: tgt = (self.pq_cx, (self.pq_bot + self.pq_top) / 2 - 10, (self.pq_bot - self.pq_top) * 1.9)
-            elif filled <= self.pq_area * 1.02:
-                tgt = (self.pq_cx, (self.pq_bot + self.pq_top) / 2 - 10, (self.pq_bot - self.pq_top) * 1.9)
+            t = q / FPS
+            filled, cur, u = self.state(t + 0.8)
+            if cur < 0:
+                tgt = full if t < 1.0 else (self.pcen[int(self.pq_bot) - 1], self.pq_bot - 2, 5.0)
+            elif filled >= self.total - 1e-6:
+                tgt = full
             else:
-                sx, sy = self.surf_pt(filled); hf = self.ybot - sy
-                th = min(BH, max(200, hf * 2.2 + 200)); tgt = (sx, sy + th * 0.1, th)
-            a = 0.06 if q else 1.0
-            h = math.exp(math.log(h) + (math.log(tgt[2]) - math.log(h)) * a); cx += (tgt[0] - cx) * a; cy += (tgt[1] - cy) * a
+                a_cur = self.countries[cur][2]
+                th = min(BH, max(5.0, 3.0 * math.sqrt(a_cur * pxkm)))
+                sx, sy = self.surf_pt(filled)
+                tgt = (sx, sy + th * 0.12, th)
+            if q == 0: cx, cy, h = tgt
+            dist = math.hypot(tgt[0] - cx, tgt[1] - cy)
+            th = min(BH, max(tgt[2], 1.6 * dist))       # far away: pull back first, then glide in
+            a = 0.045
+            h = math.exp(math.log(h) + (math.log(th) - math.log(h)) * a); cx += (tgt[0] - cx) * a; cy += (tgt[1] - cy) * a
             cams.append((cx, cy, h))
         self.cams = cams
 
