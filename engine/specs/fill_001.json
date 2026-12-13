@@ -1,0 +1,269 @@
+{
+ "slug": "fill-001",
+ "music_seed": 9,
+ "total": 331340,
+ "countries": [
+  [
+   "Vatican",
+   0.44
+  ],
+  [
+   "Monaco",
+   2.0
+  ],
+  [
+   "Nauru",
+   21
+  ],
+  [
+   "Tuvalu",
+   26
+  ],
+  [
+   "San Marino",
+   61
+  ],
+  [
+   "Liechtenstein",
+   160
+  ],
+  [
+   "Quần đảo Marshall",
+   181
+  ],
+  [
+   "Saint Kitts và Nevis",
+   261
+  ],
+  [
+   "Maldives",
+   300
+  ],
+  [
+   "Malta",
+   315
+  ],
+  [
+   "Grenada",
+   345
+  ],
+  [
+   "Saint Vincent và Grenadines",
+   389
+  ],
+  [
+   "Barbados",
+   431
+  ],
+  [
+   "Antigua và Barbuda",
+   442
+  ],
+  [
+   "Seychelles",
+   457
+  ],
+  [
+   "Palau",
+   459
+  ],
+  [
+   "Andorra",
+   468
+  ],
+  [
+   "Saint Lucia",
+   616
+  ],
+  [
+   "Micronesia",
+   702
+  ],
+  [
+   "Singapore",
+   745
+  ],
+  [
+   "Tonga",
+   747
+  ],
+  [
+   "Dominica",
+   750
+  ],
+  [
+   "Bahrain",
+   778
+  ],
+  [
+   "Kiribati",
+   811
+  ],
+  [
+   "São Tomé và Príncipe",
+   964
+  ],
+  [
+   "Comoros",
+   1861
+  ],
+  [
+   "Mauritius",
+   2096
+  ],
+  [
+   "Luxembourg",
+   2586
+  ],
+  [
+   "Samoa",
+   2842
+  ],
+  [
+   "Cabo Verde",
+   4033
+  ],
+  [
+   "Trinidad và Tobago",
+   5127
+  ],
+  [
+   "Brunei",
+   5765
+  ],
+  [
+   "Palestine",
+   6020
+  ],
+  [
+   "Síp",
+   9251
+  ],
+  [
+   "Liban",
+   10452
+  ],
+  [
+   "Kosovo",
+   10887
+  ],
+  [
+   "Jamaica",
+   10991
+  ],
+  [
+   "Gambia",
+   11295
+  ],
+  [
+   "Qatar",
+   11586
+  ],
+  [
+   "Vanuatu",
+   12189
+  ],
+  [
+   "Bahamas",
+   13880
+  ],
+  [
+   "Montenegro",
+   13888
+  ],
+  [
+   "Đông Timor",
+   14874
+  ],
+  [
+   "Eswatini",
+   17363
+  ],
+  [
+   "Kuwait",
+   17818
+  ],
+  [
+   "Fiji",
+   18272
+  ],
+  [
+   "Slovenia",
+   20273
+  ],
+  [
+   "El Salvador",
+   21041
+  ],
+  [
+   "Israel",
+   21937
+  ],
+  [
+   "Belize",
+   22965
+  ],
+  [
+   "Djibouti",
+   23200
+  ],
+  [
+   "Bắc Macedonia",
+   25713
+  ]
+ ],
+ "hook": {
+  "dur": 4.5,
+  "text": "Việt Nam chứa được bao nhiêu *nước nhỏ nhất thế giới*?"
+ },
+ "beats": [
+  {
+   "dur": 5.0,
+   "from": 0,
+   "to": 5,
+   "ease": 1.6,
+   "cap": "Bắt đầu từ nước nhỏ nhất: *Vatican*, chỉ 0,44 km².",
+   "say": "Bắt đầu từ nước nhỏ nhất: Vatican, chỉ không phẩy bốn mươi bốn ki lô mét vuông."
+  },
+  {
+   "dur": 5.5,
+   "from": 5,
+   "to": 25,
+   "cap": "*25 nước* nhỏ nhất cộng lại mới chiếm khoảng *3%* diện tích Việt Nam.",
+   "say": "Hai mươi lăm nước nhỏ nhất cộng lại mới chiếm khoảng ba phần trăm diện tích Việt Nam."
+  },
+  {
+   "dur": 5.5,
+   "from": 25,
+   "to": 35,
+   "cap": "Thêm *Luxembourg*, *Brunei*, *Síp*, *Liban*… mới được gần *1/5*.",
+   "say": "Thêm Lúc xem bua, Bru nây, Síp, Li băng, mới được gần một phần năm."
+  },
+  {
+   "dur": 6.0,
+   "from": 35,
+   "to": 45,
+   "cap": "Rồi *Jamaica*, *Qatar*, *Montenegro*, *Đông Timor*, *Kuwait*…",
+   "say": "Rồi Gia mai ca, Ca ta, Mông tê nê grô, Đông Ti mo, Cô oét."
+  },
+  {
+   "dur": 6.0,
+   "from": 45,
+   "to": 51,
+   "cap": "*Slovenia*, *El Salvador*, *Israel*, *Belize*, *Djibouti*… gần đầy rồi!",
+   "say": "Xlô vê ni a, En Xan va đo, I xra en, Bê li xê, Gi bu ti, gần đầy rồi!"
+  },
+  {
+   "dur": 5.5,
+   "from": 51,
+   "to": 52,
+   "cap": "Kết quả: *51 nước*, và thêm khoảng *1/3* Bắc Macedonia!",
+   "say": "Kết quả: năm mươi mốt nước, và thêm khoảng một phần ba Bắc Ma xê đô ni a!"
+  }
+ ],
+ "next": {
+  "dur": 4.5,
+  "outro": "Bạn đoán được *bao nhiêu nước*?",
+  "text": "Bình luận và đăng ký kênh để xem *tấm bản đồ tiếp theo*."
+ }
+}
