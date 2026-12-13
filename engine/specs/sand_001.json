@@ -270,7 +270,7 @@
  },
  "beats": [
   {
-   "dur": 9.0,
+   "dur": 12.6,
    "from": 0,
    "to": 7,
    "ease": 1.3,
@@ -278,7 +278,7 @@
    "say": "Bắt đầu từ đảo Phú Quốc: bảy nước nhỏ nhất thế giới vẫn chưa lấp đầy hòn đảo này!"
   },
   {
-   "dur": 9.5,
+   "dur": 32.4,
    "from": 7,
    "to": 25,
    "cap": "Sang đất liền: *25 nước* nhỏ nhất cộng lại mới chiếm khoảng *3%* diện tích Việt Nam.",
@@ -286,30 +286,30 @@
    "ease": 1.0
   },
   {
-   "dur": 9.0,
+   "dur": 18.0,
    "from": 25,
    "to": 35,
    "cap": "Thêm *Luxembourg*, *Brunei*, *Síp*, *Liban*… mới được gần *1/5*.",
    "say": "Thêm Lúc xem bua, Bru nây, Síp, Li băng, mới được gần một phần năm."
   },
   {
-   "dur": 10.0,
+   "dur": 18.0,
    "from": 35,
    "to": 45,
    "cap": "Rồi *Jamaica*, *Qatar*, *Montenegro*, *Đông Timor*, *Kuwait*…",
    "say": "Rồi Gia mai ca, Ca ta, Mông tê nê grô, Đông Ti mo, Cô oét."
   },
   {
-   "dur": 10.0,
+   "dur": 12.6,
    "from": 45,
-   "to": 51,
+   "to": 52,
    "cap": "*Slovenia*, *El Salvador*, *Israel*, *Belize*, *Djibouti*… gần đầy rồi!",
    "say": "Xlô vê ni a, En Xan va đo, I xra en, Bê li xê, Gi bu ti, gần đầy rồi!"
   },
   {
-   "dur": 7.0,
-   "from": 51,
-   "to": 52,
+   "dur": 6.0,
+   "from": 0,
+   "to": 0,
    "cap": "Kết quả: *51 nước*, và thêm khoảng *1/3* Bắc Macedonia!",
    "say": "Kết quả: năm mươi mốt nước, và thêm khoảng một phần ba Bắc Ma xê đô ni a!"
   }
@@ -318,5 +318,6 @@
   "dur": 5.0,
   "outro": "Bạn đoán được *bao nhiêu nước*?",
   "text": "Bình luận và đăng ký kênh để xem *tấm bản đồ tiếp theo*."
- }
+ },
+ "per": 1.8
 }

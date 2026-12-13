@@ -120,13 +120,22 @@ class Sand2:
             self.segs.append(dict(kind="beat", t0=t, t1=t + b["dur"], cap=b["cap"]))
             a, z = b.get("from", 0), min(b.get("to", 0), len(self.bounds))
             if z > a:
-                span = b["dur"] - 0.4; e = b.get("ease", 1.0)
-                ts = [t + 0.2 + span * ((q / (z - a)) ** e) for q in range(z - a + 1)]
+                span = b["dur"]; ts = [t + span * q / (z - a) for q in range(z - a + 1)]
                 for q, i in enumerate(range(a, z)): self.slot[i] = (ts[q], ts[q + 1])
             t += b["dur"]
         n = sp["next"]; self.segs.append(dict(kind="next", t0=t, t1=t + n["dur"], cap=n["text"], outro=n.get("outro"))); self.dur = t + n["dur"]
 
     def state(self, t):
+        filled, cur, u = 0.0, -1, 0.0
+        for i, (lo, hi) in enumerate(self.bounds):
+            s0 = self.slot.get(i)
+            if s0 is None or t < s0[0]: break
+            frac = (hi - lo) / self.countries[i][2]
+            u = min(1.0, (t - s0[0]) / ((s0[1] - s0[0]) * frac))
+            filled = lo + (hi - lo) * u; cur = i
+        return filled, cur, u
+
+    def state_old(self, t):
         if t <= self.f0: return 0.0, -1, 0.0
         filled = self.total if t >= self.f1 else min(self.total, math.exp(float(self.fc(t))))
         if filled < 0.31: filled = 0.0
