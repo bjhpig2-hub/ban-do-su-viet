@@ -38,6 +38,7 @@ class Fonts:
         self.hook = F("BeVietnamPro-Bold.ttf", 76)
         self.small = F("BeVietnamPro-SemiBold.ttf", 34)
         self.lab = F("BeVietnamPro-Bold.ttf", 38)
+        self.terr = F("BeVietnamPro-Bold.ttf", 50)
         self.riv = F("BeVietnamPro-SemiBold.ttf", 30)
         self.chip = F("BeVietnamPro-Bold.ttf", 34)
         self.big = ImageFont.truetype(os.path.join(HERE, "fonts", "Playfair.ttf"), int(130 * k))
@@ -260,7 +261,20 @@ class Episode:
             if al <= 0: continue
             fp = ease((t - a["t_on"]) / a.get("grow", 2.2))
             m = Image.new("L", (W, H), 0)
-            ImageDraw.Draw(m).polygon([self.cam.xy(*p) for p in a["poly"]], fill=255)
+            poly = a["poly"]
+            if a.get("smooth", bool(a.get("glow"))):
+                if "_sm" not in a:
+                    P = [tuple(p) for p in poly]
+                    for _ in range(3):
+                        Q = []
+                        for i in range(len(P)):
+                            p0, p1 = P[i], P[(i + 1) % len(P)]
+                            Q += [(0.75 * p0[0] + 0.25 * p1[0], 0.75 * p0[1] + 0.25 * p1[1]), (0.25 * p0[0] + 0.75 * p1[0], 0.25 * p0[1] + 0.75 * p1[1])]
+                        P = Q
+                    a["_sm"] = P
+                poly = a["_sm"]
+            ImageDraw.Draw(m).polygon([self.cam.xy(*p) for p in poly], fill=255)
+            m_raw = m
             m = m.filter(ImageFilter.GaussianBlur(6))
             if fp < 1:
                 gx, gy = self.cam.xy(*(a.get("grow_from") or np.mean(a["poly"], axis=0)))
@@ -273,10 +287,28 @@ class Episode:
             if a.get("dim_outside", True):
                 outside = ImageChops.subtract(lm, m).point(lambda v: int(v * 0.18 * fp * al))
                 img = Image.composite(Image.new("RGBA", (W, H), (30, 30, 34, 255)), img, outside)
-            img = Image.composite(Image.new("RGBA", (W, H), cc + (255,)), img, m.point(lambda v: int(v * 0.33 * al)))
+            fa = a.get("alpha", 0.33)
+            img = Image.composite(Image.new("RGBA", (W, H), cc + (255,)), img, m.point(lambda v, fa=fa: int(v * fa * al)))
             edge = m.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 18 else 0).filter(ImageFilter.GaussianBlur(1.5))
             edge = ImageChops.multiply(edge, lm.point(lambda v: 255 if v > 200 else 0))
-            img = Image.composite(Image.new("RGBA", (W, H), tuple(int(c * 0.75) for c in cc) + (255,)), img, edge.point(lambda v: int(v * al)))
+            if a.get("glow"):
+                # territory look: soft outer glow + solid border line
+                er = m_raw.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 100 else 0)
+                if fp < 1: er = ImageChops.multiply(er, m.point(lambda v: 255 if v > 60 else 0).filter(ImageFilter.MaxFilter(5)))
+                er = ImageChops.multiply(er, lm.point(lambda v: 255 if v > 200 else 0))
+                thick = er.filter(ImageFilter.MaxFilter(5))
+                g1 = thick.filter(ImageFilter.GaussianBlur(14 * k)).point(lambda v: min(255, int(v * 1.6 * al)))
+                img = Image.composite(Image.new("RGBA", (W, H), cc + (255,)), img, g1)
+                img = Image.composite(Image.new("RGBA", (W, H), tuple(int(c * 0.85) for c in cc) + (255,)), img, thick.filter(ImageFilter.GaussianBlur(1)).point(lambda v: int(v * al)))
+            else:
+                img = Image.composite(Image.new("RGBA", (W, H), tuple(int(c * 0.75) for c in cc) + (255,)), img, edge.point(lambda v: int(v * al)))
+            if a.get("label"):
+                lx, ly = self.cam.xy(*(a.get("label_pos") or np.mean(a["poly"], axis=0)))
+                txt = "  ".join(a["label"]) if a.get("spaced", True) else a["label"]
+                lay = self.layer(); ld = ImageDraw.Draw(lay)
+                ld.text((lx, ly), txt, font=self.f.terr, fill=(255, 255, 255, int(255 * al * fp)), anchor="mm",
+                        stroke_width=max(3, int(5 * k)), stroke_fill=tuple(int(c * 0.35) for c in cc) + (int(230 * al * fp),))
+                img.alpha_composite(lay)
             if a.get("note"):
                 nx, ny = self.cam.xy(*a["note_pos"])
                 lay = self.layer()
