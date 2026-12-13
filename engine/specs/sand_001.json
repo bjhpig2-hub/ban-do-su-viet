@@ -1,0 +1,322 @@
+{
+ "slug": "sand-001",
+ "music_seed": 9,
+ "total": 331340,
+ "countries": [
+  [
+   "Vatican",
+   "va",
+   0.44
+  ],
+  [
+   "Monaco",
+   "mc",
+   2.0
+  ],
+  [
+   "Nauru",
+   "nr",
+   21
+  ],
+  [
+   "Tuvalu",
+   "tv",
+   26
+  ],
+  [
+   "San Marino",
+   "sm",
+   61
+  ],
+  [
+   "Liechtenstein",
+   "li",
+   160
+  ],
+  [
+   "Quần đảo Marshall",
+   "mh",
+   181
+  ],
+  [
+   "Saint Kitts và Nevis",
+   "kn",
+   261
+  ],
+  [
+   "Maldives",
+   "mv",
+   300
+  ],
+  [
+   "Malta",
+   "mt",
+   315
+  ],
+  [
+   "Grenada",
+   "gd",
+   345
+  ],
+  [
+   "Saint Vincent và Grenadines",
+   "vc",
+   389
+  ],
+  [
+   "Barbados",
+   "bb",
+   431
+  ],
+  [
+   "Antigua và Barbuda",
+   "ag",
+   442
+  ],
+  [
+   "Seychelles",
+   "sc",
+   457
+  ],
+  [
+   "Palau",
+   "pw",
+   459
+  ],
+  [
+   "Andorra",
+   "ad",
+   468
+  ],
+  [
+   "Saint Lucia",
+   "lc",
+   616
+  ],
+  [
+   "Micronesia",
+   "fm",
+   702
+  ],
+  [
+   "Singapore",
+   "sg",
+   745
+  ],
+  [
+   "Tonga",
+   "to",
+   747
+  ],
+  [
+   "Dominica",
+   "dm",
+   750
+  ],
+  [
+   "Bahrain",
+   "bh",
+   778
+  ],
+  [
+   "Kiribati",
+   "ki",
+   811
+  ],
+  [
+   "São Tomé và Príncipe",
+   "st",
+   964
+  ],
+  [
+   "Comoros",
+   "km",
+   1861
+  ],
+  [
+   "Mauritius",
+   "mu",
+   2096
+  ],
+  [
+   "Luxembourg",
+   "lu",
+   2586
+  ],
+  [
+   "Samoa",
+   "ws",
+   2842
+  ],
+  [
+   "Cabo Verde",
+   "cv",
+   4033
+  ],
+  [
+   "Trinidad và Tobago",
+   "tt",
+   5127
+  ],
+  [
+   "Brunei",
+   "bn",
+   5765
+  ],
+  [
+   "Palestine",
+   "ps",
+   6020
+  ],
+  [
+   "Síp",
+   "cy",
+   9251
+  ],
+  [
+   "Liban",
+   "lb",
+   10452
+  ],
+  [
+   "Kosovo",
+   "xk",
+   10887
+  ],
+  [
+   "Jamaica",
+   "jm",
+   10991
+  ],
+  [
+   "Gambia",
+   "gm",
+   11295
+  ],
+  [
+   "Qatar",
+   "qa",
+   11586
+  ],
+  [
+   "Vanuatu",
+   "vu",
+   12189
+  ],
+  [
+   "Bahamas",
+   "bs",
+   13880
+  ],
+  [
+   "Montenegro",
+   "me",
+   13888
+  ],
+  [
+   "Đông Timor",
+   "tl",
+   14874
+  ],
+  [
+   "Eswatini",
+   "sz",
+   17363
+  ],
+  [
+   "Kuwait",
+   "kw",
+   17818
+  ],
+  [
+   "Fiji",
+   "fj",
+   18272
+  ],
+  [
+   "Slovenia",
+   "si",
+   20273
+  ],
+  [
+   "El Salvador",
+   "sv",
+   21041
+  ],
+  [
+   "Israel",
+   "il",
+   21937
+  ],
+  [
+   "Belize",
+   "bz",
+   22965
+  ],
+  [
+   "Djibouti",
+   "dj",
+   23200
+  ],
+  [
+   "Bắc Macedonia",
+   "mk",
+   25713
+  ]
+ ],
+ "hook": {
+  "dur": 4.5,
+  "text": "Việt Nam chứa được bao nhiêu *nước nhỏ nhất thế giới*?"
+ },
+ "beats": [
+  {
+   "dur": 6.0,
+   "from": 0,
+   "to": 5,
+   "ease": 1.6,
+   "cap": "Bắt đầu từ nước nhỏ nhất: *Vatican*, chỉ 0,44 km².",
+   "say": "Bắt đầu từ nước nhỏ nhất: Vatican, chỉ không phẩy bốn mươi bốn ki lô mét vuông."
+  },
+  {
+   "dur": 7.0,
+   "from": 5,
+   "to": 25,
+   "cap": "*25 nước* nhỏ nhất cộng lại mới chiếm khoảng *3%* diện tích Việt Nam.",
+   "say": "Hai mươi lăm nước nhỏ nhất cộng lại mới chiếm khoảng ba phần trăm diện tích Việt Nam.",
+   "ease": 1.0
+  },
+  {
+   "dur": 7.0,
+   "from": 25,
+   "to": 35,
+   "cap": "Thêm *Luxembourg*, *Brunei*, *Síp*, *Liban*… mới được gần *1/5*.",
+   "say": "Thêm Lúc xem bua, Bru nây, Síp, Li băng, mới được gần một phần năm."
+  },
+  {
+   "dur": 8.0,
+   "from": 35,
+   "to": 45,
+   "cap": "Rồi *Jamaica*, *Qatar*, *Montenegro*, *Đông Timor*, *Kuwait*…",
+   "say": "Rồi Gia mai ca, Ca ta, Mông tê nê grô, Đông Ti mo, Cô oét."
+  },
+  {
+   "dur": 8.0,
+   "from": 45,
+   "to": 51,
+   "cap": "*Slovenia*, *El Salvador*, *Israel*, *Belize*, *Djibouti*… gần đầy rồi!",
+   "say": "Xlô vê ni a, En Xan va đo, I xra en, Bê li xê, Gi bu ti, gần đầy rồi!"
+  },
+  {
+   "dur": 6.0,
+   "from": 51,
+   "to": 52,
+   "cap": "Kết quả: *51 nước*, và thêm khoảng *1/3* Bắc Macedonia!",
+   "say": "Kết quả: năm mươi mốt nước, và thêm khoảng một phần ba Bắc Ma xê đô ni a!"
+  }
+ ],
+ "next": {
+  "dur": 4.5,
+  "outro": "Bạn đoán được *bao nhiêu nước*?",
+  "text": "Bình luận và đăng ký kênh để xem *tấm bản đồ tiếp theo*."
+ }
+}
