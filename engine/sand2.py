@@ -65,19 +65,33 @@ class Sand2:
         k = self.key(xs.astype(float), ys.astype(float), isp)
         lat = LAT0 + (YC - (ys / K + MY0)) / S
         w = np.cos(np.radians(lat)); w = w * self.total / w.sum()
-        o = np.argsort(k); self.ksort = k[o]; self.acum = np.cumsum(w[o])
         self.pq_area = w[isp].sum()
+        # Phú Quốc at 10x finer resolution so even Vatican (0.44 km²) is resolved
+        KF = 10
+        bx0, by0 = int(xp.min()) - 2, int(self.pq_top) - 2
+        fw, fh = (int(xp.max()) + 3 - bx0) * KF, (int(self.pq_bot) + 3 - by0) * KF
+        mf = Image.new("L", (fw, fh), 0); df = ImageDraw.Draw(mf)
+        for r in self.pq: df.polygon([((x - bx0) * KF, (y - by0) * KF) for x, y in (XYb(*p) for p in r)], fill=255)
+        fy, fx = np.nonzero(np.asarray(mf) > 127)
+        fbx = bx0 + (fx + 0.5) / KF; fby = by0 + (fy + 0.5) / KF
+        kf = self.key(fbx, fby, np.ones(len(fx), bool))
+        wf = np.full(len(fx), self.pq_area / len(fx))
+        km = ~isp
+        of = np.argsort(kf); om = np.argsort(k[km])
+        self.ksort = np.concatenate([kf[of], k[km][om]])
+        self.acum = np.cumsum(np.concatenate([wf[of], w[km][om]]))
+        pxa = np.concatenate([fbx[of], xs[km][om]]); pya = np.concatenate([fby[of], ys[km][om]])
+        cntw = np.concatenate([np.full(len(fx), 1.0 / KF ** 2), np.ones(km.sum())])
         acc, self.bounds = 0.0, []
         for name, code, a in self.countries:
             lo = acc; acc = min(self.total, acc + a); self.bounds.append((lo, acc))
             if acc >= self.total - 1e-6: break
-        self.hi = np.array([b[1] for b in self.bounds])
+        self.hi = np.array([b[1] for b in self.bounds]); self.npx = float(len(xs))
         cid = np.minimum(np.searchsorted(self.hi, self.acum, side="left"), len(self.bounds) - 1)
-        px, py = xs[o], ys[o]
         self.anchor = {}
         for i in range(len(self.bounds)):
             sel = cid == i
-            if sel.sum() > 0: self.anchor[i] = (px[sel].mean(), py[sel].mean(), sel.sum())
+            if sel.sum() > 0: self.anchor[i] = (pxa[sel].mean(), pya[sel].mean(), cntw[sel].sum())
         self.flags = {}
         self.build_timeline(); self.track()
 
@@ -161,7 +175,7 @@ class Sand2:
         """camera: the country being poured always takes about the same share of the screen,
         so the sand rises at a steady on-screen speed; slow, smooth moves."""
         nf = int(self.dur * FPS) + 2; cams = []; full = (BW / 2, BH / 2, BH)
-        pxkm = len(self.ksort) / self.total
+        pxkm = (BW * BH) / 0 if False else self.npx / self.total
         pqh = (self.pq_bot - self.pq_top) * 1.6
         cx, cy, h = full
         for q in range(nf):
