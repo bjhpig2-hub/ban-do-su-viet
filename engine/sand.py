@@ -14,7 +14,12 @@ HS = [(111.2, 16.5), (111.6, 16.9), (112.3, 16.8), (112.0, 16.2), (111.75, 15.8)
 TS = [(114.3, 10.4), (113.9, 9.9), (114.8, 10.8), (115.5, 9.8), (114.1, 8.9), (112.8, 8.6), (114.6, 11.2)]
 LON0, LAT0, S, YC = 108.6, 15.9, 66.0, 800
 C = math.cos(math.radians(16))
+MY0, MH = 250, 1060          # map rectangle on screen (y from MY0, height MH, full width)
+K = 2                        # base raster scale
+BW, BH = W * K, MH * K
 def XY(lon, lat): return (W / 2 + (lon - LON0) * C * S, YC - (lat - LAT0) * S)
+def XYb(lon, lat):
+    x, y = XY(lon, lat); return (x * K, (y - MY0) * K)
 
 _fc = {}
 def F(name, size):
@@ -36,42 +41,54 @@ class Sand:
     def __init__(self, spec):
         self.spec = spec; self.countries = spec["countries"]; self.total = spec["total"]
         self.rings = vn_rings()
-        m = Image.new("L", (W, H), 0); d = ImageDraw.Draw(m)
-        for r in self.rings: d.polygon([XY(*p) for p in r], fill=255)
+        m = Image.new("L", (BW, BH), 0); d = ImageDraw.Draw(m)
+        for r in self.rings: d.polygon([XYb(*p) for p in r], fill=255)
         mask = np.asarray(m) > 127
-        ys, xs = np.nonzero(mask); y1 = ys.max()
-        # row centre / half width for the sand mound
-        cen = np.zeros(H); hw = np.ones(H)
+        ys, xs = np.nonzero(mask); y1 = ys.max(); self.ybot = y1
+        cen = np.zeros(BH); hw = np.ones(BH)
         for y in np.unique(ys):
             row = xs[ys == y]; cen[y] = row.mean(); hw[y] = max(8, (row.max() - row.min()) / 2)
+        self.cen = cen
         rng = np.random.RandomState(7)
         bell = np.exp(-((xs - cen[ys]) / (0.8 * hw[ys])) ** 2)
-        key = (y1 - ys) - 22 * bell + rng.uniform(-2.5, 2.5, len(ys))
+        key = (y1 - ys) - 22 * K * bell + rng.uniform(-2.5 * K, 2.5 * K, len(ys))
         order = np.argsort(key)
         self.py, self.px = ys[order], xs[order]
-        lat = LAT0 + (YC - self.py - 0.5) / S
-        w = (1 / (C * S) * 111.32 * np.cos(np.radians(lat))) * (1 / S * 110.57)
-        w *= self.total / w.sum(); self.cum = np.cumsum(w)
-        # country of each sorted pixel
+        lat = LAT0 + (YC - (self.py / K + MY0)) / S
+        w = np.cos(np.radians(lat)); w = w * self.total / w.sum(); self.cum = np.cumsum(w)
         acc, self.bounds = 0.0, []
         for name, code, a in self.countries:
             lo = acc; acc = min(self.total, acc + a); self.bounds.append((lo, acc))
             if acc >= self.total - 1e-6: break
         edges = np.array([b[1] for b in self.bounds])
         self.cid = np.minimum(np.searchsorted(edges, self.cum, side="left"), len(self.bounds) - 1)
-        grain = rng.uniform(0.78, 1.12, len(self.py))[:, None]
+        # grains: 2x2 blocks share one brightness so the sand reads as grains
+        gk = rng.uniform(0.74, 1.14, (BH // 2 + 1, BW // 2 + 1))
+        grain = gk[self.py // 2, self.px // 2][:, None]
         pal = np.array([PAL[i % len(PAL)] for i in range(len(self.bounds))], float)
         self.rgb = np.clip(pal[self.cid] * grain, 0, 255).astype(np.uint8)
-        self.base = np.zeros((H, W, 3), np.uint8); self.base[:] = BG
-        landtex = np.clip(np.array(LAND, float)[None, :] * rng.uniform(0.9, 1.08, (len(ys), 1)), 0, 255).astype(np.uint8)
-        self.base[ys, xs] = landtex
+        base = Image.new("RGB", (BW, BH), BG)
+        arr = np.asarray(base).copy()
+        arr[ys, xs] = np.clip(np.array(LAND, float)[None, :] * gk[ys // 2, xs // 2][:, None] * 0.6 + np.array(LAND) * 0.4, 0, 255).astype(np.uint8)
+        self.base = arr
+        # static overlay (coast, islands, sea labels) drawn at 2x
+        ov = Image.new("RGBA", (BW, BH), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+        for r in self.rings:
+            pts = [XYb(*p) for p in r]; od.line(pts + [pts[0]], fill=EDGE + (255,), width=2 * K)
+        for lo, la in HS + TS:
+            x, y = XYb(lo, la); od.ellipse([x - 4 * K, y - 4 * K, x + 4 * K, y + 4 * K], fill=EDGE + (255,))
+        x, y = XYb(112.0, 17.5); od.text((x, y), "Hoàng Sa", font=F(SB, 26 * K), fill=EDGE + (255,), anchor="mm")
+        x, y = XYb(114.2, 12.0); od.text((x, y), "Trường Sa", font=F(SB, 26 * K), fill=EDGE + (255,), anchor="mm")
+        x, y = XYb(112.4, 14.0); od.text((x, y), "BIỂN ĐÔNG", font=F(B, 32 * K), fill=(90, 130, 180, 255), anchor="mm")
+        self.overlay = ov
         # label anchors
         self.anchor = {}
         for i in range(len(self.bounds)):
             sel = self.cid == i
-            if sel.sum() > 2200: self.anchor[i] = (self.px[sel].mean(), self.py[sel].mean(), sel.sum())
+            if sel.sum() > 30: self.anchor[i] = (self.px[sel].mean(), self.py[sel].mean(), sel.sum())
         self.flags = {}
         self.build_timeline()
+        self.track()
 
     def flag(self, code, size):
         k = (code, size)
@@ -94,6 +111,36 @@ class Sand:
             t += b["dur"]
         n = sp["next"]; self.segs.append(dict(kind="next", t0=t, t1=t + n["dur"], cap=n["text"], outro=n.get("outro"))); self.dur = t + n["dur"]
 
+    def surface(self, t):
+        filled, cur, u = self.state(t)
+        n = int(np.searchsorted(self.cum, filled - 1e-9, side="right")) if cur >= 0 else 0
+        return filled, cur, u, n
+
+    def track(self):
+        nf = int(self.dur * FPS) + 2; cams = []; full = (BW / 2, BH / 2, BH)
+        cx, cy, h = full
+        for k in range(nf):
+            t = k / FPS; filled, cur, u, n = self.surface(t + 0.25)
+            if cur < 0 or n == 0: tgt = full
+            else:
+                ys = self.py[max(0, n - 200):n].mean()
+                hf = self.ybot - ys
+                th = min(BH, max(150, hf * 2.3 + 170))
+                tcy = ys + th * 0.08
+                tcx = self.cen[int(min(self.ybot, max(0, ys)))]
+                tgt = (tcx, tcy, th)
+            a = 0.07 if k else 1.0
+            lh = math.log(h) + (math.log(tgt[2]) - math.log(h)) * a; h = math.exp(lh)
+            cx += (tgt[0] - cx) * a; cy += (tgt[1] - cy) * a
+            cams.append((cx, cy, h))
+        self.cams = cams
+
+    def view(self, t):
+        cx, cy, h = self.cams[min(len(self.cams) - 1, int(t * FPS))]
+        w = h * BW / BH
+        x0 = min(max(0, cx - w / 2), BW - w); y0 = min(max(0, cy - h / 2), BH - h)
+        return x0, y0, w, h
+
     def state(self, t):
         filled, cur, u = 0.0, -1, 0.0
         for i, (lo, hi) in enumerate(self.bounds):
@@ -109,42 +156,48 @@ class Sand:
         E.Episode.caption(tmp, img, text, a, y, font, box=box, maxw=maxw)
 
     def frame(self, t):
-        filled, cur, u = self.state(t)
-        n = int(np.searchsorted(self.cum, filled - 1e-9, side="right")) if cur >= 0 else 0
+        filled, cur, u, n = self.surface(t)
         arr = self.base.copy()
         if n: arr[self.py[:n], self.px[:n]] = self.rgb[:n]
-        img = Image.fromarray(arr).convert("RGBA"); d = ImageDraw.Draw(img)
-        for r in self.rings:
-            pts = [XY(*p) for p in r]; d.line(pts + [pts[0]], fill=EDGE + (255,), width=2)
-        for lo, la in HS + TS:
-            x, y = XY(lo, la); d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=EDGE + (255,))
-        x, y = XY(112.0, 17.5); d.text((x, y), "Hoàng Sa", font=F(SB, 26), fill=EDGE + (255,), anchor="mm")
-        x, y = XY(114.2, 12.0); d.text((x, y), "Trường Sa", font=F(SB, 26), fill=EDGE + (255,), anchor="mm")
-        x, y = XY(112.4, 14.0); d.text((x, y), "BIỂN ĐÔNG", font=F(B, 32), fill=(90, 130, 180, 255), anchor="mm")
-        # falling sand stream
+        x0, y0, vw, vh = self.view(t); zs = W / vw          # screen px per base px
+        box = (int(x0), int(y0), int(x0 + vw), int(y0 + vh))
+        mp = Image.fromarray(arr).convert("RGBA"); mp.alpha_composite(self.overlay)
+        mp = mp.crop(box).resize((W, MH), Image.BILINEAR)
+        img = Image.new("RGBA", (W, H), BG + (255,)); img.paste(mp, (0, MY0))
+        d = ImageDraw.Draw(img)
+        def scr(bx, by): return ((bx - box[0]) * W / (box[2] - box[0]), MY0 + (by - box[1]) * MH / (box[3] - box[1]))
         if cur >= 0 and u < 1.0 and n > 0:
-            sy, sx = self.py[min(n, len(self.py) - 1)], self.px[min(n, len(self.px) - 1)]
+            sx, sy = scr(self.px[n - 1], self.py[max(0, n - 1)])
             col = PAL[cur % len(PAL)]; lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-            top = max(260, sy - 420)
-            for k in range(160):
-                ph = (t * 2.2 + k / 160.0) % 1.0
+            top = max(MY0, sy - 520)
+            gr = max(3.0, min(9.0, 2.2 * zs))
+            for k in range(170):
+                ph = (t * 2.0 + k / 170.0) % 1.0
                 yy = top + (sy - top) * ph ** 1.6
                 rnd = (math.sin(k * 12.9898 + 78.233) * 43758.5453) % 1.0 * 2 - 1
-                xx = sx + rnd * (5 + 22 * ph * ph) 
-                r = 3 + (k % 3)
-                ld.ellipse([xx - r, yy - r, xx + r, yy + r], fill=col + (230,))
+                xx = sx + rnd * (6 + 26 * ph * ph)
+                r = gr * (0.7 + 0.15 * (k % 3))
+                ld.ellipse([xx - r, yy - r, xx + r, yy + r], fill=col + (235,))
             img.alpha_composite(lay)
-        # labels on finished layers
+            d = ImageDraw.Draw(img)
         placed = []
         for i in sorted(self.anchor, key=lambda k: -self.anchor[k][2]):
             ax, ay, cnt = self.anchor[i]
-            if i > cur or (i == cur and u < 0.98) or cnt < 5000: continue
-            name = self.countries[i][0]; f = F(B, 30 if cnt > 9000 else 24)
+            if i > cur or (i == cur and u < 0.98): continue
+            area_px = cnt * zs * zs
+            if area_px < 1800: continue
+            ax, ay = scr(ax, ay)
+            if not (MY0 + 20 < ay < MY0 + MH - 20 and 30 < ax < W - 30): continue
+            name = self.countries[i][0]; f = F(B, 32 if area_px > 9000 else 24)
             bw, bh = f.getlength(name) / 2 + 6, f.size / 2 + 4
-            box = (ax - bw, ay - bh, ax + bw, ay + bh)
-            if any(not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]) for b in placed): continue
-            placed.append(box)
+            bx = (ax - bw, ay - bh, ax + bw, ay + bh)
+            if any(not (bx[2] < b[0] or bx[0] > b[2] or bx[3] < b[1] or bx[1] > b[3]) for b in placed): continue
+            placed.append(bx)
             d.text((ax, ay), name, font=f, fill=WHITE + (255,), anchor="mm", stroke_width=3, stroke_fill=(15, 15, 20))
+        zoom = BH / vh
+        if zoom > 1.15:
+            d.rounded_rectangle([40, MY0 + 10, 210, MY0 + 60], 25, fill=(14, 20, 34, 220))
+            d.text((125, MY0 + 35), f"🔍 ×{zoom:.1f}".replace(".", ",").replace("🔍 ", "Phóng "), font=F(SB, 26), fill=(200, 205, 215, 255), anchor="mm")
         # title
         d.text((W / 2, 110), "Bao nhiêu nước nhỏ", font=F(B, 72), fill=WHITE + (255,), anchor="mm")
         tw1 = F(B, 72).getlength("lấp đầy "); tw2 = F(B, 72).getlength("Việt Nam?")
