@@ -50,10 +50,14 @@ class Sand2:
         mp = Image.new("L", (BW, BH), 0); dp = ImageDraw.Draw(mp)
         for r in self.pq: dp.polygon([XYb(*p) for p in r], fill=255)
         main, pq = np.asarray(mm) > 127, np.asarray(mp) > 127
-        self.cen, self.hw = np.zeros(BH), np.ones(BH)
+        self.cen, self.hw = np.zeros(BH), np.ones(BH); self.pcen, self.phw = np.zeros(BH), np.ones(BH)
+        my, mx = np.nonzero(main)
+        for y in np.unique(my):
+            row = mx[my == y]; self.cen[y] = row.mean(); self.hw[y] = max(8, (row.max() - row.min()) / 2)
+        qy, qx = np.nonzero(pq)
+        for y in np.unique(qy):
+            row = qx[qy == y]; self.pcen[y] = row.mean(); self.phw[y] = max(4, (row.max() - row.min()) / 2)
         ys, xs = np.nonzero(main | pq)
-        for y in np.unique(ys):
-            row = xs[ys == y]; self.cen[y] = row.mean(); self.hw[y] = max(8, (row.max() - row.min()) / 2)
         ym = np.nonzero(main)[0]; self.ybot = ym.max()
         yp, xp = np.nonzero(pq); self.pq_bot, self.pq_top = yp.max(), yp.min(); self.pq_cx = xp.mean()
         self.pq_hw = (xp.max() - xp.min()) / 2
@@ -83,7 +87,7 @@ class Sand2:
         nz = ndimage.map_coordinates(self.noise, [by / 10.0, bx / 10.0], order=1, mode="nearest") * K
         k = (self.ybot - by) - 18 * K * bell + nz
         if np.any(isp):
-            bp = np.exp(-((bx - self.pq_cx) / (0.85 * self.pq_hw)) ** 2)
+            bp = np.exp(-((bx - self.pcen[yi]) / (0.85 * self.phw[yi])) ** 2)
             kp = -1e6 + (self.pq_bot - by) - 6 * K * bp + nz * 0.5
             k = np.where(isp, kp, k)
         return k
@@ -96,6 +100,20 @@ class Sand2:
         return self.flags[kk]
 
     def build_timeline(self):
+        self._bt()
+        from scipy.interpolate import PchipInterpolator
+        cum = [0.0] + [b[1] for b in self.bounds]
+        kt, kv = [], []
+        t = self.spec["hook"]["dur"]
+        for b in self.spec["beats"]:
+            a, z = b.get("from", 0), min(b.get("to", 0), len(self.bounds))
+            if z > a:
+                if not kt: kt.append(t + 0.3); kv.append(math.log(0.3))
+                kt.append(t + b["dur"] - 0.3); kv.append(math.log(cum[z]))
+            t += b["dur"]
+        self.fc = PchipInterpolator(kt, kv, extrapolate=False); self.f0, self.f1 = kt[0], kt[-1]
+
+    def _bt(self):
         sp = self.spec; t = sp["hook"]["dur"]
         self.segs = [dict(kind="hook", t0=0, t1=t, cap=sp["hook"]["text"])]; self.slot = {}
         for b in sp["beats"]:
@@ -109,12 +127,13 @@ class Sand2:
         n = sp["next"]; self.segs.append(dict(kind="next", t0=t, t1=t + n["dur"], cap=n["text"], outro=n.get("outro"))); self.dur = t + n["dur"]
 
     def state(self, t):
-        filled, cur, u = 0.0, -1, 0.0
-        for i, (lo, hi) in enumerate(self.bounds):
-            s = self.slot.get(i)
-            if s is None or t < s[0]: break
-            u = min(1.0, (t - s[0]) / max(0.15, (s[1] - s[0]) * 0.92)); u = 1 - (1 - u) ** 1.5
-            filled = lo + (hi - lo) * u; cur = i
+        if t <= self.f0: return 0.0, -1, 0.0
+        filled = self.total if t >= self.f1 else min(self.total, math.exp(float(self.fc(t))))
+        if filled < 0.31: filled = 0.0
+        if filled <= 0: return 0.0, -1, 0.0
+        cur = int(min(len(self.bounds) - 1, np.searchsorted(self.hi, filled - 1e-9, side="left")))
+        lo, hi = self.bounds[cur]
+        u = 1.0 if filled >= hi - 1e-6 else (filled - lo) / (hi - lo)
         return filled, cur, u
 
     def kth(self, filled):
@@ -124,7 +143,8 @@ class Sand2:
         """base-coord point on the sand surface under the pour"""
         if filled <= self.pq_area:
             kt = self.kth(filled) + 1e6
-            return self.pq_cx, self.pq_bot - (kt + 6 * K)
+            y = min(max(self.pq_bot - (kt + 6 * K), self.pq_top), self.pq_bot)
+            return self.pcen[int(y)], y
         kt = self.kth(filled); y = self.ybot - (kt + 18 * K)
         y = min(max(y, 0), self.ybot); return self.cen[int(y)], y
 
@@ -204,29 +224,31 @@ class Sand2:
         x, y = T(104.28, 10.12)
         if t > self.segs[0]['t1'] - 1.5 and 30 < y < MH - 30 and 60 < x < W - 60 and filled <= self.pq_area * 1.5:
             d.text((x, y + MY0), "Phú Quốc", font=F(B, 34), fill=WHITE + (255,), anchor="mm", stroke_width=3, stroke_fill=(10, 10, 14))
-        # sand stream + splash
-        if cur >= 0 and u < 1.0:
-            sbx, sby = self.surf_pt(filled); sx, sy = (sbx - x0) * zs, (sby - y0) * zs + MY0
-            if MY0 < sy < MY0 + MH:
+        # sand stream + splash (only inside the territory)
+        if cur >= 0 and filled < self.total - 1e-6:
+            sbx, sby = self.surf_pt(filled); sx, sy = (sbx - x0) * zs, (sby - y0) * zs
+            if 0 < sy < MH:
                 colr = PAL[cur % len(PAL)]; lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-                top = MY0
-                ld.line([(sx, top), (sx, sy)], fill=colr + (90,), width=5)
-                for q in range(260):
+                L = 150.0
+                for q in range(220):
                     r0 = (math.sin(q * 12.9898 + 78.233) * 43758.5453) % 1.0
                     r1 = (math.sin(q * 39.3468 + 11.135) * 24634.6345) % 1.0
-                    ph = (t * 1.7 + q / 260.0) % 1.0
-                    yy = top + (sy - top) * ph * ph
-                    xx = sx + (r0 * 2 - 1) * (1.5 + 3.5 * ph)
-                    rr = 1.4 + r1 * 1.4
-                    ld.ellipse([xx - rr, yy - rr, xx + rr, yy + rr], fill=tuple(int(c * (0.75 + 0.4 * r1)) for c in colr) + (235,))
-                for q in range(40):   # splash at the impact point
+                    ph = (t * 1.2 + q / 220.0) % 1.0
+                    yy = sy - L + L * ph * ph
+                    xx = sx + (r0 * 2 - 1) * (2 + 5 * ph)
+                    iy, ix = int(yy), int(xx)
+                    if not (0 <= iy < MH and 0 <= ix < W and land[iy, ix]): continue
+                    rr = 1.3 + r1 * 1.2
+                    ld.ellipse([xx - rr, yy + MY0 - rr, xx + rr, yy + MY0 + rr], fill=tuple(int(c * (0.75 + 0.4 * r1)) for c in colr) + (int(120 + 120 * ph),))
+                for q in range(36):
                     r0 = (math.sin(q * 7.23 + 1.7) * 9871.13) % 1.0; r1 = (math.sin(q * 3.11 + 9.2) * 5531.7) % 1.0
-                    ph = (t * 2.6 + q / 40.0) % 1.0
-                    ang = math.pi * (0.1 + 0.8 * r0)
-                    dist = 6 + 26 * ph
-                    xx = sx - math.cos(ang) * dist; yy = sy - math.sin(ang) * dist * 0.7 + 30 * ph * ph
-                    rr = 1.2 + r1 * 1.5
-                    ld.ellipse([xx - rr, yy - rr, xx + rr, yy + rr], fill=colr + (int(220 * (1 - ph)),))
+                    ph = (t * 1.6 + q / 36.0) % 1.0
+                    ang = math.pi * (0.1 + 0.8 * r0); dist = 4 + 16 * ph
+                    xx = sx - math.cos(ang) * dist; yy = sy - math.sin(ang) * dist * 0.6 + 14 * ph * ph
+                    iy, ix = int(yy), int(xx)
+                    if not (0 <= iy < MH and 0 <= ix < W and land[iy, ix]): continue
+                    rr = 1.1 + r1 * 1.2
+                    ld.ellipse([xx - rr, yy + MY0 - rr, xx + rr, yy + MY0 + rr], fill=colr + (int(200 * (1 - ph)),))
                 img.alpha_composite(lay); d = ImageDraw.Draw(img)
         # labels
         placed = []
@@ -241,6 +263,7 @@ class Sand2:
             name = self.countries[i][0]; f = F(B, 32 if ap > 12000 else 24)
             bw, bh = f.getlength(name) / 2 + 6, f.size / 2 + 4
             bb = (sx - bw, sy - bh, sx + bw, sy + bh)
+            if bb[0] < 10 or bb[2] > W - 10: continue
             if any(not (bb[2] < q[0] or bb[0] > q[2] or bb[3] < q[1] or bb[1] > q[3]) for q in placed): continue
             placed.append(bb); d.text((sx, sy), name, font=f, fill=WHITE + (255,), anchor="mm", stroke_width=3, stroke_fill=(15, 15, 20))
         return self.ui(img, t, filled, cur, u)
