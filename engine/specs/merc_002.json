@@ -1,0 +1,29 @@
+{
+ "slug": "merc-002-the-true-size", "era": "", "title_vi": "Việt Nam thật sự to cỡ nào so với thế giới?", "music_seed": 13,
+ "start_cam": [106.0, 16.0, 40.0],
+ "hook": {"dur": 5.0, "cam_from": [106.0, 16.0, 40.0], "cam": [106.0, 16.0, 16.0], "text": "Việt Nam thật ra *to cỡ nào* so với thế giới?"},
+ "beats": [
+  {"dur": 4.8, "cam": [40.0, 25.0, 160.0], "cap": "Bản đồ thế giới quen thuộc dùng phép chiếu *Mercator*: càng xa xích đạo, đất càng bị phóng to."},
+  {"dur": 4.6, "cam": [106.0, 16.0, 16.0], "vn_tag": "Việt Nam · 331.340 km²", "cap": "Việt Nam rộng khoảng *331 nghìn km²*, gần xích đạo nên trông gần đúng cỡ thật."},
+  {"dur": 4.8, "cam": [112.0, 8.0, 30.0], "vn": [114.8, 3.7], "chip": "CHÂU Á", "hl": "Malaysia", "hl_label": "Malaysia · 330.621 km²", "hl_label_pos": [102.0, 7.0],
+   "cap": "*Malaysia* rộng gần đúng bằng Việt Nam, và trên bản đồ trông cũng ngang nhau."},
+  {"dur": 4.8, "cam": [137.0, 37.0, 24.0], "vn": [137.8, 36.7], "chip": "CHÂU Á", "hl": "Japan", "hl_label": "Nhật Bản · 377.915 km²", "hl_label_pos": [133.0, 45.0],
+   "cap": "*Nhật Bản* chỉ rộng hơn Việt Nam khoảng 14%, nhưng trên bản đồ trông to hơn khoảng 65%.",
+   "say": "Nhật Bản chỉ rộng hơn Việt Nam khoảng mười bốn phần trăm, nhưng trên bản đồ trông to hơn khoảng sáu mươi lăm phần trăm."},
+  {"dur": 4.8, "cam": [10.0, 50.0, 22.0], "vn": [10.3, 50.7], "chip": "CHÂU ÂU", "hl": "Germany", "hl_label": "Đức · 357.581 km²", "hl_label_pos": [3.0, 56.5],
+   "cap": "*Đức* rộng xấp xỉ Việt Nam, nhưng trên bản đồ trông to gấp *2,5 lần*.", "say": "Đức rộng xấp xỉ Việt Nam, nhưng trên bản đồ trông to gấp hai phẩy năm lần."},
+  {"dur": 5.0, "cam": [25.0, 64.0, 32.0], "vn": [25.4, 64.8], "chip": "CHÂU ÂU", "hl": "Finland", "hl_label": "Phần Lan · 338.145 km²", "hl_label_pos": [13.0, 71.0],
+   "cap": "*Phần Lan* rộng gần đúng bằng Việt Nam, vậy mà trên bản đồ trông to gấp *5 lần*!", "say": "Phần Lan rộng gần đúng bằng Việt Nam, vậy mà trên bản đồ trông to gấp năm lần!"},
+  {"dur": 4.8, "cam": [-95.0, 60.0, 50.0], "vn": [-94.5, 60.3], "chip": "BẮC MỸ", "hl": "Canada",
+   "cap": "Đặt Việt Nam lên *Canada*, nó phình to gấp gần *4 lần*.", "say": "Đặt Việt Nam lên Canada, nó phình to gấp gần bốn lần."},
+  {"dur": 5.2, "cam": [-42.0, 71.0, 60.0], "vn": [-41.8, 72.5], "chip": "BẮC MỸ", "hl": "Greenland", "hl_label": "Greenland · 2.166.086 km²", "hl_label_pos": [-62.0, 64.0],
+   "cap": "*Greenland* chỉ rộng gấp 6,5 lần Việt Nam, nhưng trên bản đồ trông to gấp gần *100 lần*!", "say": "Greenland chỉ rộng gấp sáu phẩy năm lần Việt Nam, nhưng trên bản đồ trông to gấp gần một trăm lần!"},
+  {"dur": 4.8, "cam": [-58.0, -22.0, 26.0], "vn": [-57.6, -23.7], "chip": "NAM MỸ", "hl": "Paraguay", "hl_label": "Paraguay · 406.752 km²", "hl_label_pos": [-66.0, -15.0],
+   "cap": "*Paraguay* rộng hơn Việt Nam khoảng 23%, trên bản đồ cũng chỉ to hơn chừng ấy.", "say": "Pa ra goay rộng hơn Việt Nam khoảng hai mươi ba phần trăm, trên bản đồ cũng chỉ to hơn chừng ấy."},
+  {"dur": 4.8, "cam": [-5.0, 8.0, 26.0], "vn": [-5.8, 8.0], "chip": "CHÂU PHI", "hl": "Ivory Coast", "hl_label": "Bờ Biển Ngà · 322.462 km²", "hl_label_pos": [-13.0, 14.0],
+   "cap": "*Bờ Biển Ngà* rộng gần bằng Việt Nam – gần xích đạo nên hầu như không bị méo."},
+  {"dur": 5.2, "cam": [-22.0, 30.0, 140.0], "gl": [20.0, 8.0], "vn": [106.08, 16.6], "chip": "CHÂU PHI",
+   "cap": "Còn châu Phi thật ra lớn gấp *14 lần* Greenland – điều bản đồ không cho bạn thấy.", "say": "Còn châu Phi thật ra lớn gấp mười bốn lần Greenland, điều bản đồ không cho bạn thấy.", "cap_y": 1640}
+ ],
+ "next": {"dur": 4.5, "cam": [60.0, 25.0, 130.0], "outro": "Diện tích thật không đổi, chỉ có *bản đồ* đánh lừa mắt ta.", "text": "Đăng ký kênh để xem *tấm bản đồ tiếp theo*."}
+}
