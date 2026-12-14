@@ -182,7 +182,7 @@ class Sand2:
             t = q / FPS
             filled, cur, u = self.state(t + 0.8)
             if cur < 0:
-                tgt = full if t < 1.0 else (self.pcen[int(self.pq_bot) - 1], self.pq_bot - 2, 5.0)
+                tgt = full if (t < 1.0 or self.spec.get("start_full")) else (self.pcen[int(self.pq_bot) - 1], self.pq_bot - 2, 5.0)
             elif filled >= self.total - 1e-6:
                 tgt = full
             else:
@@ -304,15 +304,15 @@ class Sand2:
     def ui(self, img, t, filled, cur, u):
         d = ImageDraw.Draw(img)
         d.rectangle([0, 0, W, MY0 - 1], fill=BG + (255,)); d.rectangle([0, MY0 + MH, W, H], fill=BG + (255,))
-        d.text((W / 2, 110), "Bao nhiêu nước nhỏ", font=F(B, 72), fill=WHITE + (255,), anchor="mm")
-        tw1 = F(B, 72).getlength("lấp đầy "); tw2 = F(B, 72).getlength("Việt Nam?"); x0 = W / 2 - (tw1 + tw2) / 2
-        d.text((x0, 200), "lấp đầy ", font=F(B, 72), fill=WHITE + (255,), anchor="lm")
-        d.text((x0 + tw1, 200), "Việt Nam?", font=F(B, 72), fill=GOLD + (255,), anchor="lm")
+        d.text((W / 2, 110), self.spec.get("title1", "Bao nhiêu nước nhỏ"), font=F(B, 72), fill=WHITE + (255,), anchor="mm")
+        t2a, t2b = self.spec.get("title2", ["lấp đầy ", "Việt Nam?"]); tw1 = F(B, 72).getlength(t2a); tw2 = F(B, 72).getlength(t2b); x0 = W / 2 - (tw1 + tw2) / 2
+        d.text((x0, 200), t2a, font=F(B, 72), fill=WHITE + (255,), anchor="lm")
+        d.text((x0 + tw1, 200), t2b, font=F(B, 72), fill=GOLD + (255,), anchor="lm")
         nfull = sum(1 for i, (lo, hi) in enumerate(self.bounds) if (i < cur or (i == cur and u >= 1)) and hi - lo >= self.countries[i][2] - 1e-6)
         bx, by = 610, 275
         d.rounded_rectangle([bx, by, bx + 420, by + 175], 24, fill=(14, 20, 34, 235), outline=(60, 72, 96, 255), width=2)
-        d.text((bx + 26, by + 52), "Đã lấp", font=F(SB, 32), fill=(190, 198, 215, 255), anchor="lm")
-        d.text((bx + 396, by + 52), f"{nfull} nước", font=F(B, 64), fill=GOLD + (255,), anchor="rm")
+        d.text((bx + 26, by + 52), self.spec.get("counter_label", "Đã lấp"), font=F(SB, 32), fill=(190, 198, 215, 255), anchor="lm")
+        d.text((bx + 396, by + 52), self.spec.get("counter_fmt", "{n} nước").format(n=nfull), font=F(B, 64), fill=GOLD + (255,), anchor="rm")
         pct = filled / self.total * 100
         d.rounded_rectangle([bx + 24, by + 104, bx + 396, by + 120], 8, fill=(40, 50, 70, 255))
         if pct > 0: d.rounded_rectangle([bx + 24, by + 104, bx + 24 + max(16, 372 * pct / 100), by + 120], 8, fill=GOLD + (255,))
@@ -323,7 +323,7 @@ class Sand2:
             fl = self.flag(code, 104)
             if fl: img.alpha_composite(fl, (64, cy + 18))
             d = ImageDraw.Draw(img)
-            d.text((190, cy + 40), f"Nhỏ thứ {cur + 1}", font=F(SB, 30), fill=(150, 160, 180, 255), anchor="lm")
+            d.text((190, cy + 40), self.spec.get("rank_fmt", "Nhỏ thứ {n}").format(n=cur + 1), font=F(SB, 30), fill=(150, 160, 180, 255), anchor="lm")
             nf = 56
             while F(B, nf).getlength(name) > 520 and nf > 30: nf -= 2
             d.text((190, cy + 95), name, font=F(B, nf), fill=WHITE + (255,), anchor="lm")
@@ -335,7 +335,7 @@ class Sand2:
                 d.text((W - 140, cy + 70), af, font=F(B, 58), fill=GOLD + (255,), anchor="rm")
                 d.text((W - 70, cy + 78), "km²", font=F(SB, 30), fill=(220, 220, 225, 255), anchor="rm")
             d.text((W / 2, 1540), name, font=F(B, 64), fill=GOLD + (255,), anchor="mm")
-        d.text((W / 2, 1615), "Diện tích: số liệu Liên Hợp Quốc · mỗi lớp cát chỉ đúng về diện tích", font=F(SB, 26), fill=(170, 175, 190, 255), anchor="mm")
+        d.text((W / 2, 1615), self.spec.get("note", "Diện tích: số liệu Liên Hợp Quốc · mỗi lớp cát chỉ đúng về diện tích"), font=F(SB, 26), fill=(170, 175, 190, 255), anchor="mm")
         tmp = E.Episode.__new__(E.Episode); tmp.W, tmp.H, tmp.k = W, H, 1.0
         tmp.layer = lambda: Image.new("RGBA", (W, H), (0, 0, 0, 0)); tmp.rich_lines = E.Episode.rich_lines.__get__(tmp)
         cap = lambda text, a, y, font, box=True: E.Episode.caption(tmp, img, text, a, y, font, box=box, maxw=960)
