@@ -1,0 +1,603 @@
+{
+ "slug": "s1-002-hung-vuong-van-lang",
+ "era": "Thời dựng nước",
+ "title_vi": "Hùng Vương và nước Văn Lang",
+ "music_seed": 12,
+ "start_cam": [
+  105.8,
+  20.4,
+  8.0
+ ],
+ "hook": {
+  "dur": 5.0,
+  "cam_from": [
+   105.8,
+   20.4,
+   8.0
+  ],
+  "cam": [
+   105.6,
+   21.0,
+   6.0
+  ],
+  "text": "*18 đời vua Hùng* – là truyền thuyết hay lịch sử?",
+  "say": "Mười tám đời vua Hùng, là truyền thuyết hay lịch sử?"
+ },
+ "beats": [
+  {
+   "dur": 4.6,
+   "cam": [
+    105.5,
+    21.2,
+    4.0
+   ],
+   "cap": "Theo truyền thuyết, người con trưởng của Lạc Long Quân và Âu Cơ lên ngôi, xưng là *Hùng Vương*.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "THEO TRUYỀN THUYẾT",
+     "hold": 1
+    },
+    {
+     "type": "card",
+     "icon": "crown",
+     "title": "HÙNG VƯƠNG",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.5,
+    21.2,
+    3.2
+   ],
+   "cap": "Nước đặt tên là *Văn Lang*, đóng đô ở *Phong Châu* – nay là vùng Việt Trì, Phú Thọ.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.44,
+      21.28
+     ],
+     "label": "Phong Châu",
+     "color": "red",
+     "hold": 3,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.5,
+    21.3,
+    2.6
+   ],
+   "cap": "Kinh đô nằm nơi *ba con sông* gặp nhau: sông Hồng, sông Đà và sông Lô.",
+   "do": [
+    {
+     "type": "river",
+     "key": "Hong",
+     "label": "Sông Hồng",
+     "label_pos": [
+      105.75,
+      21.05
+     ],
+     "hold": 2,
+     "t": 0.2,
+     "dur": 1.4
+    },
+    {
+     "type": "river",
+     "key": "Da",
+     "label": "Sông Đà",
+     "label_pos": [
+      105.15,
+      21.05
+     ],
+     "hold": 2,
+     "t": 0.9,
+     "dur": 1.4
+    },
+    {
+     "type": "river",
+     "key": "Lo",
+     "label": "Sông Lô",
+     "label_pos": [
+      105.3,
+      21.62
+     ],
+     "hold": 2,
+     "t": 1.6,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.6,
+    20.7,
+    6.6
+   ],
+   "cap": "Theo sử cũ, đất nước chia thành *15 bộ*, trải khắp đồng bằng Bắc Bộ và Bắc Trung Bộ.",
+   "do": [
+    {
+     "type": "region",
+     "id": "vl",
+     "poly": [
+      [
+       103.4,
+       22.6
+      ],
+      [
+       104.5,
+       22.9
+      ],
+      [
+       105.6,
+       23.1
+      ],
+      [
+       106.7,
+       22.8
+      ],
+      [
+       107.4,
+       21.6
+      ],
+      [
+       107.0,
+       20.6
+      ],
+      [
+       106.2,
+       19.4
+      ],
+      [
+       105.9,
+       18.3
+      ],
+      [
+       105.0,
+       18.4
+      ],
+      [
+       104.4,
+       19.5
+      ],
+      [
+       103.9,
+       20.6
+      ],
+      [
+       103.4,
+       21.5
+      ]
+     ],
+     "color": "gold",
+     "alpha": 0.34,
+     "glow": true,
+     "label": "VĂN LANG",
+     "label_pos": [
+      105.1,
+      20.0
+     ],
+     "grow_from": [
+      105.44,
+      21.28
+     ],
+     "note": "Phạm vi ước tính",
+     "note_pos": [
+      104.4,
+      19.4
+     ],
+     "hold": 0,
+     "t": 0.2
+    },
+    {
+     "type": "title",
+     "text": "15 BỘ",
+     "color": "gold",
+     "hold": 1,
+     "t": 1.2
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.6,
+    20.7,
+    6.6
+   ],
+   "cap": "Đứng đầu mỗi bộ là *Lạc tướng*; bên cạnh vua có các *Lạc hầu* giúp việc.",
+   "do": [
+    {
+     "type": "dots",
+     "points": [
+      [
+       105.4,
+       21.3
+      ],
+      [
+       105.85,
+       21.0
+      ],
+      [
+       106.3,
+       20.9
+      ],
+      [
+       106.1,
+       21.4
+      ],
+      [
+       105.0,
+       21.6
+      ],
+      [
+       105.2,
+       20.6
+      ],
+      [
+       105.8,
+       20.3
+      ],
+      [
+       105.7,
+       19.8
+      ],
+      [
+       106.0,
+       21.6
+      ],
+      [
+       104.6,
+       21.1
+      ],
+      [
+       105.5,
+       19.3
+      ],
+      [
+       106.5,
+       21.2
+      ],
+      [
+       105.9,
+       20.7
+      ],
+      [
+       104.9,
+       20.2
+      ],
+      [
+       105.3,
+       18.8
+      ]
+     ],
+     "color": "gold",
+     "stagger": 0.12,
+     "hold": 1,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.5,
+    21.2,
+    3.6
+   ],
+   "cap": "Ở làng xã có *Bồ chính*; con trai vua gọi là *Quan lang*, con gái là *Mị nương*.",
+   "do": []
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    106.0,
+    20.8,
+    4.0
+   ],
+   "cap": "Cư dân trồng *lúa nước* ven các dòng sông lớn và rất giỏi nghề đúc đồng.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "rice",
+     "title": "LÚA NƯỚC",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.9,
+    20.3,
+    4.6
+   ],
+   "cap": "Nổi tiếng nhất là *trống đồng Đông Sơn*, khắc hình nhà sàn, thuyền và người nhảy múa.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "drum",
+     "title": "TRỐNG ĐỒNG ĐÔNG SƠN",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.65,
+    21.1,
+    2.4
+   ],
+   "cap": "Thời này còn để lại nhiều truyền thuyết: *Thánh Gióng*, *Sơn Tinh – Thủy Tinh*…",
+   "do": [
+    {
+     "type": "orb",
+     "pos": [
+      105.95,
+      21.07
+     ],
+     "color": "gold",
+     "label": "Thánh Gióng",
+     "hold": 1,
+     "t": 0.4
+    },
+    {
+     "type": "orb",
+     "pos": [
+      105.37,
+      21.08
+     ],
+     "color": "sea",
+     "label": "Sơn Tinh",
+     "hold": 1,
+     "t": 1.4
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.6,
+    20.7,
+    6.6
+   ],
+   "cap": "Sử cũ chép có *18 đời Hùng Vương*, kéo dài hơn 2.600 năm.",
+   "say": "Sử cũ chép có mười tám đời Hùng Vương, kéo dài hơn hai nghìn sáu trăm năm.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "2879 – 258 TCN (theo sử cũ)",
+     "hold": 1
+    },
+    {
+     "type": "title",
+     "text": "18 ĐỜI",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.6,
+    20.7,
+    6.6
+   ],
+   "cap": "Nhưng các mốc năm ấy mang màu sắc truyền thuyết, *chưa được khảo cổ học chứng minh*.",
+   "do": []
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.8,
+    20.3,
+    5.8
+   ],
+   "cap": "Còn khảo cổ học tìm thấy *văn hóa Đông Sơn* rực rỡ ở lưu vực sông Hồng, sông Mã, sông Cả.",
+   "do": [
+    {
+     "type": "river",
+     "key": "Ma",
+     "hold": 1,
+     "t": 0.3,
+     "dur": 1.2
+    },
+    {
+     "type": "river",
+     "key": "Ca",
+     "hold": 1,
+     "t": 0.6,
+     "dur": 1.2
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.83,
+      19.83
+     ],
+     "label": "Đông Sơn",
+     "color": "gold",
+     "hold": 1,
+     "t": 1.2,
+     "pulse": false
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.6,
+    21.6,
+    5.4
+   ],
+   "cap": "Khoảng năm 258 TCN, *Thục Phán*, thủ lĩnh người Âu Việt, đánh bại vua Hùng cuối cùng.",
+   "say": "Khoảng năm hai trăm năm mươi tám trước Công nguyên, Thục Phán, thủ lĩnh người Âu Việt, đánh bại vua Hùng cuối cùng.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "Khoảng 258 TCN",
+     "hold": 2
+    },
+    {
+     "type": "arrow",
+     "from": [
+      106.3,
+      22.7
+     ],
+     "to": [
+      105.5,
+      21.35
+     ],
+     "color": "purple",
+     "label": "Thục Phán",
+     "bend": -0.12,
+     "dur": 1.6,
+     "hold": 1,
+     "t": 0.4
+    },
+    {
+     "type": "battle",
+     "pos": [
+      105.44,
+      21.28
+     ],
+     "hold": 1,
+     "t": 2.0
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.8,
+    21.0,
+    6.6
+   ],
+   "cap": "Ông hợp nhất Âu Việt và Lạc Việt, lập nên nước *Âu Lạc*.",
+   "do": [
+    {
+     "type": "remove",
+     "id": "vl",
+     "t": 0.2
+    },
+    {
+     "type": "region",
+     "id": "al",
+     "poly": [
+      [
+       103.4,
+       22.6
+      ],
+      [
+       104.5,
+       22.9
+      ],
+      [
+       105.6,
+       23.1
+      ],
+      [
+       106.7,
+       22.8
+      ],
+      [
+       107.4,
+       21.6
+      ],
+      [
+       107.0,
+       20.6
+      ],
+      [
+       106.2,
+       19.4
+      ],
+      [
+       105.9,
+       18.3
+      ],
+      [
+       105.0,
+       18.4
+      ],
+      [
+       104.4,
+       19.5
+      ],
+      [
+       103.9,
+       20.6
+      ],
+      [
+       103.4,
+       21.5
+      ]
+     ],
+     "color": "teal",
+     "alpha": 0.34,
+     "glow": true,
+     "label": "ÂU LẠC",
+     "label_pos": [
+      105.1,
+      20.0
+     ],
+     "grow_from": [
+      105.85,
+      21.12
+     ],
+     "note": "Phạm vi ước tính",
+     "note_pos": [
+      104.4,
+      19.4
+     ],
+     "hold": 0,
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.5,
+    21.2,
+    3.4
+   ],
+   "cap": "Ngày nay, người Việt vẫn nhớ ơn các vua Hùng: *Giỗ Tổ* vào ngày 10 tháng 3 âm lịch.",
+   "say": "Ngày nay, người Việt vẫn nhớ ơn các vua Hùng: Giỗ Tổ vào ngày mùng mười tháng ba âm lịch.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.32,
+      21.37
+     ],
+     "label": "Đền Hùng",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.4
+    }
+   ]
+  }
+ ],
+ "next": {
+  "dur": 4.5,
+  "cam": [
+   105.8,
+   21.1,
+   4.0
+  ],
+  "outro": "Dù là truyền thuyết, *cội nguồn* vẫn được giữ gìn.",
+  "text": "Tiếp theo: *An Dương Vương và thành Cổ Loa*"
+ }
+}
