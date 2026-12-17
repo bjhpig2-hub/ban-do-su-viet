@@ -46,11 +46,16 @@ def make(cfg, fmt, out):
             d.text(((W - w) / 2, y + 8), t, font=f3, fill=white)
     else:
         f1, f3 = F("BeVietnamPro-Bold.ttf", 66), F("BeVietnamPro-Bold.ttf", 48)
-        line = " ".join(big); size = 150
-        while size > 70 and d.textlength(line, font=F("Playfair.ttf", size)) > W - 180: size -= 6
+        lines = [" ".join(big)]; size = 150
+        while size > 100 and d.textlength(lines[0], font=F("Playfair.ttf", size)) > W - 180: size -= 6
+        if d.textlength(lines[0], font=F("Playfair.ttf", size)) > W - 180:
+            lines = list(big); size = 150
+            while size > 70 and max(d.textlength(t, font=F("Playfair.ttf", size)) for t in lines) > W - 180: size -= 6
         f2 = F("Playfair.ttf", size); x, y = 90, 110
         if cfg.get("small"): d.text((x, y), cfg["small"], font=f1, fill=white, stroke_width=5, stroke_fill=ink); y += 95
-        d.text((x, y), line, font=f2, fill=gold, stroke_width=6, stroke_fill=ink); y += int(size * 1.4)
+        for line in lines:
+            d.text((x, y), line, font=f2, fill=gold, stroke_width=6, stroke_fill=ink); y += int(size * 1.15)
+        y += int(size * 0.25)
         if cfg.get("chip"):
             t = cfg["chip"]; w = d.textlength(t, font=f3)
             d.rounded_rectangle((x, y, x + w + 56, y + 75), 38, fill=red); d.text((x + 28, y + 7), t, font=f3, fill=white)

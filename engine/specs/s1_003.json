@@ -1,0 +1,610 @@
+{
+ "slug": "s1-003-an-duong-vuong-co-loa",
+ "era": "Thời dựng nước",
+ "title_vi": "An Dương Vương và thành Cổ Loa",
+ "music_seed": 13,
+ "start_cam": [
+  105.5,
+  21.2,
+  3.4
+ ],
+ "hook": {
+  "dur": 5.0,
+  "cam_from": [
+   105.5,
+   21.2,
+   3.4
+  ],
+  "cam": [
+   105.9,
+   21.15,
+   3.0
+  ],
+  "text": "Vì sao một chiếc *lẫy nỏ* lại làm mất cả một đất nước?"
+ },
+ "beats": [
+  {
+   "dur": 4.6,
+   "cam": [
+    105.9,
+    21.2,
+    6.6
+   ],
+   "cap": "Khoảng năm 257 TCN, Thục Phán lập nước *Âu Lạc* và xưng là *An Dương Vương*.",
+   "do": [
+    {
+     "type": "region",
+     "alpha": 0.34,
+     "glow": true,
+     "id": "al",
+     "poly": [
+      [
+       103.4,
+       21.6
+      ],
+      [
+       103.6,
+       22.5
+      ],
+      [
+       104.6,
+       22.95
+      ],
+      [
+       105.5,
+       23.2
+      ],
+      [
+       105.9,
+       23.35
+      ],
+      [
+       106.7,
+       23.15
+      ],
+      [
+       107.5,
+       22.1
+      ],
+      [
+       108.2,
+       21.5
+      ],
+      [
+       107.6,
+       20.6
+      ],
+      [
+       106.7,
+       19.6
+      ],
+      [
+       106.2,
+       18.5
+      ],
+      [
+       106.5,
+       17.95
+      ],
+      [
+       105.8,
+       18.05
+      ],
+      [
+       105.0,
+       18.75
+      ],
+      [
+       104.3,
+       19.3
+      ],
+      [
+       103.9,
+       20.1
+      ],
+      [
+       103.5,
+       20.8
+      ]
+     ],
+     "color": "orange",
+     "label": "ÂU LẠC",
+     "label_pos": [
+      105.0,
+      20.2
+     ],
+     "grow_from": [
+      105.87,
+      21.115
+     ],
+     "hold": 0,
+     "t": 0.2
+    },
+    {
+     "type": "chip",
+     "text": "KHOẢNG 257 TCN",
+     "hold": 2
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.87,
+    21.12,
+    2.4
+   ],
+   "cap": "Ông đóng đô ở *Cổ Loa*, cách trung tâm Hà Nội ngày nay chừng 17 km về phía bắc.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.87,
+      21.115
+     ],
+     "label": "Cổ Loa",
+     "hold": 0,
+     "t": 0.5
+    },
+    {
+     "type": "river",
+     "key": "Hong",
+     "label": "Sông Hồng",
+     "label_pos": [
+      105.6,
+      21.35
+     ],
+     "t": 0.3,
+     "hold": 0,
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    105.87,
+    21.12,
+    2.2
+   ],
+   "cap": "Thành Cổ Loa có *ba vòng thành đất*, mỗi vòng có hào nước bao quanh, uốn lượn như vỏ ốc.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "citadel",
+     "title": "THÀNH CỔ LOA",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.87,
+    21.12,
+    2.4
+   ],
+   "cap": "Đào đất đến đâu, đắp thành đến đó. Mặt ngoài dốc đứng, *đánh vào rất khó*.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "THÀNH ỐC",
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    105.87,
+    21.12,
+    2.6
+   ],
+   "cap": "Truyền thuyết kể thành xây mãi cứ sụp, cho đến khi *thần Kim Quy* hiện lên giúp sức.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "THEO TRUYỀN THUYẾT",
+     "hold": 1
+    },
+    {
+     "type": "orb",
+     "pos": [
+      106.05,
+      20.98
+     ],
+     "to": [
+      106.02,
+      20.98
+     ],
+     "move": 2.0,
+     "color": "gold",
+     "label": "Thần Kim Quy",
+     "hold": 1,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    105.87,
+    21.12,
+    2.6
+   ],
+   "cap": "Thần tặng vua một chiếc móng để làm lẫy *nỏ thần*, bắn một phát ra rất nhiều mũi tên.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "crossbow",
+     "title": "NỎ THẦN",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.86,
+    21.13,
+    1.8
+   ],
+   "cap": "Năm 1959, ở Cầu Vực, Cổ Loa, người ta đào được *gần một vạn mũi tên đồng* ba cạnh.",
+   "say": "Năm một nghìn chín trăm năm mươi chín, ở Cầu Vực, Cổ Loa, người ta đào được gần một vạn mũi tên đồng ba cạnh.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.86,
+      21.13
+     ],
+     "label": "Cầu Vực",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.4,
+     "dy": -130
+    },
+    {
+     "type": "chip",
+     "text": "KHẢO CỔ HỌC · 1959",
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    109.6,
+    22.4,
+    9.5
+   ],
+   "cap": "Ở phía bắc, *Triệu Đà* lập nước *Nam Việt*, đóng đô ở Phiên Ngung.",
+   "do": [
+    {
+     "type": "region",
+     "alpha": 0.34,
+     "glow": true,
+     "id": "nv",
+     "poly": [
+      [
+       108.6,
+       22.4
+      ],
+      [
+       108.9,
+       23.4
+      ],
+      [
+       109.6,
+       24.6
+      ],
+      [
+       111.0,
+       25.6
+      ],
+      [
+       113.5,
+       25.5
+      ],
+      [
+       115.5,
+       24.6
+      ],
+      [
+       116.8,
+       23.7
+      ],
+      [
+       116.3,
+       22.8
+      ],
+      [
+       113.8,
+       22.2
+      ],
+      [
+       112.0,
+       21.7
+      ],
+      [
+       110.3,
+       21.1
+      ],
+      [
+       109.6,
+       21.5
+      ],
+      [
+       108.4,
+       21.6
+      ]
+     ],
+     "color": "purple",
+     "label": "NAM VIỆT",
+     "label_pos": [
+      112.3,
+      24.0
+     ],
+     "grow_from": [
+      113.26,
+      23.13
+     ],
+     "hold": 0,
+     "t": 0.4,
+     "dim_outside": false
+    },
+    {
+     "type": "pin",
+     "pos": [
+      113.26,
+      23.13
+     ],
+     "label": "Phiên Ngung",
+     "color": "dark",
+     "hold": 1,
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    107.0,
+    21.6,
+    5.6
+   ],
+   "cap": "Quân Triệu nhiều lần đánh xuống, nhưng đều bị *nỏ thần* đẩy lui.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      108.9,
+      22.7
+     ],
+     "to": [
+      106.15,
+      21.2
+     ],
+     "label": "Quân Triệu",
+     "color": "purple",
+     "hold": 1,
+     "t": 0.3,
+     "bend": 0.15
+    },
+    {
+     "type": "battle",
+     "pos": [
+      106.03,
+      21.12
+     ],
+     "label": "Tiên Du",
+     "hold": 1,
+     "t": 1.8
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    106.5,
+    21.6,
+    4.8
+   ],
+   "cap": "Triệu Đà bèn cầu hòa, cho con trai *Trọng Thủy* lấy công chúa *Mỵ Châu*.",
+   "do": [
+    {
+     "type": "orb",
+     "pos": [
+      107.7,
+      22.4
+     ],
+     "to": [
+      105.95,
+      21.16
+     ],
+     "move": 2.2,
+     "color": "purple",
+     "label": "Trọng Thủy",
+     "hold": 1,
+     "t": 0.2
+    },
+    {
+     "type": "orb",
+     "pos": [
+      105.82,
+      21.08
+     ],
+     "color": "gold",
+     "label": "Mỵ Châu",
+     "hold": 1,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    106.4,
+    21.6,
+    4.6
+   ],
+   "cap": "Trọng Thủy lén *đánh tráo lẫy nỏ*, rồi trở về phương Bắc.",
+   "do": [
+    {
+     "type": "orb",
+     "pos": [
+      105.95,
+      21.16
+     ],
+     "to": [
+      107.8,
+      22.5
+     ],
+     "move": 2.4,
+     "color": "purple",
+     "label": "Trọng Thủy",
+     "hold": 1,
+     "t": 0.0
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    106.9,
+    21.6,
+    6.0
+   ],
+   "cap": "Năm 179 TCN, quân Triệu tấn công lần nữa. Nỏ thần *mất linh nghiệm*.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "NĂM 179 TCN",
+     "hold": 3
+    },
+    {
+     "type": "arrow",
+     "from": [
+      109.2,
+      22.9
+     ],
+     "to": [
+      105.98,
+      21.2
+     ],
+     "color": "purple",
+     "hold": 1,
+     "t": 0.2,
+     "bend": 0.12
+    },
+    {
+     "type": "battle",
+     "pos": [
+      105.87,
+      21.115
+     ],
+     "hold": 1,
+     "t": 1.6
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    105.7,
+    20.1,
+    4.8
+   ],
+   "cap": "An Dương Vương chạy về phương nam, đến núi *Mộ Dạ* ở Nghệ An thì cùng đường.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      105.87,
+      21.115
+     ],
+     "to": [
+      105.64,
+      19.08
+     ],
+     "color": "gold",
+     "label": "An Dương Vương",
+     "hold": 1,
+     "t": 0.3,
+     "bend": 0.18,
+     "dur": 2.2,
+     "label_hold": 0.9
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.62,
+      19.0
+     ],
+     "label": "Núi Mộ Dạ",
+     "color": "dark",
+     "hold": 1,
+     "t": 2.2,
+     "pulse": false
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.87,
+    21.12,
+    2.4
+   ],
+   "cap": "Ngày nay ở Cổ Loa vẫn còn *đền thờ An Dương Vương* và am thờ Mỵ Châu.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.875,
+      21.105
+     ],
+     "label": "Đền Thượng",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.4,
+     "dy": -140
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    106.4,
+    21.0,
+    7.0
+   ],
+   "cap": "Âu Lạc rơi vào tay nhà Triệu. Hơn *một nghìn năm Bắc thuộc* bắt đầu.",
+   "do": [
+    {
+     "type": "recolor",
+     "id": "al",
+     "color": "purple",
+     "t": 0.0
+    },
+    {
+     "type": "title",
+     "text": "BẮC THUỘC",
+     "color": "purple",
+     "hold": 2,
+     "t": 0.5
+    }
+   ]
+  }
+ ],
+ "next": {
+  "dur": 4.5,
+  "cam": [
+   106.4,
+   21.0,
+   6.4
+  ],
+  "outro": "*Đăng ký* để cùng Biệt Đội đi hết hành trình lịch sử!",
+  "text": "Tiếp theo: *Hai Bà Trưng khởi nghĩa*"
+ }
+}
