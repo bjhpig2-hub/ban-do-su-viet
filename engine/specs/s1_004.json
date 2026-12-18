@@ -1,0 +1,705 @@
+{
+ "slug": "s1-004-hai-ba-trung",
+ "era": "Bắc thuộc",
+ "title_vi": "Hai Bà Trưng – 65 thành cùng nổi dậy",
+ "music_seed": 14,
+ "start_cam": [
+  106.4,
+  21.0,
+  7.0
+ ],
+ "hook": {
+  "dur": 5.0,
+  "cam_from": [
+   106.4,
+   21.0,
+   7.0
+  ],
+  "cam": [
+   105.8,
+   21.1,
+   4.0
+  ],
+  "text": "Năm 40, hai người phụ nữ khiến *65 thành* cùng nổi dậy. Họ đã làm thế nào?",
+  "say": "Năm bốn mươi, hai người phụ nữ khiến sáu mươi lăm thành cùng nổi dậy. Họ đã làm thế nào?"
+ },
+ "beats": [
+  {
+   "dur": 4.8,
+   "cam": [
+    107.0,
+    19.2,
+    10.5
+   ],
+   "cap": "Năm 111 TCN, nhà Hán chiếm Nam Việt, chia đất Việt thành các quận *Giao Chỉ*, *Cửu Chân*, *Nhật Nam*.",
+   "do": [
+    {
+     "type": "region",
+     "alpha": 0.32,
+     "glow": true,
+     "hold": 0,
+     "dim_outside": false,
+     "id": "gc",
+     "poly": [
+      [
+       104.2,
+       22.7
+      ],
+      [
+       105.6,
+       23.0
+      ],
+      [
+       106.8,
+       22.8
+      ],
+      [
+       107.6,
+       21.6
+      ],
+      [
+       107.0,
+       20.7
+      ],
+      [
+       106.3,
+       20.0
+      ],
+      [
+       105.7,
+       20.2
+      ],
+      [
+       105.0,
+       20.6
+      ],
+      [
+       104.4,
+       21.3
+      ],
+      [
+       104.0,
+       22.0
+      ]
+     ],
+     "color": "purple",
+     "label": "GIAO CHỈ",
+     "label_pos": [
+      105.4,
+      21.9
+     ],
+     "t": 0.2
+    },
+    {
+     "type": "region",
+     "alpha": 0.32,
+     "glow": true,
+     "hold": 0,
+     "dim_outside": false,
+     "id": "cc",
+     "poly": [
+      [
+       105.0,
+       20.6
+      ],
+      [
+       105.7,
+       20.2
+      ],
+      [
+       106.3,
+       20.0
+      ],
+      [
+       106.1,
+       19.2
+      ],
+      [
+       105.9,
+       18.3
+      ],
+      [
+       105.2,
+       18.6
+      ],
+      [
+       104.6,
+       19.3
+      ],
+      [
+       104.6,
+       20.1
+      ]
+     ],
+     "color": "purple",
+     "label": "CỬU CHÂN",
+     "label_pos": [
+      105.3,
+      19.5
+     ],
+     "t": 0.8
+    },
+    {
+     "type": "region",
+     "alpha": 0.32,
+     "glow": true,
+     "hold": 0,
+     "dim_outside": false,
+     "id": "nn",
+     "poly": [
+      [
+       105.9,
+       18.3
+      ],
+      [
+       106.6,
+       17.6
+      ],
+      [
+       107.2,
+       16.7
+      ],
+      [
+       108.3,
+       15.9
+      ],
+      [
+       108.9,
+       15.1
+      ],
+      [
+       108.4,
+       14.9
+      ],
+      [
+       107.6,
+       15.5
+      ],
+      [
+       106.6,
+       16.4
+      ],
+      [
+       105.7,
+       17.5
+      ],
+      [
+       105.4,
+       18.2
+      ]
+     ],
+     "color": "purple",
+     "label": "NHẬT NAM",
+     "label_pos": [
+      107.0,
+      16.6
+     ],
+     "t": 1.4
+    },
+    {
+     "type": "chip",
+     "text": "111 TCN",
+     "hold": 1
+    },
+    {
+     "type": "text",
+     "pos": [
+      109.6,
+      17.0
+     ],
+     "text": "BIỂN ĐÔNG",
+     "hold": 0
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    105.8,
+    21.1,
+    3.6
+   ],
+   "cap": "Thái thú *Tô Định* tham lam, tàn bạo. Chồng bà Trưng Trắc là *Thi Sách* bị giết hại.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "ĐẦU THẾ KỶ I",
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    105.55,
+    21.15,
+    2.6
+   ],
+   "cap": "Mùa xuân năm 40, hai chị em *Trưng Trắc*, *Trưng Nhị* dựng cờ khởi nghĩa ở *Hát Môn*.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.36,
+      21.13
+     ],
+     "label": "Hát Môn",
+     "hold": 3,
+     "t": 0.4
+    },
+    {
+     "type": "chip",
+     "text": "MÙA XUÂN NĂM 40",
+     "hold": 1
+    },
+    {
+     "type": "orb",
+     "pos": [
+      105.42,
+      21.16
+     ],
+     "color": "gold",
+     "label": "Hai Bà Trưng",
+     "hold": 1,
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.55,
+    21.15,
+    2.6
+   ],
+   "cap": "Sách *Thiên Nam ngữ lục* chép lời thề: “Một xin rửa sạch nước thù, hai xin đem lại nghiệp xưa họ Hùng…”",
+   "do": [
+    {
+     "type": "card",
+     "icon": "flag",
+     "title": "LỜI THỀ Ở HÁT MÔN",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    106.4,
+    21.6,
+    5.6
+   ],
+   "cap": "Nghĩa quân chiếm thủ phủ *Luy Lâu*. Tô Định bỏ chạy một mạch về Nam Hải.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      105.36,
+      21.13
+     ],
+     "to": [
+      106.03,
+      21.04
+     ],
+     "color": "gold",
+     "hold": 1,
+     "t": 0.2,
+     "bend": -0.15,
+     "dur": 1.6
+    },
+    {
+     "type": "pin",
+     "pos": [
+      106.03,
+      21.04
+     ],
+     "label": "Luy Lâu",
+     "color": "dark",
+     "hold": 1,
+     "t": 1.0,
+     "pulse": false
+    },
+    {
+     "type": "arrow",
+     "from": [
+      106.2,
+      21.2
+     ],
+     "to": [
+      108.9,
+      22.7
+     ],
+     "color": "purple",
+     "label": "Tô Định",
+     "hold": 1,
+     "t": 2.0,
+     "bend": 0.15,
+     "dur": 1.6,
+     "label_hold": 2.0
+    },
+    {
+     "type": "recolor",
+     "id": "gc",
+     "color": "gold",
+     "t": 1.2
+    }
+   ]
+  },
+  {
+   "dur": 4.9,
+   "cam": [
+    107.6,
+    19.0,
+    11.5
+   ],
+   "cap": "*Cửu Chân*, *Nhật Nam*, *Hợp Phố* đều hưởng ứng. Sử cũ chép Hai Bà lấy được *65 thành*.",
+   "say": "Cửu Chân, Nhật Nam, Hợp Phố đều hưởng ứng. Sử cũ chép Hai Bà lấy được sáu mươi lăm thành.",
+   "do": [
+    {
+     "type": "recolor",
+     "id": "cc",
+     "color": "gold",
+     "t": 0.3
+    },
+    {
+     "type": "recolor",
+     "id": "nn",
+     "color": "gold",
+     "t": 0.9
+    },
+    {
+     "type": "region",
+     "alpha": 0.32,
+     "glow": true,
+     "hold": 0,
+     "dim_outside": false,
+     "id": "hp",
+     "poly": [
+      [
+       108.0,
+       21.6
+      ],
+      [
+       108.6,
+       22.4
+      ],
+      [
+       109.6,
+       22.6
+      ],
+      [
+       110.4,
+       22.0
+      ],
+      [
+       110.2,
+       21.3
+      ],
+      [
+       109.6,
+       21.5
+      ],
+      [
+       108.6,
+       21.6
+      ]
+     ],
+     "color": "gold",
+     "label": "HỢP PHỐ",
+     "label_pos": [
+      109.3,
+      22.0
+     ],
+     "t": 1.4
+    },
+    {
+     "type": "title",
+     "text": "65 THÀNH",
+     "hold": 1,
+     "t": 2.0
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    106.2,
+    21.0,
+    4.4
+   ],
+   "cap": "Theo thần tích, trong nghĩa quân có rất nhiều *nữ tướng*: Lê Chân, Thánh Thiên, Bát Nàn…",
+   "do": [
+    {
+     "type": "dots",
+     "points": [
+      [
+       105.5,
+       21.3
+      ],
+      [
+       105.9,
+       21.0
+      ],
+      [
+       106.3,
+       21.3
+      ],
+      [
+       106.0,
+       20.6
+      ],
+      [
+       105.6,
+       20.8
+      ],
+      [
+       106.5,
+       20.9
+      ]
+     ],
+     "color": "gold",
+     "hold": 1,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    106.5,
+    20.9,
+    3.2
+   ],
+   "cap": "Tương truyền, nữ tướng *Lê Chân* lập trang An Biên, vùng đất nay là *Hải Phòng*.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      106.68,
+      20.86
+     ],
+     "label": "Lê Chân · Hải Phòng",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.4
+    },
+    {
+     "type": "chip",
+     "text": "TƯƠNG TRUYỀN",
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cam": [
+    105.72,
+    21.18,
+    2.6
+   ],
+   "cap": "Trưng Trắc lên ngôi, đóng đô ở *Mê Linh*. Sử gọi bà là *Trưng Vương*.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.72,
+      21.18
+     ],
+     "label": "Mê Linh",
+     "color": "red",
+     "hold": 0,
+     "t": 0.4
+    },
+    {
+     "type": "title",
+     "text": "TRƯNG VƯƠNG",
+     "hold": 1,
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    105.9,
+    21.0,
+    5.0
+   ],
+   "cap": "Tương truyền, bà *miễn thuế hai năm* cho dân, sau hơn 150 năm bị phương Bắc đô hộ.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "40 – 43",
+     "hold": 1
+    },
+    {
+     "type": "card",
+     "icon": "rice",
+     "title": "MIỄN THUẾ HAI NĂM",
+     "t": 1.6
+    }
+   ]
+  },
+  {
+   "dur": 4.9,
+   "cam": [
+    107.4,
+    21.4,
+    6.6
+   ],
+   "cap": "Năm 42, nhà Hán sai *Mã Viện* đem khoảng hai vạn quân và hai nghìn thuyền xe sang đánh.",
+   "say": "Năm bốn mươi hai, nhà Hán sai Mã Viện đem khoảng hai vạn quân và hai nghìn thuyền xe sang đánh.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "NĂM 42",
+     "hold": 1
+    },
+    {
+     "type": "boats",
+     "path": [
+      [
+       109.3,
+       21.4
+      ],
+      [
+       108.4,
+       21.2
+      ],
+      [
+       107.6,
+       21.0
+      ],
+      [
+       106.9,
+       20.9
+      ],
+      [
+       106.6,
+       21.0
+      ]
+     ],
+     "n": 7,
+     "color": "purple",
+     "label": "Mã Viện",
+     "dur": 3.2,
+     "t": 0.4
+    },
+    {
+     "type": "arrow",
+     "from": [
+      108.9,
+      22.6
+     ],
+     "to": [
+      106.4,
+      21.3
+     ],
+     "color": "purple",
+     "hold": 1,
+     "t": 1.0,
+     "bend": 0.12
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    105.8,
+    21.15,
+    3.6
+   ],
+   "cap": "Nghĩa quân chặn đánh ở *Lãng Bạc*, rồi lui dần về *Cẩm Khê*, chiến đấu đến cùng.",
+   "do": [
+    {
+     "type": "battle",
+     "pos": [
+      106.0,
+      21.13
+     ],
+     "label": "Lãng Bạc",
+     "hold": 1,
+     "t": 0.3
+    },
+    {
+     "type": "arrow",
+     "from": [
+      105.95,
+      21.15
+     ],
+     "to": [
+      105.35,
+      21.2
+     ],
+     "color": "gold",
+     "hold": 1,
+     "t": 2.0,
+     "bend": 0.2,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "cam": [
+    105.9,
+    21.0,
+    6.0
+   ],
+   "cap": "Năm 43, *Hai Bà hy sinh*. Sử Hán cũng chép quân Hán chết bốn, năm phần mười vì bệnh dịch.",
+   "say": "Năm bốn mươi ba, Hai Bà hy sinh. Sử Hán cũng chép quân Hán chết bốn, năm phần mười vì bệnh dịch.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "NĂM 43",
+     "hold": 1
+    },
+    {
+     "type": "recolor",
+     "id": "gc",
+     "color": "purple",
+     "t": 1.4
+    },
+    {
+     "type": "recolor",
+     "id": "cc",
+     "color": "purple",
+     "t": 1.6
+    }
+   ]
+  },
+  {
+   "dur": 4.7,
+   "cam": [
+    105.6,
+    21.15,
+    2.4
+   ],
+   "cap": "Ngày nay, đền *Hát Môn* và đền *Hạ Lôi* vẫn thờ Hai Bà; khắp nơi có phố mang tên *Hai Bà Trưng*.",
+   "do": [
+    {
+     "type": "pin",
+     "pos": [
+      105.7,
+      21.2
+     ],
+     "label": "Đền Hạ Lôi",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.6,
+     "dy": -130
+    }
+   ]
+  }
+ ],
+ "next": {
+  "dur": 4.5,
+  "cam": [
+   105.9,
+   21.0,
+   6.4
+  ],
+  "outro": "Bạn biết thêm *nữ tướng* nào của Hai Bà? Viết vào bình luận nhé!",
+  "text": "Tiếp theo: *Bà Triệu*"
+ }
+}
