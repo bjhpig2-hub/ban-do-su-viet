@@ -21,7 +21,7 @@ def F(n, s):
 
 def make(cfg, fmt, out):
     do = [dict(a, t=0.0, hold=0) for a in cfg.get("do", [])]
-    im = frame(fmt, cfg["cam_short" if fmt == "short" else "cam_long"], do, "")
+    im = frame(fmt, cfg["cam_short" if fmt == "short" else "cam_long"], do, cfg.get("era", ""))
     W, H = im.size
     g = Image.new("L", (1, H))
     reach = H * (0.5 if fmt == "short" else 0.8)

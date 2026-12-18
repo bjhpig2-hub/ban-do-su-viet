@@ -1,13 +1,13 @@
 {
- "era": "",
+ "era": "Bắc thuộc",
  "cam_short": [
   106.8,
-  20.9,
+  21.8,
   9.5
  ],
  "cam_long": [
   104.6,
-  20.3,
+  21.4,
   17.0
  ],
  "do": [
@@ -203,15 +203,15 @@
    "glow": true,
    "label": "HỢP PHỐ",
    "label_pos": [
-    109.3,
-    22.0
+    110.0,
+    22.4
    ]
   }
  ],
  "small": "HAI BÀ TRƯNG",
  "big": [
-  "65 THÀNH",
-  "CÙNG NỔI DẬY"
+  "LẤY ĐƯỢC",
+  "65 THÀNH"
  ],
  "chip": "NĂM 40"
 }

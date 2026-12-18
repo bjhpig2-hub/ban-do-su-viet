@@ -20,16 +20,16 @@
    21.1,
    4.0
   ],
-  "text": "Năm 40, hai người phụ nữ khiến *65 thành* cùng nổi dậy. Họ đã làm thế nào?",
-  "say": "Năm bốn mươi, hai người phụ nữ khiến sáu mươi lăm thành cùng nổi dậy. Họ đã làm thế nào?"
+  "text": "Năm 40, hai người phụ nữ đã lấy được *65 thành*. Họ làm thế nào?",
+  "say": "Năm bốn mươi, hai người phụ nữ đã lấy được sáu mươi lăm thành. Họ làm thế nào?"
  },
  "beats": [
   {
    "dur": 4.8,
    "cam": [
     107.0,
-    19.2,
-    10.5
+    18.2,
+    11.5
    ],
    "cap": "Năm 111 TCN, nhà Hán chiếm Nam Việt, chia đất Việt thành các quận *Giao Chỉ*, *Cửu Chân*, *Nhật Nam*.",
    "do": [
@@ -219,11 +219,11 @@
     21.1,
     3.6
    ],
-   "cap": "Thái thú *Tô Định* tham lam, tàn bạo. Chồng bà Trưng Trắc là *Thi Sách* bị giết hại.",
+   "cap": "Thái thú *Tô Định* tham lam, tàn bạo. Ông ta giết *Thi Sách*, chồng bà Trưng Trắc.",
    "do": [
     {
      "type": "chip",
-     "text": "ĐẦU THẾ KỶ I",
+     "text": "THẾ KỶ I",
      "hold": 1
     }
    ]
@@ -244,7 +244,7 @@
       21.13
      ],
      "label": "Hát Môn",
-     "hold": 3,
+     "hold": 2,
      "t": 0.4
     },
     {
@@ -255,8 +255,8 @@
     {
      "type": "orb",
      "pos": [
-      105.42,
-      21.16
+      105.72,
+      21.42
      ],
      "color": "gold",
      "label": "Hai Bà Trưng",
@@ -289,7 +289,7 @@
     21.6,
     5.6
    ],
-   "cap": "Nghĩa quân chiếm thủ phủ *Luy Lâu*. Tô Định bỏ chạy một mạch về Nam Hải.",
+   "cap": "Nghĩa quân chiếm trị sở *Luy Lâu*. Tô Định bỏ chạy một mạch về Nam Hải.",
    "do": [
     {
      "type": "arrow",
@@ -322,8 +322,8 @@
     {
      "type": "arrow",
      "from": [
-      106.2,
-      21.2
+      106.5,
+      21.3
      ],
      "to": [
       108.9,
@@ -349,7 +349,7 @@
    "dur": 4.9,
    "cam": [
     107.6,
-    19.0,
+    19.4,
     11.5
    ],
    "cap": "*Cửu Chân*, *Nhật Nam*, *Hợp Phố* đều hưởng ứng. Sử cũ chép Hai Bà lấy được *65 thành*.",
@@ -407,8 +407,8 @@
      "color": "gold",
      "label": "HỢP PHỐ",
      "label_pos": [
-      109.3,
-      22.0
+      109.9,
+      22.3
      ],
      "t": 1.4
     },
@@ -494,7 +494,7 @@
    "dur": 4.6,
    "cam": [
     105.72,
-    21.18,
+    21.55,
     2.6
    ],
    "cap": "Trưng Trắc lên ngôi, đóng đô ở *Mê Linh*. Sử gọi bà là *Trưng Vương*.",
@@ -507,7 +507,7 @@
      ],
      "label": "Mê Linh",
      "color": "red",
-     "hold": 0,
+     "hold": 2,
      "t": 0.4
     },
     {
@@ -525,7 +525,7 @@
     21.0,
     5.0
    ],
-   "cap": "Tương truyền, bà *miễn thuế hai năm* cho dân, sau hơn 150 năm bị phương Bắc đô hộ.",
+   "cap": "Bà *miễn thuế hai năm* cho dân, sau hơn hai trăm năm bị phương Bắc đô hộ.",
    "do": [
     {
      "type": "chip",
@@ -609,7 +609,7 @@
     21.15,
     3.6
    ],
-   "cap": "Nghĩa quân chặn đánh ở *Lãng Bạc*, rồi lui dần về *Cẩm Khê*, chiến đấu đến cùng.",
+   "cap": "Nghĩa quân chặn đánh ở *Lãng Bạc*, rồi lui dần về *Cấm Khê*, chiến đấu đến cùng.",
    "do": [
     {
      "type": "battle",
@@ -636,6 +636,18 @@
      "t": 2.0,
      "bend": 0.2,
      "dur": 1.6
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.38,
+      21.12
+     ],
+     "label": "Cấm Khê",
+     "color": "dark",
+     "hold": 1,
+     "t": 3.0,
+     "pulse": false
     }
    ]
   },
@@ -646,8 +658,8 @@
     21.0,
     6.0
    ],
-   "cap": "Năm 43, *Hai Bà hy sinh*. Sử Hán cũng chép quân Hán chết bốn, năm phần mười vì bệnh dịch.",
-   "say": "Năm bốn mươi ba, Hai Bà hy sinh. Sử Hán cũng chép quân Hán chết bốn, năm phần mười vì bệnh dịch.",
+   "cap": "Năm 43, *Hai Bà hy sinh*. Sử Hán chép: quân Hán chết bốn, năm phần mười vì lam chướng, dịch bệnh.",
+   "say": "Năm bốn mươi ba, Hai Bà hy sinh. Sử Hán chép: quân Hán chết bốn, năm phần mười vì lam chướng, dịch bệnh.",
    "do": [
     {
      "type": "chip",
@@ -665,6 +677,18 @@
      "id": "cc",
      "color": "purple",
      "t": 1.6
+    },
+    {
+     "type": "recolor",
+     "id": "nn",
+     "color": "purple",
+     "t": 1.8
+    },
+    {
+     "type": "recolor",
+     "id": "hp",
+     "color": "purple",
+     "t": 2.0
     }
    ]
   },
@@ -688,6 +712,17 @@
      "hold": 1,
      "t": 0.6,
      "dy": -130
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.36,
+      21.13
+     ],
+     "label": "Đền Hát Môn",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.9
     }
    ]
   }
