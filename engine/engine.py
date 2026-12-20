@@ -233,6 +233,24 @@ class Episode:
         lay.putalpha(lay.getchannel("A").point(lambda v: int(v * a)))
         img.alpha_composite(lay)
 
+    def country_mask(self, code):
+        if not hasattr(self, "_cty"): self._cty = {}
+        if code not in self._cty:
+            js = json.load(open(os.path.join(HERE, "data", "ne_10m_admin_0_countries.geojson")))
+            rings = []
+            for f in js["features"]:
+                if f["properties"].get("ADM0_A3") != code: continue
+                g = f["geometry"]
+                polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+                for pg in polys: rings.append(pg[0])
+            self._cty[code] = rings
+        key = (code, self.cam.clon, self.cam.clat, self.cam.wd)
+        if getattr(self, "_cty_key", None) != key:
+            m = Image.new("L", (self.W, self.H), 0); d = ImageDraw.Draw(m)
+            for r in self._cty[code]: d.polygon([self.cam.xy(x, y) for x, y in r], fill=255)
+            self._cty_img, self._cty_key = m.filter(ImageFilter.GaussianBlur(1.2)), key
+        return self._cty_img
+
     def add_glow(self, img, layer, radius=18, strength=1.6):
         blur = layer.filter(ImageFilter.GaussianBlur(radius))
         blur.putalpha(blur.getchannel("A").point(lambda v: min(255, int(v * strength))))
@@ -287,6 +305,7 @@ class Episode:
         seg = next((s for s in self.segs if s["t0"] <= t < s["t1"]), self.segs[-1])
 
         # regions
+        groups = {}
         for a in acts:
             if a["type"] != "region": continue
             al = win(t, a["t_on"], a["t_off"], 0.6) if a["t_off"] < self.dur else ease((t - a["t_on"]) / 0.6)
@@ -325,6 +344,12 @@ class Episode:
                 m = ImageChops.multiply(m, rad.filter(ImageFilter.GaussianBlur(40)))
             if not a.get("sea", False):
                 m = ImageChops.multiply(m, lm)
+            if a.get("clip"):
+                m = ImageChops.multiply(m, self.country_mask(a["clip"]))
+            if a.get("group"):
+                g = a["group"]; mm = m.point(lambda v, al=al: int(v * al))
+                groups[g] = (ImageChops.lighter(groups[g][0], mm) if g in groups else mm, cc, a.get("alpha2", 0.7))
+                continue
             if a.get("dim_outside", True) and not self.v2:
                 outside = ImageChops.subtract(lm, m).point(lambda v: int(v * 0.18 * fp * al))
                 img = Image.composite(Image.new("RGBA", (W, H), (30, 30, 34, 255)), img, outside)
@@ -337,6 +362,7 @@ class Episode:
                 er = m_raw.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 100 else 0)
                 if fp < 1: er = ImageChops.multiply(er, m.point(lambda v: 255 if v > 60 else 0).filter(ImageFilter.MaxFilter(5)))
                 er = ImageChops.multiply(er, lm.point(lambda v: 255 if v > 200 else 0)).filter(ImageFilter.MaxFilter(3))
+                if a.get("clip"): er = ImageChops.multiply(er, self.country_mask(a["clip"]).point(lambda v: 255 if v > 200 else 0))
                 img = Image.composite(Image.new("RGBA", (W, H), (255, 255, 255, 255)), img, er.filter(ImageFilter.GaussianBlur(0.8)).point(lambda v: int(v * 0.9 * al)))
             elif a.get("glow"):
                 # territory look: soft outer glow + solid border line
@@ -369,6 +395,13 @@ class Episode:
                 lay = self.layer()
                 ImageDraw.Draw(lay).text((nx, ny), a["note"], font=self.f.riv, fill=(240, 234, 214, int(230 * al * fp)), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0, int(160 * al * fp)))
                 img.alpha_composite(lay)
+
+        for g, (gm, cc, fa) in groups.items():
+            gm = ImageChops.multiply(gm.filter(ImageFilter.MaxFilter(9)), lm)
+            img = Image.composite(Image.new("RGBA", (W, H), cc + (255,)), img, gm.point(lambda v, fa=fa: int(v * fa)))
+            er = gm.point(lambda v: 255 if v > 128 else 0).filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(3))
+            er = ImageChops.multiply(er, lm.point(lambda v: 255 if v > 200 else 0))
+            img = Image.composite(Image.new("RGBA", (W, H), (255, 236, 220, 255)), img, er.filter(ImageFilter.GaussianBlur(0.8)).point(lambda v: int(v * 0.85)))
 
         # rivers
         rl = self.layer(); rd = ImageDraw.Draw(rl)
@@ -626,7 +659,7 @@ class Episode:
         out = img if self.v2 else self.vignette(img)
 
         # chips (top-left)
-        cy0 = 300 if self.fmt == "short" else 60
+        cy0 = self.spec.get("chip_y", 300) if self.fmt == "short" else 60
         for a in acts:
             if a["type"] != "chip": continue
             al = win(t, a["t_on"], a["t_off"] if a["t_off"] < self.dur else self.dur - 0.2, 0.5)
@@ -660,13 +693,31 @@ class Episode:
                 d.line([(W / 2 - tw * 0.35, 238), (W / 2 + tw * 0.35, 238)], fill=(246, 196, 72, int(200 * sa)), width=3)
             out.alpha_composite(lay)
 
+        # date clock
+        if self.spec.get("clock") and self.fmt == "short":
+            K = self.spec["clock"]
+            import datetime as _dt
+            ds = [(k[0], _dt.date.fromisoformat(k[1])) for k in K]
+            if t >= ds[0][0] - 0.3:
+                cur = ds[-1][1]
+                for (t0, d0), (t1, d1) in zip(ds, ds[1:]):
+                    if t0 <= t < t1:
+                        cur = d0 + _dt.timedelta(days=int((d1 - d0).days * (t - t0) / (t1 - t0))); break
+                if t < ds[0][0]: cur = ds[0][1]
+                ca = ease((t - ds[0][0] + 0.3) / 0.4)
+                lay = self.layer(); d = ImageDraw.Draw(lay)
+                txt = f"{cur.day}/{cur.month}/{cur.year}"
+                d.text((W / 2, self.spec.get("clock_y", 330)), txt, font=self.f.big2, fill=(255, 255, 255, int(255 * ca)), anchor="mm",
+                       stroke_width=9, stroke_fill=(0, 0, 0, int(230 * ca)))
+                out.alpha_composite(lay)
+
         # captions
-        cap_y = 1330 if self.fmt == "short" else 905
+        cap_y = self.spec.get("cap_y", 1330 if self.fmt == "short" else 905)
         for s in self.segs:
             if not (s["t0"] - 0.1 <= t <= s["t1"] + 0.1): continue
             a = win(t, s["t0"] + 0.15, s["t1"] - 0.1, 0.3)
             if s["kind"] == "hook":
-                self.caption(out, s["cap"], win(t, 0.5, s["t1"] - 0.1, 0.4), 1180, self.f.hook, box=True)
+                self.caption(out, s["cap"], win(t, 0.5, s["t1"] - 0.1, 0.4), self.spec.get("hook_y", 1180), self.f.hook, box=True)
             elif s["kind"] == "beat":
                 self.caption(out, s["cap"], a, cap_y, self.f.cap)
             elif s["kind"] == "next":

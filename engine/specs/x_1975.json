@@ -1,0 +1,1377 @@
+{
+ "slug": "x-1975-55-ngay",
+ "era": "Kháng chiến chống Mỹ",
+ "title_vi": "Bản đồ 55 ngày đêm – Mùa xuân 1975",
+ "music_seed": 21,
+ "style": "v2",
+ "voice": false,
+ "cap_y": 610,
+ "hook_y": 620,
+ "clock": [
+  [
+   11.0,
+   "1975-01-06"
+  ],
+  [
+   14.6,
+   "1975-01-06"
+  ],
+  [
+   15.0,
+   "1975-03-10"
+  ],
+  [
+   19.0,
+   "1975-03-12"
+  ],
+  [
+   23.0,
+   "1975-03-20"
+  ],
+  [
+   27.0,
+   "1975-03-27"
+  ],
+  [
+   30.5,
+   "1975-03-30"
+  ],
+  [
+   34.5,
+   "1975-04-04"
+  ],
+  [
+   38.5,
+   "1975-04-17"
+  ],
+  [
+   42.5,
+   "1975-04-22"
+  ],
+  [
+   46.0,
+   "1975-04-29"
+  ],
+  [
+   46.5,
+   "1975-04-29"
+  ],
+  [
+   48.6,
+   "1975-04-30"
+  ],
+  [
+   51.0,
+   "1975-04-30"
+  ],
+  [
+   55.0,
+   "1975-05-02"
+  ]
+ ],
+ "clock_y": 330,
+ "start_cam": [
+  106.6,
+  14.6,
+  10.0
+ ],
+ "hook": {
+  "dur": 3.5,
+  "cam_from": [
+   106.6,
+   14.6,
+   12.0
+  ],
+  "cam": [
+   106.6,
+   14.6,
+   10.0
+  ],
+  "text": "Mùa Xuân 1975: miền Nam được giải phóng trong bao nhiêu ngày đêm?"
+ },
+ "beats": [
+  {
+   "dur": 4.0,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "Năm 1954, đất nước tạm chia cắt ở *vĩ tuyến 17*.",
+   "do": [
+    {
+     "type": "region",
+     "id": "n",
+     "poly": [
+      [
+       100,
+       17.0
+      ],
+      [
+       110,
+       17.0
+      ],
+      [
+       110,
+       24
+      ],
+      [
+       100,
+       24
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      107.0,
+      17.1
+     ],
+     "grow": 1.6,
+     "t": 0.2,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "region",
+     "id": "s",
+     "poly": [
+      [
+       100,
+       6
+      ],
+      [
+       118,
+       6
+      ],
+      [
+       118,
+       17.0
+      ],
+      [
+       100,
+       17.0
+      ]
+     ],
+     "color": "purple",
+     "clip": "VNM",
+     "grow_from": [
+      107.0,
+      16.9
+     ],
+     "grow": 1.8,
+     "t": 0.6,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.62
+    },
+    {
+     "type": "river",
+     "key": "BenHai",
+     "dur": 0.8,
+     "hold": 1,
+     "t": 0.3
+    },
+    {
+     "type": "text",
+     "pos": [
+      104.6,
+      20.0
+     ],
+     "text": "MIỀN BẮC",
+     "style": "land",
+     "hold": 1,
+     "t": 1.2
+    },
+    {
+     "type": "text",
+     "pos": [
+      108.0,
+      13.0
+     ],
+     "text": "MIỀN NAM",
+     "style": "land",
+     "hold": 1,
+     "t": 1.5
+    }
+   ]
+  },
+  {
+   "dur": 3.5,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "Năm 1973, *Hiệp định Paris* được ký, quân Mỹ rút khỏi miền Nam Việt Nam.",
+   "do": []
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "Ngày 6/1/1975, *Phước Long* là tỉnh đầu tiên ở miền Nam được giải phóng hoàn toàn.",
+   "do": [
+    {
+     "type": "region",
+     "id": "pl",
+     "poly": [
+      [
+       106.5,
+       11.4
+      ],
+      [
+       107.45,
+       11.4
+      ],
+      [
+       107.45,
+       12.3
+      ],
+      [
+       106.5,
+       12.3
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      106.98,
+      11.83
+     ],
+     "grow": 1.4,
+     "t": 0.3,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       106.98,
+       11.83
+      ]
+     ],
+     "color": "red",
+     "t": 0.3,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      106.98,
+      11.83
+     ],
+     "label": "Phước Long",
+     "color": "red",
+     "t": 0.4,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "10/3: trận mở màn *Buôn Ma Thuột*.",
+   "do": [
+    {
+     "type": "region",
+     "id": "tns",
+     "poly": [
+      [
+       107.2,
+       11.95
+      ],
+      [
+       108.75,
+       11.95
+      ],
+      [
+       108.9,
+       12.6
+      ],
+      [
+       108.75,
+       13.45
+      ],
+      [
+       107.3,
+       13.45
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      108.04,
+      12.67
+     ],
+     "grow": 3.2,
+     "t": 0.5,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       108.04,
+       12.67
+      ]
+     ],
+     "color": "red",
+     "t": 0.3,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      108.04,
+      12.67
+     ],
+     "label": "Buôn Ma Thuột",
+     "color": "red",
+     "t": 0.3,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    },
+    {
+     "type": "chip",
+     "text": "CHIẾN DỊCH TÂY NGUYÊN",
+     "hold": 1,
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "*Kon Tum, Pleiku* (17/3) rồi *Quảng Trị* (19/3) được giải phóng.",
+   "do": [
+    {
+     "type": "region",
+     "id": "tnn",
+     "poly": [
+      [
+       107.3,
+       13.45
+      ],
+      [
+       108.75,
+       13.45
+      ],
+      [
+       108.6,
+       14.6
+      ],
+      [
+       108.2,
+       15.35
+      ],
+      [
+       107.4,
+       15.35
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      108.0,
+      13.98
+     ],
+     "grow": 1.6,
+     "t": 2.6,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       108.0,
+       13.98
+      ]
+     ],
+     "color": "red",
+     "t": 2.6,
+     "hold": 0
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       108.0,
+       14.35
+      ]
+     ],
+     "color": "red",
+     "t": 2.6,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      108.0,
+      13.98
+     ],
+     "label": "Pleiku · Kon Tum",
+     "color": "red",
+     "t": 2.6,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    },
+    {
+     "type": "region",
+     "id": "qt",
+     "poly": [
+      [
+       106.3,
+       16.55
+      ],
+      [
+       107.6,
+       16.55
+      ],
+      [
+       107.6,
+       17.0
+      ],
+      [
+       106.3,
+       17.0
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      107.19,
+      16.75
+     ],
+     "grow": 1.0,
+     "t": 3.6,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       107.19,
+       16.75
+      ]
+     ],
+     "color": "red",
+     "t": 3.6,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      107.19,
+      16.75
+     ],
+     "label": "Quảng Trị",
+     "color": "red",
+     "t": 3.6,
+     "hold": 1,
+     "pulse": false,
+     "dy": 70
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "*Tam Kỳ, Quảng Ngãi* (24/3), *Huế* (26/3).",
+   "do": [
+    {
+     "type": "region",
+     "id": "qng",
+     "poly": [
+      [
+       108.0,
+       14.55
+      ],
+      [
+       109.3,
+       14.55
+      ],
+      [
+       109.3,
+       15.75
+      ],
+      [
+       108.0,
+       15.75
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      108.48,
+      15.57
+     ],
+     "grow": 1.4,
+     "t": 2.35,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       108.48,
+       15.57
+      ]
+     ],
+     "color": "red",
+     "t": 2.35,
+     "hold": 0
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       108.8,
+       15.12
+      ]
+     ],
+     "color": "red",
+     "t": 2.35,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      108.64,
+      15.35
+     ],
+     "label": "Tam Kỳ · Quảng Ngãi",
+     "color": "red",
+     "t": 2.35,
+     "hold": 1,
+     "pulse": false,
+     "dy": 70
+    },
+    {
+     "type": "region",
+     "id": "hue",
+     "poly": [
+      [
+       107.0,
+       16.15
+      ],
+      [
+       108.3,
+       16.15
+      ],
+      [
+       108.3,
+       16.55
+      ],
+      [
+       107.0,
+       16.55
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      107.58,
+      16.46
+     ],
+     "grow": 0.8,
+     "t": 3.5,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       107.58,
+       16.46
+      ]
+     ],
+     "color": "red",
+     "t": 3.5,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      107.58,
+      16.46
+     ],
+     "label": "Huế",
+     "color": "red",
+     "t": 3.5,
+     "hold": 1,
+     "pulse": false,
+     "dy": 70
+    },
+    {
+     "type": "chip",
+     "text": "HUẾ – ĐÀ NẴNG",
+     "hold": 2,
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 3.5,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "Ngày 29/3, *Đà Nẵng* được giải phóng.",
+   "do": [
+    {
+     "type": "region",
+     "id": "dn",
+     "poly": [
+      [
+       107.2,
+       15.35
+      ],
+      [
+       108.0,
+       15.35
+      ],
+      [
+       108.0,
+       15.75
+      ],
+      [
+       108.6,
+       15.75
+      ],
+      [
+       108.6,
+       16.2
+      ],
+      [
+       107.2,
+       16.2
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      108.2,
+      16.05
+     ],
+     "grow": 1.0,
+     "t": 2.4,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       108.2,
+       16.05
+      ]
+     ],
+     "color": "red",
+     "t": 2.4,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      108.2,
+      16.05
+     ],
+     "label": "Đà Nẵng",
+     "color": "red",
+     "t": 2.4,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "31/3–3/4: Quy Nhơn, Tuy Hòa, *Nha Trang*, *Đà Lạt*…",
+   "do": [
+    {
+     "type": "region",
+     "id": "bd",
+     "poly": [
+      [
+       108.6,
+       12.75
+      ],
+      [
+       109.6,
+       12.75
+      ],
+      [
+       109.6,
+       14.55
+      ],
+      [
+       108.6,
+       14.55
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      109.22,
+      13.77
+     ],
+     "grow": 1.6,
+     "t": 0.85,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       109.22,
+       13.77
+      ]
+     ],
+     "color": "red",
+     "t": 0.85,
+     "hold": 0
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       109.3,
+       13.08
+      ]
+     ],
+     "color": "red",
+     "t": 1.65,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      109.22,
+      13.77
+     ],
+     "label": "Quy Nhơn",
+     "color": "red",
+     "t": 0.85,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    },
+    {
+     "type": "region",
+     "id": "kh",
+     "poly": [
+      [
+       108.6,
+       11.75
+      ],
+      [
+       109.5,
+       11.75
+      ],
+      [
+       109.5,
+       12.75
+      ],
+      [
+       108.6,
+       12.75
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      109.19,
+      12.24
+     ],
+     "grow": 0.9,
+     "t": 2.45,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       109.19,
+       12.24
+      ]
+     ],
+     "color": "red",
+     "t": 2.45,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      109.19,
+      12.24
+     ],
+     "label": "Nha Trang",
+     "color": "red",
+     "t": 2.45,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    },
+    {
+     "type": "region",
+     "id": "ld",
+     "poly": [
+      [
+       107.5,
+       11.1
+      ],
+      [
+       108.75,
+       11.1
+      ],
+      [
+       108.75,
+       11.95
+      ],
+      [
+       107.5,
+       11.95
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      108.44,
+      11.94
+     ],
+     "grow": 0.8,
+     "t": 3.25,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       108.44,
+       11.94
+      ]
+     ],
+     "color": "red",
+     "t": 3.25,
+     "hold": 0
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "Ngày 16/4, *Phan Rang* được giải phóng.",
+   "do": [
+    {
+     "type": "region",
+     "id": "nth",
+     "poly": [
+      [
+       108.6,
+       11.2
+      ],
+      [
+       109.3,
+       11.2
+      ],
+      [
+       109.3,
+       11.75
+      ],
+      [
+       108.6,
+       11.75
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      108.99,
+      11.57
+     ],
+     "grow": 0.6,
+     "t": 3.75,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       108.99,
+       11.57
+      ]
+     ],
+     "color": "red",
+     "t": 3.75,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      108.99,
+      11.57
+     ],
+     "label": "Phan Rang",
+     "color": "red",
+     "t": 3.75,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "*Phan Thiết* (18/4), *Xuân Lộc* (21/4): cánh cửa vào Sài Gòn mở ra.",
+   "do": [
+    {
+     "type": "region",
+     "id": "bt",
+     "poly": [
+      [
+       107.45,
+       10.4
+      ],
+      [
+       108.9,
+       10.4
+      ],
+      [
+       108.9,
+       11.2
+      ],
+      [
+       107.45,
+       11.2
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      108.1,
+      10.93
+     ],
+     "grow": 1.6,
+     "t": 0.85,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       108.1,
+       10.93
+      ]
+     ],
+     "color": "red",
+     "t": 0.85,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      108.1,
+      10.93
+     ],
+     "label": "Phan Thiết",
+     "color": "red",
+     "t": 0.85,
+     "hold": 1,
+     "pulse": false,
+     "dy": 90
+    },
+    {
+     "type": "region",
+     "id": "lk",
+     "poly": [
+      [
+       107.0,
+       10.4
+      ],
+      [
+       107.45,
+       10.4
+      ],
+      [
+       107.45,
+       11.4
+      ],
+      [
+       107.0,
+       11.4
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      107.24,
+      10.93
+     ],
+     "grow": 0.8,
+     "t": 3.25,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       107.24,
+       10.93
+      ]
+     ],
+     "color": "red",
+     "t": 3.25,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      107.24,
+      10.93
+     ],
+     "label": "Xuân Lộc",
+     "color": "red",
+     "t": 3.25,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    111.2,
+    10.8,
+    10.0
+   ],
+   "cap": "Trên *Biển Đông*, quần đảo *Trường Sa* được giải phóng (14–29/4).",
+   "do": [
+    {
+     "type": "dots",
+     "points": [
+      [
+       114.33,
+       11.43
+      ],
+      [
+       114.48,
+       10.38
+      ],
+      [
+       114.36,
+       10.18
+      ],
+      [
+       114.33,
+       9.88
+      ],
+      [
+       111.92,
+       8.65
+      ]
+     ],
+     "color": "red",
+     "t": 1.0,
+     "hold": 0,
+     "stagger": 0.35
+    },
+    {
+     "type": "pin",
+     "pos": [
+      114.33,
+      11.43
+     ],
+     "label": "Song Tử Tây (14/4)",
+     "color": "red",
+     "t": 1.0,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    },
+    {
+     "type": "pin",
+     "pos": [
+      111.92,
+      8.65
+     ],
+     "label": "Đảo Trường Sa (29/4)",
+     "color": "red",
+     "t": 3.55,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    },
+    {
+     "type": "text",
+     "pos": [
+      113.2,
+      7.6
+     ],
+     "text": "BIỂN ĐÔNG",
+     "hold": 1,
+     "t": 0.5
+    },
+    {
+     "type": "text",
+     "pos": [
+      113.3,
+      10.9
+     ],
+     "text": "Quần đảo Trường Sa",
+     "style": "land",
+     "hold": 1,
+     "t": 1.6
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    106.8,
+    11.6,
+    6.0
+   ],
+   "cap": "*30/4/1975*: Chiến dịch Hồ Chí Minh toàn thắng, *Sài Gòn* được giải phóng.",
+   "do": [
+    {
+     "type": "region",
+     "id": "sg",
+     "poly": [
+      [
+       105.8,
+       10.25
+      ],
+      [
+       107.0,
+       10.25
+      ],
+      [
+       107.0,
+       11.4
+      ],
+      [
+       106.5,
+       11.4
+      ],
+      [
+       106.5,
+       12.3
+      ],
+      [
+       105.8,
+       11.9
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      106.7,
+      10.78
+     ],
+     "grow": 1.6,
+     "t": 2.15,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       106.7,
+       10.78
+      ]
+     ],
+     "color": "red",
+     "t": 2.15,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      106.7,
+      10.78
+     ],
+     "label": "Sài Gòn",
+     "color": "red",
+     "t": 2.15,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    },
+    {
+     "type": "chip",
+     "text": "CHIẾN DỊCH HỒ CHÍ MINH",
+     "hold": 1,
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cam": [
+    106.6,
+    14.6,
+    10.0
+   ],
+   "cap": "Đến *2/5*, các tỉnh đồng bằng sông Cửu Long cũng hoàn toàn giải phóng.",
+   "do": [
+    {
+     "type": "region",
+     "id": "del",
+     "poly": [
+      [
+       103.4,
+       8.3
+      ],
+      [
+       107.0,
+       8.3
+      ],
+      [
+       107.0,
+       10.25
+      ],
+      [
+       105.8,
+       10.25
+      ],
+      [
+       105.8,
+       11.0
+      ],
+      [
+       103.4,
+       11.0
+      ]
+     ],
+     "color": "red",
+     "clip": "VNM",
+     "grow_from": [
+      105.78,
+      10.03
+     ],
+     "grow": 2.6,
+     "t": 0.6,
+     "hold": 0,
+     "dim_outside": false,
+     "alpha2": 0.7,
+     "group": "lib"
+    },
+    {
+     "type": "dots",
+     "points": [
+      [
+       105.78,
+       10.03
+      ]
+     ],
+     "color": "red",
+     "t": 2.1,
+     "hold": 0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.78,
+      10.03
+     ],
+     "label": "Cần Thơ",
+     "color": "red",
+     "t": 2.1,
+     "hold": 1,
+     "pulse": false,
+     "dy": -64
+    }
+   ]
+  }
+ ],
+ "next": {
+  "dur": 5.0,
+  "cam": [
+   106.6,
+   14.6,
+   10.0
+  ],
+  "outro": "*55 ngày đêm* Tổng tiến công và nổi dậy. Đất nước thống nhất. Quê bạn được giải phóng ngày nào?",
+  "text": "*Đăng ký* để xem thêm lịch sử Việt Nam qua bản đồ"
+ },
+ "chip_y": 410
+}
