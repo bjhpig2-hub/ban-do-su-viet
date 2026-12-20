@@ -11,6 +11,8 @@ GF=https://raw.githubusercontent.com/google/fonts/main/ofl
 [ -s fonts/BeVietnamPro-Bold.ttf ] || curl -sSfL -o fonts/BeVietnamPro-Bold.ttf $GF/bevietnampro/BeVietnamPro-Bold.ttf
 [ -s fonts/BeVietnamPro-SemiBold.ttf ] || curl -sSfL -o fonts/BeVietnamPro-SemiBold.ttf $GF/bevietnampro/BeVietnamPro-SemiBold.ttf
 [ -s fonts/Playfair.ttf ] || curl -sSfL -o fonts/Playfair.ttf "$GF/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
+[ -s fonts/BeVietnamPro-Black.ttf ] || curl -sSfL -o fonts/BeVietnamPro-Black.ttf $GF/bevietnampro/BeVietnamPro-Black.ttf
+[ -s fonts/BeVietnamPro-ExtraBold.ttf ] || curl -sSfL -o fonts/BeVietnamPro-ExtraBold.ttf $GF/bevietnampro/BeVietnamPro-ExtraBold.ttf
 python3 -c "import scipy, numpy, PIL" 2>/dev/null || pip install --break-system-packages -q scipy numpy pillow
 [ -s data/tex_B.png ] || python3 maps.py
 TG=https://raw.githubusercontent.com/vasturiano/three-globe/master/example/img

@@ -1,0 +1,412 @@
+{
+ "slug": "s1-005-ba-trieu",
+ "era": "Bắc thuộc",
+ "title_vi": "Bà Triệu – cưỡi gió đạp sóng",
+ "music_seed": 15,
+ "start_cam": [
+  105.6,
+  21.15,
+  2.4
+ ],
+ "hook": {
+  "dur": 4.6,
+  "cam_from": [
+   105.6,
+   21.15,
+   2.4
+  ],
+  "cam": [
+   105.75,
+   19.9,
+   3.2
+  ],
+  "text": "Ai dám nói: “Tôi muốn *cưỡi cơn gió mạnh, đạp luồng sóng dữ*”?"
+ },
+ "beats": [
+  {
+   "dur": 4.5,
+   "cam": [
+    105.75,
+    19.85,
+    2.6
+   ],
+   "cap": "Tương truyền, đó là lời *Bà Triệu*, người quận *Cửu Chân*, khi đất Việt bị nhà *Đông Ngô* đô hộ.",
+   "do": [
+    {
+     "type": "region",
+     "alpha": 0.32,
+     "glow": true,
+     "hold": 0,
+     "dim_outside": true,
+     "id": "cc",
+     "poly": [
+      [
+       105.0,
+       20.6
+      ],
+      [
+       105.7,
+       20.2
+      ],
+      [
+       106.3,
+       20.0
+      ],
+      [
+       106.1,
+       19.2
+      ],
+      [
+       105.9,
+       18.3
+      ],
+      [
+       105.2,
+       18.6
+      ],
+      [
+       104.6,
+       19.3
+      ],
+      [
+       104.6,
+       20.1
+      ]
+     ],
+     "color": "gold",
+     "label": "CỬU CHÂN",
+     "label_pos": [
+      105.2,
+      19.5
+     ],
+     "t": 0.2
+    },
+    {
+     "type": "orb",
+     "pos": [
+      105.62,
+      19.78
+     ],
+     "color": "gold",
+     "label": "Bà Triệu",
+     "hold": 1,
+     "t": 0.9
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    105.7,
+    19.8,
+    2.0
+   ],
+   "cap": "Năm 248, bà cùng anh trai *Triệu Quốc Đạt* khởi nghĩa ở *núi Nưa*, Thanh Hóa.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "NĂM 248",
+     "hold": 1
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.58,
+      19.73
+     ],
+     "label": "Núi Nưa",
+     "color": "green",
+     "hold": 3,
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    105.72,
+    19.84,
+    1.8
+   ],
+   "cap": "Nghĩa quân từ núi Nưa đánh xuống, chiếm *thành Tư Phố*, trị sở quận Cửu Chân.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      105.58,
+      19.73
+     ],
+     "to": [
+      105.76,
+      19.88
+     ],
+     "color": "gold",
+     "hold": 1,
+     "t": 0.3,
+     "bend": -0.2,
+     "dur": 1.6
+    },
+    {
+     "type": "battle",
+     "pos": [
+      105.76,
+      19.88
+     ],
+     "label": "Thành Tư Phố",
+     "hold": 1,
+     "t": 1.9
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    106.0,
+    20.6,
+    6.0
+   ],
+   "cap": "Cuộc khởi nghĩa lan rộng ra cả *Giao Chỉ*, khiến cả Giao Châu chấn động.",
+   "do": [
+    {
+     "type": "region",
+     "alpha": 0.32,
+     "glow": true,
+     "hold": 0,
+     "dim_outside": false,
+     "id": "gc",
+     "poly": [
+      [
+       104.2,
+       22.7
+      ],
+      [
+       105.6,
+       23.0
+      ],
+      [
+       106.8,
+       22.8
+      ],
+      [
+       107.6,
+       21.6
+      ],
+      [
+       107.0,
+       20.7
+      ],
+      [
+       106.3,
+       20.0
+      ],
+      [
+       105.7,
+       20.2
+      ],
+      [
+       105.0,
+       20.6
+      ],
+      [
+       104.4,
+       21.3
+      ],
+      [
+       104.0,
+       22.0
+      ]
+     ],
+     "color": "gold",
+     "label": "GIAO CHỈ",
+     "label_pos": [
+      105.2,
+      21.1
+     ],
+     "grow_from": [
+      105.8,
+      20.4
+     ],
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    105.75,
+    19.85,
+    2.6
+   ],
+   "cap": "Tương truyền, bà cưỡi voi, mặc *áo giáp vàng*, được tôn là *Nhụy Kiều tướng quân*.",
+   "do": [
+    {
+     "type": "chip",
+     "text": "TƯƠNG TRUYỀN",
+     "hold": 1
+    },
+    {
+     "type": "title",
+     "text": "NHỤY KIỀU",
+     "color": "gold",
+     "hold": 1,
+     "t": 1.2
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    105.75,
+    19.85,
+    2.6
+   ],
+   "cap": "Quân Ngô truyền nhau: “Múa giáo đánh cọp dễ, đối mặt *Vua Bà* thì khó”.",
+   "do": [
+    {
+     "type": "card",
+     "icon": "swords",
+     "title": "ĐỐI MẶT VUA BÀ",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    107.4,
+    21.0,
+    7.0
+   ],
+   "cap": "Nhà Ngô sai *Lục Dận* đem quân sang, vừa mua chuộc vừa đàn áp.",
+   "do": [
+    {
+     "type": "boats",
+     "path": [
+      [
+       109.4,
+       21.4
+      ],
+      [
+       108.5,
+       20.9
+      ],
+      [
+       107.4,
+       20.4
+      ],
+      [
+       106.4,
+       20.0
+      ],
+      [
+       106.0,
+       19.95
+      ]
+     ],
+     "n": 7,
+     "color": "purple",
+     "label": "Lục Dận",
+     "dur": 3.4,
+     "t": 0.3
+    },
+    {
+     "type": "recolor",
+     "id": "gc",
+     "color": "purple",
+     "t": 2.6
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    105.85,
+    19.9,
+    1.8
+   ],
+   "cap": "Nghĩa quân lui về *Bồ Điền*. Cùng năm ấy, bà hy sinh trên *núi Tùng*, khi mới 22 tuổi.",
+   "do": [
+    {
+     "type": "arrow",
+     "from": [
+      105.76,
+      19.88
+     ],
+     "to": [
+      105.9,
+      19.93
+     ],
+     "color": "gold",
+     "hold": 1,
+     "t": 0.1,
+     "bend": 0.2,
+     "dur": 1.0
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.9,
+      19.93
+     ],
+     "label": "Bồ Điền",
+     "color": "dark",
+     "hold": 1,
+     "t": 0.8,
+     "dy": -210,
+     "pulse": false
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.93,
+      19.97
+     ],
+     "label": "Núi Tùng",
+     "color": "red",
+     "hold": 1,
+     "t": 1.6,
+     "dy": -60
+    }
+   ]
+  },
+  {
+   "dur": 4.5,
+   "cam": [
+    105.9,
+    19.95,
+    2.2
+   ],
+   "cap": "Ngày nay, *đền Bà Triệu* ở Triệu Lộc, Thanh Hóa mở lễ hội mỗi mùa xuân.",
+   "do": [
+    {
+     "type": "recolor",
+     "id": "cc",
+     "color": "purple",
+     "t": 0.2
+    },
+    {
+     "type": "pin",
+     "pos": [
+      105.92,
+      19.96
+     ],
+     "label": "Đền Bà Triệu",
+     "color": "gold",
+     "hold": 1,
+     "t": 0.8
+    }
+   ]
+  }
+ ],
+ "next": {
+  "dur": 4.4,
+  "cam": [
+   106.0,
+   20.2,
+   5.5
+  ],
+  "outro": "Bạn đã từng đến *đền Bà Triệu* chưa? Kể cho Biệt Đội nghe nhé!",
+  "text": "*Đăng ký* để xem thêm lịch sử Việt Nam qua bản đồ"
+ },
+ "style": "v2"
+}

@@ -7,7 +7,7 @@ See SPEC.md for the spec format.
 """
 import json, math, os, sys, subprocess, random
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops, ImageEnhance
 import maps, icons
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +17,7 @@ COLORS = {"gold": (240, 178, 60), "red": (214, 84, 52), "blue": (80, 150, 220), 
 GOLD = (246, 196, 72)
 SEA_BLUE = (110, 200, 235)
 RED = (214, 70, 52)
+V2COL = {"gold": (250, 98, 60), "red": (230, 60, 50), "purple": (232, 234, 240), "teal": (150, 220, 205), "gray": (225, 225, 225)}
 PIN_COLORS = {"red": ((150, 40, 30), (196, 60, 40)), "dark": ((20, 22, 26), (120, 160, 120)), "blue": ((16, 48, 70), (80, 150, 220)),
               "gold": ((84, 54, 14), (240, 178, 60)), "green": ((30, 70, 40), (90, 170, 100))}
 
@@ -41,6 +42,12 @@ class Fonts:
         self.terr = F("BeVietnamPro-Bold.ttf", 50)
         self.riv = F("BeVietnamPro-SemiBold.ttf", 30)
         self.chip = F("BeVietnamPro-Bold.ttf", 34)
+        self.cap2 = F("BeVietnamPro-ExtraBold.ttf", 56)
+        self.hook2 = F("BeVietnamPro-Black.ttf", 84)
+        self.big2 = F("BeVietnamPro-Black.ttf", 140)
+        self.terr2 = F("BeVietnamPro-ExtraBold.ttf", 44)
+        self.chip2 = F("BeVietnamPro-ExtraBold.ttf", 32)
+        self.tag2 = F("BeVietnamPro-Bold.ttf", 30)
         self.big = ImageFont.truetype(os.path.join(HERE, "fonts", "Playfair.ttf"), int(130 * k))
         try: self.big.set_variation_by_axes([800])
         except Exception: pass
@@ -54,6 +61,13 @@ class Episode:
             self.W, self.H, self.k = 1920, 1080, 0.85
         self.f = Fonts(self.k)
         self.cam = maps.Camera(self.W, self.H)
+        self.v2 = spec.get("style") == "v2"
+        if self.v2:
+            for kk in list(self.cam.tex):
+                t_ = self.cam.tex[kk]
+                t_ = ImageEnhance.Color(t_).enhance(1.2)
+                t_ = ImageEnhance.Contrast(t_).enhance(1.08)
+                self.cam.tex[kk] = ImageEnhance.Brightness(t_).enhance(1.06)
         self.riv = maps.rivers()
         self.riv_len = {k: sum(np.hypot(*np.diff(np.array(l), axis=0).T).sum() for l in v if len(l) > 1) for k, v in self.riv.items()}
         self._icons = {}
@@ -155,6 +169,7 @@ class Episode:
 
     def caption(self, img, text, a, y, font, box=True, maxw=None, lh=1.32):
         if a <= 0 or not text: return
+        if self.v2: return self.caption2(img, text, a, y, font, maxw, lh)
         W = self.W
         maxw = maxw or (900 if self.fmt == "short" else 1500)
         lines = self.rich_lines(text, font, maxw)
@@ -175,6 +190,30 @@ class Episode:
             yy += asc * lh
         if a < 1: lay.putalpha(lay.getchannel("A").point(lambda v: int(v * a)))
         img.alpha_composite(lay)
+
+    def caption2(self, img, text, a, y, font, maxw=None, lh=1.28):
+        W, k = self.W, self.k
+        font = {id(self.f.cap): self.f.cap2, id(self.f.hook): self.f.hook2}.get(id(font), font)
+        maxw = maxw or (920 if self.fmt == "short" else 1500)
+        lines = self.rich_lines(text, font, maxw)
+        asc = font.size; tot_h = int(len(lines) * asc * lh)
+        widths = [sum(font.getlength(w) for w, _ in ln) + font.getlength(" ") * (len(ln) - 1) for ln in lines]
+        yy0 = y - tot_h / 2 + (1 - easeo(a)) * 20
+        sh = self.layer(); ds = ImageDraw.Draw(sh)
+        lay = self.layer(); d = ImageDraw.Draw(lay)
+        st = max(4, int(font.size * 0.11))
+        yy = yy0
+        for ln, lw in zip(lines, widths):
+            x = W / 2 - lw / 2
+            for w, h in ln:
+                ds.text((x, yy + 6), w, font=font, fill=(0, 0, 0, 200), stroke_width=st + 4, stroke_fill=(0, 0, 0, 200))
+                d.text((x, yy), w, font=font, fill=((255, 214, 10) if h else (255, 255, 255)) + (255,), stroke_width=st, stroke_fill=(0, 0, 0, 255))
+                x += font.getlength(w) + font.getlength(" ")
+            yy += asc * lh
+        sh = sh.filter(ImageFilter.GaussianBlur(10 * k))
+        sh.alpha_composite(lay)
+        if a < 1: sh.putalpha(sh.getchannel("A").point(lambda v: int(v * a)))
+        img.alpha_composite(sh)
 
     def label(self, img, xy, text, a, color=(250, 246, 236), bg=(20, 22, 26), dot=None, dy=-64):
         if a <= 0: return
@@ -252,10 +291,12 @@ class Episode:
             if a["type"] != "region": continue
             al = win(t, a["t_on"], a["t_off"], 0.6) if a["t_off"] < self.dur else ease((t - a["t_on"]) / 0.6)
             c0 = col(a.get("color", "gold")); cc = c0
+            if self.v2: cc = c0 = V2COL.get(a.get("color", "gold"), c0)
             for ev in self.region_events.get(a.get("id"), []):
                 if ev["type"] == "recolor" and t >= ev["t_on"]:
                     u = ease((t - ev["t_on"]) / 1.4)
-                    cc = tuple(int(lerp(x, y, u)) for x, y in zip(cc, col(ev["color"])))
+                    tc = V2COL.get(ev["color"], col(ev["color"])) if self.v2 else col(ev["color"])
+                    cc = tuple(int(lerp(x, y, u)) for x, y in zip(cc, tc))
                 if ev["type"] == "remove" and t >= ev["t_on"]:
                     al *= 1 - ease((t - ev["t_on"]) / 0.8)
             if al <= 0: continue
@@ -284,14 +325,20 @@ class Episode:
                 m = ImageChops.multiply(m, rad.filter(ImageFilter.GaussianBlur(40)))
             if not a.get("sea", False):
                 m = ImageChops.multiply(m, lm)
-            if a.get("dim_outside", True):
+            if a.get("dim_outside", True) and not self.v2:
                 outside = ImageChops.subtract(lm, m).point(lambda v: int(v * 0.18 * fp * al))
                 img = Image.composite(Image.new("RGBA", (W, H), (30, 30, 34, 255)), img, outside)
             fa = a.get("alpha", 0.33)
+            if self.v2: fa = a.get("alpha2", 0.5 if a.get("color", "gold") in ("gold", "red", "orange") else 0.38)
             img = Image.composite(Image.new("RGBA", (W, H), cc + (255,)), img, m.point(lambda v, fa=fa: int(v * fa * al)))
             edge = m.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 18 else 0).filter(ImageFilter.GaussianBlur(1.5))
             edge = ImageChops.multiply(edge, lm.point(lambda v: 255 if v > 200 else 0))
-            if a.get("glow"):
+            if self.v2:
+                er = m_raw.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 100 else 0)
+                if fp < 1: er = ImageChops.multiply(er, m.point(lambda v: 255 if v > 60 else 0).filter(ImageFilter.MaxFilter(5)))
+                er = ImageChops.multiply(er, lm.point(lambda v: 255 if v > 200 else 0)).filter(ImageFilter.MaxFilter(3))
+                img = Image.composite(Image.new("RGBA", (W, H), (255, 255, 255, 255)), img, er.filter(ImageFilter.GaussianBlur(0.8)).point(lambda v: int(v * 0.9 * al)))
+            elif a.get("glow"):
                 # territory look: soft outer glow + solid border line
                 er = m_raw.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 100 else 0)
                 if fp < 1: er = ImageChops.multiply(er, m.point(lambda v: 255 if v > 60 else 0).filter(ImageFilter.MaxFilter(5)))
@@ -304,10 +351,18 @@ class Episode:
                 img = Image.composite(Image.new("RGBA", (W, H), tuple(int(c * 0.75) for c in cc) + (255,)), img, edge.point(lambda v: int(v * al)))
             if a.get("label"):
                 lx, ly = self.cam.xy(*(a.get("label_pos") or np.mean(a["poly"], axis=0)))
-                txt = "  ".join(a["label"]) if a.get("spaced", True) else a["label"]
+                if self.v2:
+                    hw = self.f.terr2.getlength(a["label"]) / 2 + 40
+                    lx = min(max(lx, hw), W - hw); ly = max(ly, 300)
+                    if self.fmt == "short" and 1150 < ly < 1520: ly = 1150
+                    tl = max([win(t, b["t_on"], b["t_off"], 0.6) for b in acts if b["type"] in ("title", "card")] + [0])
+                    al = al * (1 - tl) * (0 if seg["kind"] == "next" else 1)
+                txt = "  ".join(a["label"]) if a.get("spaced", True) and not self.v2 else a["label"]
                 lay = self.layer(); ld = ImageDraw.Draw(lay)
-                ld.text((lx, ly), txt, font=self.f.terr, fill=(255, 255, 255, int(255 * al * fp)), anchor="mm",
-                        stroke_width=max(3, int(5 * k)), stroke_fill=tuple(int(c * 0.35) for c in cc) + (int(230 * al * fp),))
+                if self.v2: cc_s = (0, 0, 0)
+                else: cc_s = cc
+                ld.text((lx, ly), txt, font=self.f.terr2 if self.v2 else self.f.terr, fill=(255, 255, 255, int(255 * al * fp)), anchor="mm",
+                        stroke_width=max(3, int(5 * k)), stroke_fill=tuple(int(c * 0.35) for c in cc_s) + (int(230 * al * fp),))
                 img.alpha_composite(lay)
             if a.get("note"):
                 nx, ny = self.cam.xy(*a["note_pos"])
@@ -532,8 +587,11 @@ class Episode:
             y = (520 if self.fmt == "short" else 190) + (1 - easeo(al)) * 30
             c = col(a.get("color")) if a.get("color") else (255, 232, 170)
             c = tuple(min(255, int(v * 0.5 + 255 * 0.5)) for v in c) if a.get("color") else c
-            ld.text((W / 2 + 4, y + 6), a["text"], font=self.f.big, fill=(0, 0, 0, int(150 * al)), anchor="mm")
-            ld.text((W / 2, y), a["text"], font=self.f.big, fill=c + (int(255 * al),), anchor="mm")
+            if self.v2:
+                ld.text((W / 2, y), a["text"], font=self.f.big2, fill=(255, 176, 32, int(255 * al)), anchor="mm", stroke_width=int(8 * k), stroke_fill=(0, 0, 0, int(220 * al)))
+            else:
+                ld.text((W / 2 + 4, y + 6), a["text"], font=self.f.big, fill=(0, 0, 0, int(150 * al)), anchor="mm")
+                ld.text((W / 2, y), a["text"], font=self.f.big, fill=c + (int(255 * al),), anchor="mm")
             img.alpha_composite(lay)
 
         # icon card
@@ -565,7 +623,7 @@ class Episode:
             ea = ease((t - seg["t0"]) / 0.8)
             img.alpha_composite(Image.new("RGBA", (W, H), (8, 10, 14, int(150 * ea))))
 
-        out = self.vignette(img)
+        out = img if self.v2 else self.vignette(img)
 
         # chips (top-left)
         cy0 = 300 if self.fmt == "short" else 60
@@ -576,19 +634,30 @@ class Episode:
             lay = self.layer(); d = ImageDraw.Draw(lay)
             tw = self.f.chip.getlength(a["text"])
             x0 = 70 * k
-            d.rounded_rectangle([x0, cy0, x0 + tw + 50 * k, cy0 + 62 * k], int(31 * k), fill=(150, 40, 30, 235))
-            d.text((x0 + 25 * k, cy0 + 31 * k), a["text"], font=self.f.chip, fill=(255, 240, 220), anchor="lm")
+            if self.v2:
+                tw = self.f.chip2.getlength(a["text"])
+                d.rounded_rectangle([x0, cy0, x0 + tw + 36 * k, cy0 + 54 * k], int(10 * k), fill=(255, 204, 0, 255))
+                d.text((x0 + 18 * k, cy0 + 27 * k), a["text"], font=self.f.chip2, fill=(16, 16, 16), anchor="lm")
+            else:
+                d.rounded_rectangle([x0, cy0, x0 + tw + 50 * k, cy0 + 62 * k], int(31 * k), fill=(150, 40, 30, 235))
+                d.text((x0 + 25 * k, cy0 + 31 * k), a["text"], font=self.f.chip, fill=(255, 240, 220), anchor="lm")
             lay.putalpha(lay.getchannel("A").point(lambda v: int(v * al)))
             out.alpha_composite(lay)
 
         # series tag
-        if self.fmt == "short":
+        if self.fmt == "short" and not self.spec.get("notag"):
             sa = win(t, 0.2, self.dur - 0.2, 0.5)
             lay = self.layer(); d = ImageDraw.Draw(lay)
-            txt = "LỊCH SỬ VIỆT NAM  ·  " + self.spec.get("era", "").upper()
-            d.text((W / 2, 205), txt, font=self.f.small, fill=(255, 236, 190, int(235 * sa)), anchor="mm")
-            tw = self.f.small.getlength(txt)
-            d.line([(W / 2 - tw * 0.35, 238), (W / 2 + tw * 0.35, 238)], fill=(246, 196, 72, int(200 * sa)), width=3)
+            if self.v2:
+                txt = "Lịch sử Việt Nam  ·  " + self.spec.get("era", "")
+                tw = self.f.tag2.getlength(txt)
+                d.rounded_rectangle([W / 2 - tw / 2 - 26, 180, W / 2 + tw / 2 + 26, 236], 28, fill=(0, 0, 0, int(150 * sa)))
+                d.text((W / 2, 208), txt, font=self.f.tag2, fill=(255, 255, 255, int(240 * sa)), anchor="mm")
+            else:
+                txt = "LỊCH SỬ VIỆT NAM  ·  " + self.spec.get("era", "").upper()
+                d.text((W / 2, 205), txt, font=self.f.small, fill=(255, 236, 190, int(235 * sa)), anchor="mm")
+                tw = self.f.small.getlength(txt)
+                d.line([(W / 2 - tw * 0.35, 238), (W / 2 + tw * 0.35, 238)], fill=(246, 196, 72, int(200 * sa)), width=3)
             out.alpha_composite(lay)
 
         # captions
