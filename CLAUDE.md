@@ -1,6 +1,6 @@
 # Biệt Đội Bản Đồ Việt — daily production
 
-YouTube channel **Biệt Đội Bản Đồ Việt** (@bietdoibandoviet, channel id UC3iWd8s4haRBiHhkTNDXovg, Google account qkrwnals359@gmail.com).
+YouTube channel **Biệt Đội Bản Đồ Việt** (@bietdoibandoviet, channel id UC3iWd8s4haRBiHhkTNDXovg).
 Vietnamese-language Shorts on Vietnamese history, told with animated maps, in strict chronological order (plan.json).
 One Short goes public every day at **08:00 (UTC+7)**. When an era in plan.json is finished, its Shorts are joined into one long 16:9 video (engine/build_long.py).
 The owner speaks Korean: report to them in short, plain Korean.
